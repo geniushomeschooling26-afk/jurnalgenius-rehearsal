@@ -1,0 +1,62 @@
+# S2A: isolated candidate resolution. Never modifies branch, deploys, or reads hosted secrets.
+name: M-144A3-S2A academic consent and SDK candidate
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths:
+      - .github/workflows/m144a3s2a-sdk-candidate.yml
+      - src/features/admin/auth/supabaseAcademicConsent.js
+      - src/features/admin/auth/AcademicConsentPage.jsx
+      - tests/m144a3s2a-academic-consent.test.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.repository == 'geniushomeschooling26-afk/jurnalgenius-rehearsal'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test inactive source consent contracts
+        run: node --test tests/m144a3s2a-academic-consent.test.mjs
+      - name: Resolve pinned SDK with no lifecycle scripts
+        run: |
+          cp package-lock.json "$RUNNER_TEMP/s2-base-lock.json"
+          npm install --save-exact --package-lock-only --ignore-scripts --no-audit --registry=https://registry.npmjs.org @supabase/supabase-js@2.119.0
+          npm ci --ignore-scripts --no-audit --registry=https://registry.npmjs.org
+      - name: Verify existing lock nodes unchanged and capture exact candidate
+        run: |
+          node --input-type=module - <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import {isDeepStrictEqual} from 'node:util';
+          const read=p=>JSON.parse(readFileSync(p,'utf8'));
+          const old=read(process.env.RUNNER_TEMP+'/s2-base-lock.json'), lock=read('package-lock.json'), pkg=read('package.json');
+          if(pkg.dependencies['@supabase/supabase-js']!=='2.119.0'||lock.packages['node_modules/@supabase/supabase-js']?.version!=='2.119.0')throw Error('SDK_PIN');
+          for(const [k,v] of Object.entries(old.packages))if(k&&!isDeepStrictEqual(v,lock.packages[k]))throw Error('BASE_LOCK_CHANGED '+k);
+          const added=Object.fromEntries(Object.entries(lock.packages).filter(([k])=>k&&!(k in old.packages)));
+          for(const [k,v] of Object.entries(added))if(v.dev||v.link||!v.resolved?.startsWith('https://registry.npmjs.org/')||!/^sha512-[A-Za-z0-9+/]+={0,2}$/.test(v.integrity||''))throw Error('UNREVIEWED_NODE '+k);
+          console.log('S2A_CANDIDATE_BEGIN');
+          console.log(JSON.stringify({dependencies:pkg.dependencies,root:lock.packages[''],added},null,2));
+          console.log('S2A_CANDIDATE_END');
+          NODE
+      - name: Verify SDK OAuth methods without network
+        run: |
+          node --input-type=module - <<'NODE'
+          import {createClient} from '@supabase/supabase-js';
+          const client=createClient('https://synthetic.example.invalid','sb_publishable_'+'A'.repeat(24),{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{fetch:async()=>{throw Error('unexpected network');}}});
+          for(const name of ['getAuthorizationDetails','approveAuthorization','denyAuthorization'])if(typeof client.auth.oauth?.[name]!=='function')throw Error('MISSING_'+name);
+          console.log('S2A_SDK_METHODS_PASS');
+          NODE
+      - name: Require fresh zero-advisory full and runtime audits
+        run: |
+          npm audit --json --audit-level=low --registry=https://registry.npmjs.org > "$RUNNER_TEMP/s2-full.json"
+          npm audit --omit=dev --json --audit-level=low --registry=https://registry.npmjs.org > "$RUNNER_TEMP/s2-runtime.json"
+          node -e 'for(const f of ["s2-full.json","s2-runtime.json"]){const a=require(process.env.RUNNER_TEMP+"/"+f);if(a.metadata?.vulnerabilities?.total!==0||Object.keys(a.vulnerabilities??{}).length)throw Error("AUDIT_NOT_CLEAN");console.log(f+": zero advisories")}'
+      - name: Candidate build (UI remains unmounted)
+        run: npm run build

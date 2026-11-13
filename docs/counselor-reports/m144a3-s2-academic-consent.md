@@ -1,0 +1,11 @@
+# M-144A3-S2A — Academic admin only: consent source and dependency candidate
+
+Base: S1 original d458bb3 / rehearsal 95527e41ff8b0df14194666955e481d776b315cd, exact tree 0a957d1901d5458c7e669184562d649db2d9242c; Actions 43401565457 six successful jobs, offline 438/438, OIDC 36/36. Source-only / isolated CI.
+
+Teacher, counselor, student and shared admin login remain unchanged. No email registration requirement for teachers or counselors. Only academic_admin uses the future Supabase Auth identity provider; verified M-138 staff directory and opaque application session remain authoritative.
+
+S2A adds unmounted React login/consent and pure injected SDK flow; same-page password sign-in retains the authorization request in memory, no local/session storage, no auto-refresh or URL token detection, no browser key except publishable format. Exact staging provider, approved branch alias, client ID and openid only; no user_metadata authorization. Explicit approval/denial, fresh authorization details before decision, exact callback and query allowlist. Existing callback/state/PKCE/nonce/signature/role checks unchanged. No route connected until reviewed lock and SDK integration. Prior-consent redirect-only response deliberately fails closed because it cannot prove exact client/scope from details; repeat login and provider session cleanup/revocation require S3/S4 validation. No hosted sign-in, enrollment, OAuth registration or config change.
+
+Dependency decision: proposed @supabase/supabase-js 2.119.0 exact; resolve in rehearsal-only Actions, no committed lock modifications in S2A, npm lifecycle scripts disabled, verify all existing lock nodes and new registry integrity, require zero full and runtime advisories. M-139 runtime manifest remains unchanged until explicit review of the added graph. SDK version and API shape must pass actual candidate resolution. S2B will integrate SDK and router, add browser tests, and update M-139 manifest without weakening audit policy. S3 tests real disposable Auth; S4 lifecycle; S5 hosted configuration acceptance separately approved. All hosted/writer/release gates remain false.
+
+Status: SOURCE_CANDIDATE_CI_PENDING. Not deployed. No actual provider compatibility claim.
