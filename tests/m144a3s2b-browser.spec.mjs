@@ -9,10 +9,16 @@ const user={id:userId,aud:'authenticated',role:'authenticated',email:'admin@exam
 const b64=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
 const jwt=b64({alg:'HS256',typ:'JWT'})+'.'+b64({sub:userId,exp:Math.floor(Date.now()/1000)+3600,role:'authenticated'})+'.synthetic';
 const root=resolve('dist');
+// Existing global stylesheet import, served locally as an empty CSS response.
+// Never forward the request or relax the strict unknown-network assertion.
+const fontStylesheet="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap";
 async function isolate(context,{mode='approve'}={}){
  const calls=[],unexpected=[],callbacks=[];
  await context.route('**/*',async route=>{
   const req=route.request(),u=new URL(req.url()),method=req.method();
+  if(req.url()===fontStylesheet&&method==='GET'&&req.resourceType()==='stylesheet'){
+   return route.fulfill({status:200,contentType:'text/css',body:'/* synthetic font fixture; no remote font resources */'});
+  }
   if(u.origin===app){
    if(u.pathname==='/api/admin/staff-oidc/callback'){callbacks.push(u.href);return route.fulfill({status:200,contentType:'text/plain',body:'Synthetic callback only'});}
    if(['/oauth/consent','/auth/staff-login'].includes(u.pathname))return route.fulfill({status:200,contentType:'text/html',body:await readFile(resolve(root,'index.html'),'utf8')});
@@ -54,7 +60,7 @@ test('S2B exact entry route uses existing OIDC start only',async({page,context})
  test.skip(!enabled,'enabled build only');const x=await isolate(context);
  await page.goto(app+'/auth/staff-login');
  await expect(page.getByRole('link',{name:'Mulai login admin akademik'})).toHaveAttribute('href','/api/admin/staff-oidc/start');
- expect(x.calls).toEqual([]);
+ expect(x.calls).toEqual([]);expect(x.callbacks).toEqual([]);expect(x.unexpected).toEqual([]);
 });
 async function login(page){
  await page.goto(app+'/oauth/consent?authorization_id='+id);
