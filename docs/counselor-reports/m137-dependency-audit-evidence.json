@@ -1,0 +1,285 @@
+{
+  "sourceCommit": "55e16f82d62c28c63c7cb9beb80d18b587394903",
+  "actionsRun": 43166689225,
+  "actionsUrl": "https://github.com/geniushomeschooling26-afk/jurnalgenius/actions/runs/43166689225",
+  "observedAt": "2026-11-12T06:14:24Z",
+  "milestone": "M-137",
+  "auditStatus": "PASS_REVIEW_ONLY",
+  "decision": "BLOCKED",
+  "productionReady": false,
+  "registryEvidenceOnly": true,
+  "automaticFixApplied": false,
+  "full": {
+    "scope": "full",
+    "total": 8,
+    "counts": {
+      "info": 0,
+      "low": 1,
+      "moderate": 2,
+      "high": 5,
+      "critical": 0
+    },
+    "vulnerabilities": [
+      {
+        "name": "@babel/core",
+        "severity": "low",
+        "direct": false,
+        "range": "<=7.29.0",
+        "nodes": [
+          {
+            "path": "node_modules/@babel/core",
+            "version": "7.29.0",
+            "devOnly": true
+          }
+        ],
+        "via": [
+          {
+            "title": "@babel/core: Arbitrary File Read via sourceMappingURL Comment",
+            "url": "https://github.com/advisories/GHSA-4x5r-pxfx-6jf8",
+            "range": "<=7.29.0",
+            "severity": "low"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "name": "baseline-browser-mapping",
+        "severity": "moderate",
+        "direct": false,
+        "range": ">=2.0.0 <2.11.0",
+        "nodes": [
+          {
+            "path": "node_modules/baseline-browser-mapping",
+            "version": "2.10.32",
+            "devOnly": true
+          }
+        ],
+        "via": [
+          {
+            "title": "baseline-browser-mapping process termination on invalid input causes denial of service",
+            "url": "https://github.com/advisories/GHSA-w5vr-8v7q-w6rv",
+            "range": ">=2.0.0 <2.11.0",
+            "severity": "moderate"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "name": "browserslist",
+        "severity": "high",
+        "direct": false,
+        "range": "<=4.28.6",
+        "nodes": [
+          {
+            "path": "node_modules/browserslist",
+            "version": "4.28.2",
+            "devOnly": true
+          }
+        ],
+        "via": [
+          {
+            "title": "Browserslist: Unbounded memory growth (no cache eviction) via distinct query results, leading to eventual OOM",
+            "url": "https://github.com/advisories/GHSA-c83g-rgw3-j3cx",
+            "range": "<=4.28.6",
+            "severity": "high"
+          },
+          {
+            "title": "Browserslist: Uncaught crash / prototype write via untrusted browserslist-stats.json custom stats (normalizeStats)",
+            "url": "https://github.com/advisories/GHSA-73wf-gq98-2v4g",
+            "range": "<=4.28.6",
+            "severity": "high"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "name": "esbuild",
+        "severity": "moderate",
+        "direct": false,
+        "range": "<=0.24.2",
+        "nodes": [
+          {
+            "path": "node_modules/esbuild",
+            "version": "0.21.5",
+            "devOnly": true
+          }
+        ],
+        "via": [
+          {
+            "title": "esbuild enables any website to send any requests to the development server and read the response",
+            "url": "https://github.com/advisories/GHSA-67mh-4wv8-2f99",
+            "range": "<=0.24.2",
+            "severity": "moderate"
+          }
+        ],
+        "fixAvailable": {
+          "name": "vite",
+          "version": "8.3.8",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "name": "nanoid",
+        "severity": "high",
+        "direct": false,
+        "range": "<=3.3.17",
+        "nodes": [
+          {
+            "path": "node_modules/nanoid",
+            "version": "3.3.12",
+            "devOnly": true
+          }
+        ],
+        "via": [
+          {
+            "title": "nanoid: non-secure generators can loop indefinitely with negative size",
+            "url": "https://github.com/advisories/GHSA-28wg-ghj8-5hjv",
+            "range": "<3.3.16",
+            "severity": "high"
+          },
+          {
+            "title": "nanoid: custom generators can loop indefinitely when size is zero",
+            "url": "https://github.com/advisories/GHSA-2v37-7h3g-55p8",
+            "range": "<3.3.18",
+            "severity": "high"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "name": "postcss",
+        "severity": "high",
+        "direct": false,
+        "range": "<=8.5.22",
+        "nodes": [
+          {
+            "path": "node_modules/postcss",
+            "version": "8.5.15",
+            "devOnly": true
+          }
+        ],
+        "via": [
+          {
+            "title": "PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset",
+            "url": "https://github.com/advisories/GHSA-fxqj-rqcc-2cmp",
+            "range": "<=8.5.22",
+            "severity": "moderate"
+          },
+          {
+            "title": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure",
+            "url": "https://github.com/advisories/GHSA-r28c-9q8g-f849",
+            "range": "<=8.5.17",
+            "severity": "high"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "name": "source-map-js",
+        "severity": "high",
+        "direct": false,
+        "range": "1.0.0 - 1.2.1",
+        "nodes": [
+          {
+            "path": "node_modules/source-map-js",
+            "version": "1.2.1",
+            "devOnly": true
+          }
+        ],
+        "via": [
+          {
+            "title": "source-map-js allows event-loop denial of service through indexed source-map section offsets",
+            "url": "https://github.com/advisories/GHSA-68fv-2mgg-jv7q",
+            "range": ">=1.0.0 <1.2.2",
+            "severity": "high"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "name": "vite",
+        "severity": "high",
+        "direct": true,
+        "range": "<=6.4.3",
+        "nodes": [
+          {
+            "path": "node_modules/vite",
+            "version": "5.4.21",
+            "devOnly": true
+          }
+        ],
+        "via": [
+          {
+            "title": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling",
+            "url": "https://github.com/advisories/GHSA-4w7w-66w2-5vf9",
+            "range": "<=6.4.1",
+            "severity": "moderate"
+          },
+          {
+            "title": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows",
+            "url": "https://github.com/advisories/GHSA-v6wh-96g9-6wx3",
+            "range": "<=6.4.2",
+            "severity": "moderate"
+          },
+          {
+            "title": "launch-editor: escapeCmdArgs() omits % escaping on Windows",
+            "url": "https://github.com/advisories/GHSA-698v-4r3x-3vcv",
+            "range": "<=6.4.3",
+            "severity": "moderate"
+          },
+          {
+            "title": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors",
+            "url": "https://github.com/advisories/GHSA-r825-w8mm-5pxw",
+            "range": "<=6.4.3",
+            "severity": "moderate"
+          },
+          {
+            "title": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows",
+            "url": "https://github.com/advisories/GHSA-587h-7wmj-h5pm",
+            "range": "<=6.4.3",
+            "severity": "high"
+          },
+          {
+            "title": "Vite: Cross origin script execution through Vite custom middleware",
+            "url": "https://github.com/advisories/GHSA-9jrq-w75r-8gcw",
+            "range": "<=6.4.3",
+            "severity": "low"
+          },
+          {
+            "title": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine",
+            "url": "https://github.com/advisories/GHSA-rq7h-c2jc-7f22",
+            "range": "<=6.4.3",
+            "severity": "moderate"
+          },
+          {
+            "title": "vite: `server.fs.deny` bypass on Windows alternate paths",
+            "url": "https://github.com/advisories/GHSA-fx2h-pf6j-xcff",
+            "range": "<=6.4.2",
+            "severity": "moderate"
+          },
+          {
+            "dependency": "esbuild"
+          }
+        ],
+        "fixAvailable": {
+          "name": "vite",
+          "version": "8.3.8",
+          "isSemVerMajor": true
+        }
+      }
+    ]
+  },
+  "runtime": {
+    "scope": "runtime",
+    "total": 0,
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "vulnerabilities": []
+  },
+  "note": "Omit-dev excludes development dependencies, not build/CI supply-chain risk. Validate patches and rerun tests before release."
+}

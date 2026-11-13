@@ -1,0 +1,33 @@
+name: M-061 Academic Writer Inventory
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'server/api/**'
+      - 'supabase/migrations/**'
+      - 'src/features/counselor/CounselorReportPage.jsx'
+      - 'tests/fixtures/m061-source-writer-manifest.json'
+      - 'tests/m061-writer-surface-inventory.test.mjs'
+      - '.github/workflows/m061-writer-inventory.yml'
+  pull_request:
+    paths:
+      - 'server/api/**'
+      - 'supabase/migrations/**'
+      - 'src/features/counselor/CounselorReportPage.jsx'
+      - 'tests/fixtures/m061-source-writer-manifest.json'
+      - 'tests/m061-writer-surface-inventory.test.mjs'
+      - '.github/workflows/m061-writer-inventory.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  writer-surface-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm Node runtime
+        run: node --version
+      - name: Prevent untracked academic source writers
+        run: node --test tests/m061-writer-surface-inventory.test.mjs

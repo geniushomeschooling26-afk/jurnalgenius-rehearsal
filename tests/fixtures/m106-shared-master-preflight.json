@@ -1,0 +1,79 @@
+{
+  "milestone": "M-106",
+  "status": "source_only_shared_master_cutover_preflight_blocked",
+  "environment": "offline_source_review_only",
+  "validatedAfter": "M-105 101/101 offline and 77/77 Docker HTTP confirmed by owner 2026-11-07",
+  "activateProduction": false,
+  "migrateDatabase": false,
+  "testedAgainstSchoolData": false,
+  "priorPrototype": "tests/fixtures/m082-scoped-epoch-locks.sql",
+  "existingCoreMigration": "supabase/migrations/20260810000100_core_schema.sql",
+  "knownBypassTest": "tests/m082-epoch-student-lock-postgrest.test.mjs",
+  "sharedMasterEpoch": "public.m082_master_epoch",
+  "journalGuardedTestWriter": "tests/fixtures/m104-scoped-journal-writer-cutover.sql",
+  "journalActorSource": "m042_audit_prototype.staff_identities",
+  "surfaces": [
+    {
+      "id": "teacher_shared_master",
+      "table": "teachers",
+      "sourceCode": "server/api/_lib/adminTeachers.js",
+      "createFunction": "createAdminTeacher",
+      "updateFunction": "updateAdminTeacher",
+      "statusFunction": "setAdminTeacherActive",
+      "routes": [
+        "server/api/admin/teachers.js",
+        "server/api/admin/teachers/[id].js",
+        "server/api/admin/teachers/[id]/status.js"
+      ],
+      "directPostgrestCreate": "method: 'POST'",
+      "directPostgrestMutation": "method: 'PATCH'",
+      "sharedLabels": [
+        "journal.teacher_id -> teachers.id",
+        "teacher.name appears in report journal joins"
+      ],
+      "activeFlagInfluence": "journal_create_teacher_eligibility",
+      "requiredCoordination": "master_epoch_UPDATE_before_teacher_mutation",
+      "requiredStaffBoundary": "revocable_staff_role_and_referenced_student_scope_under_same_transaction",
+      "negativeControl": "M082_MASTER_BYPASS",
+      "approved": false
+    },
+    {
+      "id": "subject_shared_master",
+      "table": "subjects",
+      "sourceCode": "server/api/_lib/adminSubjects.js",
+      "createFunction": "createAdminSubject",
+      "updateFunction": "updateAdminSubject",
+      "statusFunction": "setAdminSubjectActive",
+      "routes": [
+        "server/api/admin/subjects.js",
+        "server/api/admin/subjects/[id].js",
+        "server/api/admin/subjects/[id]/status.js"
+      ],
+      "directPostgrestCreate": "method: 'POST'",
+      "directPostgrestMutation": "method: 'PATCH'",
+      "sharedLabels": [
+        "journal.subject_id -> subjects.id",
+        "subject.name appears in report journal joins"
+      ],
+      "activeFlagInfluence": "journal_create_subject_eligibility",
+      "requiredCoordination": "master_epoch_UPDATE_before_subject_mutation",
+      "requiredStaffBoundary": "revocable_staff_role_and_referenced_student_scope_under_same_transaction",
+      "negativeControl": "not_yet_run_direct_subject_patch_negative_control",
+      "approved": false
+    }
+  ],
+  "unresolved": [
+    "deny_effective_service_role_direct_insert_update_delete_on_teachers_and_subjects",
+    "deny_any_old_ungated_master_RPC_and_invoker_writer_after_privilege_cutover",
+    "lock_staff_identity_session_and_authoritative_global_or_referenced_student_grants_before_master_edits",
+    "prove_m082_master_epoch_writer_blocks_m104_journal_epoch_reader_and_snapshot_archive",
+    "prove_renames_and_activation_toggles_invalidate_all_referencing_students_months",
+    "provide_preinsert_identity_reservation_for_missing_master_create_keys",
+    "prove_actor_audit_idempotency_and_transaction_rollback",
+    "test_master_mutation_concurrency_revocation_stale_EPOCH_and_lock_timeout",
+    "make_narrowly_owned_non_BYPASSRLS_production_RPC_and_connect_real_staff_cookie",
+    "complete_all_other_m095_source_writer_cutovers_and_m090_archive_release_gates",
+    "explicit_release_approval_and_rollback_plan"
+  ],
+  "releaseBlocked": true
+}

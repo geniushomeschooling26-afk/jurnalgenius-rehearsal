@@ -1,0 +1,91 @@
+{
+  "sourceCommit": "55e16f82d62c28c63c7cb9beb80d18b587394903",
+  "actionsRun": 43166689225,
+  "actionsUrl": "https://github.com/geniushomeschooling26-afk/jurnalgenius/actions/runs/43166689225",
+  "observedAt": "2026-11-12T06:16:19Z",
+  "environment": "M-077 disposable PostgreSQL 16 and PostgREST 12.2.8; never school database",
+  "decision": "BLOCKED",
+  "functionBoundariesChecked": 25,
+  "rlsBrowserAclTablesChecked": 19,
+  "sourceAcl": [
+    {
+      "table": "public.counselor_reports",
+      "delete": false,
+      "insert": true,
+      "select": true,
+      "update": true,
+      "truncate": false
+    },
+    {
+      "table": "public.journals",
+      "delete": false,
+      "insert": false,
+      "select": true,
+      "update": false,
+      "truncate": false
+    },
+    {
+      "table": "public.journal_students",
+      "delete": false,
+      "insert": false,
+      "select": true,
+      "update": false,
+      "truncate": false
+    },
+    {
+      "table": "public.student_academic_profiles",
+      "delete": false,
+      "insert": false,
+      "select": true,
+      "update": false,
+      "truncate": false
+    },
+    {
+      "table": "public.student_monthly_attitudes",
+      "delete": false,
+      "insert": false,
+      "select": true,
+      "update": false,
+      "truncate": false
+    },
+    {
+      "table": "public.student_report_draft_archives",
+      "delete": false,
+      "insert": false,
+      "select": true,
+      "update": false,
+      "truncate": false
+    },
+    {
+      "table": "public.students",
+      "delete": false,
+      "insert": false,
+      "select": true,
+      "update": false,
+      "truncate": false
+    },
+    {
+      "table": "public.subjects",
+      "delete": false,
+      "insert": false,
+      "select": true,
+      "update": false,
+      "truncate": false
+    },
+    {
+      "table": "public.teachers",
+      "delete": false,
+      "insert": false,
+      "select": true,
+      "update": false,
+      "truncate": false
+    }
+  ],
+  "observations": [
+    "M047_EXECUTE_REVOKED",
+    "M117_LOOKUP_ABSENT",
+    "M045_RAW_VERIFIER_ACCESS",
+    "COUNSELOR_REPORTS_RAW_INSERT_UPDATE"
+  ],
+  "limitation": "Catalog ACLs only, not a complete writer/RPC authorization proof; no hosted schema or privilege inspection."
+}

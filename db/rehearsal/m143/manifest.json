@@ -1,0 +1,212 @@
+{
+  "milestone": "M-143E3C4D",
+  "status": "candidate_only_blocked",
+  "sourceCommit": "bf80fb21c3c212cdee3d46664fb7c78f32a785e8",
+  "productionReady": false,
+  "stagingReady": false,
+  "activateWriters": false,
+  "approvedHostedDeployment": false,
+  "transaction": "single",
+  "pack": [
+    {
+      "path": "db/rehearsal/m143/001-auth-counselor.sql",
+      "gitBlob": "ab4284908d7769aaecd2c093e63c3cc2342091f3"
+    },
+    {
+      "path": "db/rehearsal/m143/002-guarded-master-student.sql",
+      "gitBlob": "3628bb5a3d912062a42ad9de1329e26e59df366e"
+    },
+    {
+      "path": "db/rehearsal/m143/003-guarded-journal-academic.sql",
+      "gitBlob": "c664a377116194b814ca9e2b41a7f352d0efa0fb"
+    },
+    {
+      "path": "db/rehearsal/m143/004-atomic-draft-archive.sql",
+      "gitBlob": "98c3fbf58dd22cf571914ac649bd470be01b7052"
+    },
+    {
+      "path": "db/rehearsal/m143/005-teacher-journal.sql",
+      "gitBlob": "dbbf1ac437f642e3cb9a269187c5201878dc0a59"
+    },
+    {
+      "path": "db/rehearsal/m143/006-teacher-administration.sql",
+      "gitBlob": "1d66a5b918aa7cffcba89c37168d5c3bf1bbee01"
+    },
+    {
+      "path": "db/rehearsal/m143/007-legacy-read-closure.sql",
+      "gitBlob": "74806027e41288690f3d9a64c5face2bd7212c4b"
+    },
+    {
+      "path": "db/rehearsal/m143/008-sheet-outbox.sql",
+      "gitBlob": "e4e60cfaf5e52b250da5a050c8783bc5def8fad2"
+    },
+    {
+      "path": "db/rehearsal/m143/009-sheet-destination.sql",
+      "gitBlob": "8ecb17e7ed0be901e80a9838c1180baff4ff6fda"
+    },
+    {
+      "path": "db/rehearsal/m143/010-sheet-operator-health.sql",
+      "gitBlob": "057f5c9a1a1e3f69c856a134ab72ca893fb47e73"
+    },
+    {
+      "path": "db/rehearsal/m143/011-teacher-delivery-status.sql",
+      "gitBlob": "48ac86738f7db8c3c53c81351404d0860c8d1e02"
+    },
+    {
+      "path": "db/rehearsal/m143/012-operator-health-facade.sql",
+      "gitBlob": "b418695ea0eb854c6ee6ad252395e2190b5c4468"
+    },
+    {
+      "path": "db/rehearsal/m143/013-audit-read-closure.sql",
+      "gitBlob": "c8d9b11b785de233c8fa10ee983754d88b86b573"
+    }
+  ],
+  "scope": [
+    "staff_identity_and_oidc",
+    "student_scope_and_gate_backfill",
+    "master_epoch",
+    "counselor_writer",
+    "counselor_session",
+    "counselor_admin",
+    "guarded_student_master",
+    "guarded_teacher_subject_master",
+    "scoped_master_student_reads",
+    "independent_student_master_barriers",
+    "guarded_journal_create_replace",
+    "guarded_academic_profile_attitudes",
+    "atomic_archive_creation_export",
+    "source_derived_archive_snapshot",
+    "versioned_archive_integrity",
+    "scoped_academic_read_and_atomic_write_dto",
+    "scoped_monthly_preview",
+    "legacy_archive_server_verified_envelope",
+    "individual_teacher_session",
+    "exact_teacher_student_subject_month_assignment",
+    "teacher_owned_journal_create_replace_read",
+    "individual_teacher_journal_http",
+    "isolated_teacher_journal_ui",
+    "isolated_clean_report_ui",
+    "real_browser_clean_database_acceptance",
+    "concurrent_transaction_lock_acceptance",
+    "counselor_expiry_recheck_after_gate",
+    "scoped_teacher_administration_rpc",
+    "teacher_account_deny_first_reset",
+    "exact_teacher_assignment_cas",
+    "scoped_teacher_administration_navigation",
+    "teacher_admin_http_server_generated_credential",
+    "isolated_teacher_admin_ui",
+    "teacher_admin_actual_browser_postgrest_acceptance",
+    "teacher_admin_reset_assignment_actual_concurrency",
+    "legacy_journal_master_counselor_raw_read_closure",
+    "scoped_student_monthly_recap",
+    "private_master_student_returned_row_wrappers",
+    "legacy_http_deny_first",
+    "scoped_student_recap_http_ui",
+    "transactional_journal_projection_outbox",
+    "private_sheet_worker_lease_and_revision_fence",
+    "strict_sheet_worker_wire_contract",
+    "synthetic_revision_fenced_receiver",
+    "actual_postgrest_worker_synthetic_receiver_delivery",
+    "bounded_immutable_sheet_destination_reservation",
+    "typed_atomic_sheet_batch_builder",
+    "pinned_google_sheet_candidate_transport_and_readback",
+    "persistent_file_receiver_model",
+    "actual_allocator_concurrency_and_capacity_fence",
+    "actual_postgrest_reserved_slot_delivery",
+    "restricted_sheet_operator_aggregate_health",
+    "teacher_owned_current_journal_delivery_status",
+    "strict_teacher_delivery_status_http",
+    "teacher_preview_delivery_status",
+    "teacher_scoped_single_journal_csv_export",
+    "strict_revision_checked_teacher_export_transport",
+    "teacher_csv_preview_download",
+    "effective_residual_privilege_inventory",
+    "disposable_negative_acl_drift_detection",
+    "explicit_individual_operator_health_grant",
+    "atomic_staff_session_operator_health_facade",
+    "strict_preview_operator_health_http",
+    "bounded_single_job_sheet_scheduler_tick",
+    "monotonic_lease_budget_and_abort_propagation",
+    "budgeted_actual_postgrest_receiver_recovery",
+    "close_seven_historical_raw_audit_select_exceptions",
+    "exact_audit_acl_drift_and_postgrest_denial",
+    "operational_retention_freeze_and_reconciliation_handoff"
+  ],
+  "excluded": [
+    "hosted_operator_enrollment",
+    "hosted_platform_acceptance",
+    "teacher_operator_enrollment_workflow",
+    "full_concurrency_acceptance",
+    "remaining_legacy_read_and_sheet_sync_review",
+    "teacher_cross_month_subject_edit_ui",
+    "teacher_operator_password_delivery_and_recovery_acceptance",
+    "clean_sheet_mirror_and_retry",
+    "clean_teacher_bulk_monthly_export_and_html_parity",
+    "clean_global_dashboard_replacement",
+    "clean_health_probe",
+    "real_sheet_receiver_and_hosted_worker",
+    "historical_sheet_backfill_and_reconciliation",
+    "master_rename_reprojection",
+    "real_sheet_live_acceptance",
+    "sheet_partition_rotation_and_retention",
+    "hosted_retention_policy_approval_and_partition_rotation",
+    "hosted_scheduler_heartbeat_and_secret_lifecycle",
+    "hosted_migration_cutover_and_restore_acceptance"
+  ],
+  "legacyFreeze": [],
+  "sourceReferences": [
+    "tests/fixtures/m042-staff-audit-prototype.sql",
+    "tests/fixtures/m045-oidc-atomic-store.sql",
+    "tests/fixtures/m047-staff-sessions.sql",
+    "tests/fixtures/m138-private-oidc-session-lifecycle.sql",
+    "tests/fixtures/m140-counselor-scoped-writer.sql",
+    "tests/fixtures/m141-counselor-session-lifecycle.sql",
+    "tests/fixtures/m142-counselor-administration.sql",
+    "tests/fixtures/m142-counselor-administration-navigation.sql",
+    "tests/fixtures/m107-scoped-master-writer-cutover.sql",
+    "tests/fixtures/m108-private-owned-master-writer.sql",
+    "tests/fixtures/m111-master-canonical-db.sql",
+    "tests/fixtures/m113-master-row-transaction.sql",
+    "tests/fixtures/m121-atomic-master-bootstrap.sql",
+    "tests/fixtures/m123-staff-master-scoped-list.sql",
+    "tests/fixtures/m124-student-create-preinsert-reservation.sql",
+    "tests/fixtures/m125-staff-student-row-bridge.sql",
+    "tests/fixtures/m126-student-update-status-transaction.sql",
+    "tests/fixtures/m128-student-scoped-read-cas.sql",
+    "tests/fixtures/m129-student-scoped-keyset-list.sql",
+    "tests/fixtures/m134-student-atomic-bootstrap.sql",
+    "tests/fixtures/m136-student-write-maintenance.sql",
+    "tests/fixtures/m101-scoped-academic-writer-cutover.sql",
+    "tests/fixtures/m104-scoped-journal-writer-cutover.sql",
+    "supabase/migrations/20261022000400_academic_data_and_attitudes.sql",
+    "supabase/migrations/20260810000200_create_journal_rpc.sql",
+    "supabase/migrations/20260810000300_update_journal_rpc.sql",
+    "tests/fixtures/m088-preview-metadata-contract.sql",
+    "server/api/_lib/studentMonthlyPreview.js",
+    "server/api/_lib/studentReportDraftArchives.js"
+  ],
+  "rollback": "deny_first_forward_repair",
+  "approvals": {
+    "owner": null,
+    "securityReviewer": null,
+    "stagingOperator": null,
+    "productionOperator": null
+  },
+  "rawDmlRemainsDenied": [
+    "students",
+    "teachers",
+    "subjects",
+    "journals",
+    "journal_students",
+    "student_academic_profiles",
+    "student_monthly_attitudes",
+    "journal_audit_logs",
+    "student_report_draft_archives"
+  ],
+  "contract": "clean-m143",
+  "archiveDigest": {
+    "new": "pg-jsonb-v1",
+    "existing": "legacy-node-v1",
+    "legacyPolicy": "preserve_bytes_verify_original_node_digest_in_trusted_server_before_browser"
+  }
+}

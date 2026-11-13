@@ -1,0 +1,19 @@
+.counselor-page { min-height: 100vh; padding: 18px 12px 50px; }
+.counselor-card { width: min(960px, 100%); margin: 0 auto; }
+.counselor-heading { display:flex; gap:16px; align-items:start; justify-content:space-between; }
+.counselor-heading h1 { margin-bottom:4px; }
+.counselor-toolbar { display:grid; grid-template-columns: minmax(200px,1fr) minmax(260px,2fr); gap:12px; margin:20px 0; }
+.counselor-toolbar label,.counselor-editor label,.counselor-login label { display:flex; flex-direction:column; gap:6px; font-weight:700; margin-top:12px; }
+.counselor-login { display:grid; gap:10px; margin-top:20px; }
+.counselor-editor { margin:16px 0; padding:20px; background:var(--surface,#fff); border:1px solid var(--border,#e2e8f0); border-radius:16px; }
+.counselor-editor h2,.counselor-existing h2 { font-size:20px; margin:0 0 6px; }
+.counselor-editor textarea { min-height:120px; resize:vertical; }
+.counselor-caption,.counselor-privacy { color:var(--muted,#64748b); font-size:13px; line-height:1.5; }
+.counselor-actions,.counselor-pagination { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:16px; }
+.counselor-existing { margin-top:26px; }
+.counselor-report-list { display:grid; gap:8px; }
+.counselor-report-list button { display:flex; justify-content:space-between; gap:12px; align-items:center; text-align:left; border:1px solid var(--border,#cbd5e1); padding:12px; border-radius:12px; background:var(--surface,#fff); cursor:pointer; }
+.counselor-report-list button:focus-visible { outline:3px solid #2563eb; outline-offset:2px; }
+.counselor-report-list button span { font-size:12px; color:var(--muted,#64748b); }
+.counselor-privacy { margin-top:22px; }
+@media(max-width:700px){ .counselor-toolbar {grid-template-columns:1fr;} .counselor-heading{flex-direction:column;} }

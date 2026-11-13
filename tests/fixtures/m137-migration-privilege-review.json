@@ -1,0 +1,573 @@
+{
+  "milestone": "M-137",
+  "status": "review_only_blocked",
+  "reviewedSource": "f21924eeef59327a57f40fb268f3e06b0cc4bf8f",
+  "stagingReady": false,
+  "productionReady": false,
+  "activateWriters": false,
+  "approvedHostedDeployment": false,
+  "scope": "repository SQL inventory and disposable PostgreSQL catalog; no hosted connection",
+  "inventory": [
+    {
+      "path": "supabase/migrations/20260810000100_core_schema.sql",
+      "gitBlob": "d2de4b7772309071e8b61ddfee360166d619ae36",
+      "classification": "existing_migration"
+    },
+    {
+      "path": "supabase/migrations/20260810000200_create_journal_rpc.sql",
+      "gitBlob": "966db96a90610e69835c670cc5d037fefe6afe67",
+      "classification": "existing_migration"
+    },
+    {
+      "path": "supabase/migrations/20260810000300_update_journal_rpc.sql",
+      "gitBlob": "98ac38888fcf30263eea44f7690394df9f605154",
+      "classification": "existing_migration"
+    },
+    {
+      "path": "supabase/migrations/20260810000400_local_hardening.sql",
+      "gitBlob": "d12ab209de264d1ce9cd99b6acb372899c018b07",
+      "classification": "existing_migration"
+    },
+    {
+      "path": "supabase/migrations/20260811000100_admin_teacher_integrity.sql",
+      "gitBlob": "72717c4da33c7700b409977b6e770b41d734532c",
+      "classification": "existing_migration"
+    },
+    {
+      "path": "supabase/migrations/20260811000200_admin_student_integrity.sql",
+      "gitBlob": "9584c4c20cefb5cce4e97cb6819899bc26181460",
+      "classification": "existing_migration"
+    },
+    {
+      "path": "supabase/migrations/20260811000300_admin_subject_integrity.sql",
+      "gitBlob": "e655a8057d23ee31c4863f783ef8fde745c1e933",
+      "classification": "existing_migration"
+    },
+    {
+      "path": "supabase/migrations/20261022000100_counselor_report_foundation.sql",
+      "gitBlob": "2b1acc69b4e1f24e98be7b695348e3613adde77a",
+      "classification": "existing_migration"
+    },
+    {
+      "path": "supabase/migrations/20261022000200_counselor_write_rpc.sql",
+      "gitBlob": "bdddcc02ef5bef3fe232ab0f8bfd2775c6549d44",
+      "classification": "existing_migration"
+    },
+    {
+      "path": "supabase/migrations/20261022000300_admin_counselor_review.sql",
+      "gitBlob": "970c7667febd3cd91494bbeb058da3baa4251d61",
+      "classification": "existing_migration"
+    },
+    {
+      "path": "supabase/migrations/20261022000400_academic_data_and_attitudes.sql",
+      "gitBlob": "821053f231c5b3813c492e78b9a2e0723fc1103c",
+      "classification": "existing_migration"
+    },
+    {
+      "path": "supabase/migrations/20261022000500_student_draft_report_archives.sql",
+      "gitBlob": "1c13751d16e3ec49fa5cd6944674f7fc2899680a",
+      "classification": "existing_migration"
+    },
+    {
+      "path": "supabase/migrations/20261022000600_draft_archive_integrity.sql",
+      "gitBlob": "1cd6765fd1de415a5768ade43cb81992ebf04b5b",
+      "classification": "existing_migration"
+    },
+    {
+      "path": "supabase/migrations/20261023000100_trigger_function_execute_hardening.sql",
+      "gitBlob": "1e0c36264df69a266a96d72ef41e9b35cecbe38d",
+      "classification": "existing_migration"
+    },
+    {
+      "path": "tests/fixtures/m042-staff-audit-prototype.sql",
+      "gitBlob": "53a8daffd44aa8be336cca7be295f994e7bf22fa",
+      "classification": "design_reference_only"
+    },
+    {
+      "path": "tests/fixtures/m045-oidc-atomic-store.sql",
+      "gitBlob": "ae8588a0b3402fb76dbd72ab746b0ce64120ced9",
+      "classification": "design_reference_only"
+    },
+    {
+      "path": "tests/fixtures/m047-staff-sessions.sql",
+      "gitBlob": "8b67d9c08669674d5338d9c7f4ffbb2b01e63492",
+      "classification": "mixed_fixture_split_required"
+    },
+    {
+      "path": "tests/fixtures/m049-scoped-object-atomic-audit.sql",
+      "gitBlob": "3d4a8b879e24d74e97c7bbe61dad447f3caff98b",
+      "classification": "mixed_fixture_split_required"
+    },
+    {
+      "path": "tests/fixtures/m050-concurrent-audit-idempotency.sql",
+      "gitBlob": "216e144801ebc83bdecf49f735a58fd14ddf1400",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m051-scoped-real-profile-transaction.sql",
+      "gitBlob": "671ad0c49943a1c448c8100b896122f004aad790",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m052-scoped-real-attitudes-transaction.sql",
+      "gitBlob": "b69430ed99ea73444298a4ffc571d3da19043943",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m054-counselor-self-correction.sql",
+      "gitBlob": "4864cbc88422cc0ee8d8b91f98ba3d8b88529a83",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m056-atomic-archive-candidate.sql",
+      "gitBlob": "a76704561f4ca3a5391d2ce3db2f1289152cbf40",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m058-multisource-atomic-snapshot.sql",
+      "gitBlob": "1360f1ffdabc1d1e096e2a3869df09c0da700809",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m059-student-write-gates.sql",
+      "gitBlob": "8fb8164c97f737fc2cefa30a5dae0a3686f17e6d",
+      "classification": "mixed_fixture_split_required"
+    },
+    {
+      "path": "tests/fixtures/m062-gated-academic-writes.sql",
+      "gitBlob": "26618f155250765084d060022e3cc8389f400f34",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m079-http-concurrency.sql",
+      "gitBlob": "35ca52e004782229c4f52a13ffcfe26736ea5bc1",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m080-scoped-gate-http.sql",
+      "gitBlob": "737437da35b57cea74c7af0eaac67938886e313c",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m082-scoped-epoch-locks.sql",
+      "gitBlob": "59626e8b44cac33b0a0b4735a8f5f76dd5de0ede",
+      "classification": "mixed_fixture_split_required"
+    },
+    {
+      "path": "tests/fixtures/m083-transaction-rollback.sql",
+      "gitBlob": "ba0b38c101f57b074baf07f034aaf8de90a8ad50",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m084-server-digest-proof.sql",
+      "gitBlob": "1e7121101f6b6b71c2014b5b5279ed955c892fd8",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m085-canonical-transport-proof.sql",
+      "gitBlob": "fa99b09a50b798b51167f270f8414460a6d00b18",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m086-db-generated-archive-hash.sql",
+      "gitBlob": "e7eeb765c2b016e597005705e41c0c04660c4395",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m088-preview-metadata-contract.sql",
+      "gitBlob": "329ea451912e5a1ddcecc15e827fcd9db901deec",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m089-restricted-archive-entrypoint.sql",
+      "gitBlob": "06105a28a97b7047da99b8bb5d1281388d6e5f21",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m092-staff-scoped-archive-audit.sql",
+      "gitBlob": "ef89e8315e416816c7dbbd66cfec3a94b9f18b2f",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m093-concurrent-staff-revocation.sql",
+      "gitBlob": "3149504bdf5cb6add1204b18ae6af96edcabd971",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m094-staff-role-epoch-race.sql",
+      "gitBlob": "1385a9581bfe1f9bea69e030c80c6e5e78590884",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m096-student-writer-privilege-cutover.sql",
+      "gitBlob": "6c5bc452b0d2a4b91b586ead72894cd94573b7b8",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m097-student-full-dml-privilege-cutover.sql",
+      "gitBlob": "5edd81f30c5dff6ee42d29dcd308707c54484043",
+      "classification": "design_reference_only"
+    },
+    {
+      "path": "tests/fixtures/m099-private-owned-archive-pilot.sql",
+      "gitBlob": "dd83f42d93629b96781fcacd4c53b1a4c61b2879",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m100-cookie-to-private-db-bridge.sql",
+      "gitBlob": "12cac458aed352f7db7ed5065403df8afc874856",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m101-scoped-academic-writer-cutover.sql",
+      "gitBlob": "b01bd50ed04399561a27e6ce874075e41b8fdcc5",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m104-scoped-journal-writer-cutover.sql",
+      "gitBlob": "317901e078e71d25b565540a3ddf665806615d29",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m105-private-staff-scope-privileges.sql",
+      "gitBlob": "918ad125e40738095ee017a47707710f7fda0b29",
+      "classification": "design_reference_only"
+    },
+    {
+      "path": "tests/fixtures/m107-epoch-reader-privilege-fix.sql",
+      "gitBlob": "21f536e2444f54125443cae43483d285b759c41e",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m107-scoped-master-writer-cutover.sql",
+      "gitBlob": "784c2b3e19aebb2cb2bf775cff8d68e25255b8e6",
+      "classification": "mixed_fixture_split_required"
+    },
+    {
+      "path": "tests/fixtures/m108-private-owned-master-writer.sql",
+      "gitBlob": "3d93e02b8a4f69d239b7f8912d049fffe8f5388f",
+      "classification": "mixed_fixture_split_required"
+    },
+    {
+      "path": "tests/fixtures/m109-master-role-epoch-races.sql",
+      "gitBlob": "8cb77ecb369df714d66c89edb6522efc2da3dbb2",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m111-master-canonical-db.sql",
+      "gitBlob": "3fd414d30be1743c2fb5c4cf29462a35aff0d6e8",
+      "classification": "mixed_fixture_split_required"
+    },
+    {
+      "path": "tests/fixtures/m112-staff-master-cookie-bridge.sql",
+      "gitBlob": "f94e776f3418e45bd7e3031c5a017b0ab8c6e65e",
+      "classification": "mixed_fixture_split_required"
+    },
+    {
+      "path": "tests/fixtures/m113-master-row-transaction.sql",
+      "gitBlob": "6e805587a8ecf1fd6dca1e19a6796ee0af85aa8a",
+      "classification": "mixed_fixture_split_required"
+    },
+    {
+      "path": "tests/fixtures/m121-atomic-master-bootstrap.sql",
+      "gitBlob": "ac47e38ad20ec2479bdab020ed0c8ed2402b9310",
+      "classification": "design_reference_only"
+    },
+    {
+      "path": "tests/fixtures/m122-atomic-bootstrap-postgrest.sql",
+      "gitBlob": "5ed12ce2102bef6e072e01af42bdf9d60ac1582b",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m123-staff-master-scoped-list.sql",
+      "gitBlob": "40f8cdf6751c68e5cd09b85452b7ad4c28f061e5",
+      "classification": "mixed_fixture_split_required"
+    },
+    {
+      "path": "tests/fixtures/m124-student-create-preinsert-reservation.sql",
+      "gitBlob": "18169fb1d642146bdf69dabcaf37f4bb80db988b",
+      "classification": "mixed_fixture_split_required"
+    },
+    {
+      "path": "tests/fixtures/m125-staff-student-row-bridge.sql",
+      "gitBlob": "2ac1f5e48fd940714316ce6ba41c5d7499e8d5d8",
+      "classification": "design_reference_only"
+    },
+    {
+      "path": "tests/fixtures/m126-student-update-status-transaction.sql",
+      "gitBlob": "daa54ccea2bf95c9510488a25eab3a7a128a40de",
+      "classification": "mixed_fixture_split_required"
+    },
+    {
+      "path": "tests/fixtures/m128-student-scoped-read-cas.sql",
+      "gitBlob": "7ea131f7850c87cea923a5083ffc481ca7352bc8",
+      "classification": "mixed_fixture_split_required"
+    },
+    {
+      "path": "tests/fixtures/m129-student-scoped-keyset-list.sql",
+      "gitBlob": "2f8c9839b7f65fbc10074327f0b6a17f91604312",
+      "classification": "mixed_fixture_split_required"
+    },
+    {
+      "path": "tests/fixtures/m134-student-atomic-bootstrap.sql",
+      "gitBlob": "bed8160991e451ec2eb571e84609da761f514910",
+      "classification": "design_reference_only"
+    },
+    {
+      "path": "tests/fixtures/m134-student-bootstrap-test-controls.sql",
+      "gitBlob": "d5df14c02b1366c40dee5cef525847302956986b",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m136-student-maintenance-test-controls.sql",
+      "gitBlob": "4fdee16eb397e661a71360308064aded9c9cab7f",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m136-student-write-maintenance.sql",
+      "gitBlob": "01ccf8ffa326f94ec3798d71fc1873f39e0f49c6",
+      "classification": "design_reference_only"
+    },
+    {
+      "path": "tests/fixtures/m138-auth-test-controls.sql",
+      "gitBlob": "154c68c01d7001217139261bed014e8cd27d3a02",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m138-private-oidc-session-lifecycle.sql",
+      "gitBlob": "3a609fcb000892e96de8616250a8d4774fdfc810",
+      "classification": "design_reference_only"
+    },
+    {
+      "path": "tests/fixtures/m140-counselor-scoped-writer.sql",
+      "gitBlob": "85749f33fb47365bb883773691d1af46e6706497",
+      "classification": "design_reference_only"
+    },
+    {
+      "path": "tests/fixtures/m140-counselor-test-controls.sql",
+      "gitBlob": "9bd39d6278e82fed783a34902269a9904fb1897f",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m141-counselor-session-lifecycle.sql",
+      "gitBlob": "ea0033e681cdeb02f8958caac570dc049e83224c",
+      "classification": "design_reference_only"
+    },
+    {
+      "path": "tests/fixtures/m141-counselor-test-controls.sql",
+      "gitBlob": "fad86b7720d929abf6432fecee116de66511e725",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m142-counselor-administration.sql",
+      "gitBlob": "549921767aff5b4f7c3fd3d5a5f46b437c942c65",
+      "classification": "design_reference_only"
+    },
+    {
+      "path": "tests/fixtures/m142-counselor-administration-test-seed.sql",
+      "gitBlob": "01645d0d3c955c54dc7b892e07259e70250626ca",
+      "classification": "historical_or_test_only"
+    },
+    {
+      "path": "tests/fixtures/m142-counselor-administration-navigation.sql",
+      "gitBlob": "c666ce533246cf762a26f2d0ba39781a2de755f1",
+      "classification": "design_reference_only"
+    }
+  ],
+  "phases": [
+    {
+      "id": "BASE",
+      "dependsOn": [],
+      "references": [
+        "scripts/supabase-catalog-readonly-preflight.sql"
+      ],
+      "decision": "Confirm isolated target identity, schema history, extensions, role inheritance/default ACL, existing 14 migrations and duplicate identity data; read-only preflight before any DDL."
+    },
+    {
+      "id": "AUTH",
+      "dependsOn": [
+        "BASE"
+      ],
+      "references": [
+        "tests/fixtures/m042-staff-audit-prototype.sql",
+        "tests/fixtures/m045-oidc-atomic-store.sql",
+        "tests/fixtures/m047-staff-sessions.sql",
+        "tests/fixtures/m105-private-staff-scope-privileges.sql",
+        "tests/fixtures/m138-private-oidc-session-lifecycle.sql"
+      ],
+      "decision": "Design restricted private OIDC subject lookup and atomic issue/resolve/revoke lifecycle; do not regrant M-047 invoker or raw session/identity privileges. Separate synthetic seeds; review PKCE verifier exposure and operator provisioning."
+    },
+    {
+      "id": "SCOPES",
+      "dependsOn": [
+        "AUTH"
+      ],
+      "references": [
+        "tests/fixtures/m049-scoped-object-atomic-audit.sql",
+        "tests/fixtures/m059-student-write-gates.sql",
+        "tests/fixtures/m082-scoped-epoch-locks.sql",
+        "tests/fixtures/m107-scoped-master-writer-cutover.sql"
+      ],
+      "decision": "Design explicit category/student scopes, gate backfill for existing students and singleton master epoch; never copy synthetic staff/grants, broad table locks or experimental hold writers. Coordinate all source writers or isolate pilot."
+    },
+    {
+      "id": "RESTRICTED_OWNERS",
+      "dependsOn": [
+        "SCOPES"
+      ],
+      "references": [
+        "tests/fixtures/m097-student-full-dml-privilege-cutover.sql",
+        "tests/fixtures/m105-private-staff-scope-privileges.sql",
+        "tests/fixtures/m108-private-owned-master-writer.sql",
+        "tests/fixtures/m111-master-canonical-db.sql",
+        "tests/fixtures/m124-student-create-preinsert-reservation.sql"
+      ],
+      "decision": "Review least-privilege NOLOGIN/NOBYPASSRLS owners and column lock policies; preflight normalized category/code duplicates before unique index; revoke raw DML and legacy RPCs only with compatible app under closed ingress. Strip seeds/probes and remove hold arguments."
+    },
+    {
+      "id": "GUARDED_RPCS",
+      "dependsOn": [
+        "RESTRICTED_OWNERS"
+      ],
+      "references": [
+        "tests/fixtures/m112-staff-master-cookie-bridge.sql",
+        "tests/fixtures/m113-master-row-transaction.sql",
+        "tests/fixtures/m121-atomic-master-bootstrap.sql",
+        "tests/fixtures/m123-staff-master-scoped-list.sql",
+        "tests/fixtures/m125-staff-student-row-bridge.sql",
+        "tests/fixtures/m126-student-update-status-transaction.sql",
+        "tests/fixtures/m128-student-scoped-read-cas.sql",
+        "tests/fixtures/m129-student-scoped-keyset-list.sql",
+        "tests/fixtures/m134-student-atomic-bootstrap.sql",
+        "tests/fixtures/m140-counselor-scoped-writer.sql"
+      ],
+      "decision": "Implement reviewed production-shaped signatures and restricted wrappers; reconcile all server call signatures including existing p_hold_ms=0 before removing hold parameters; no helper can bypass staff scope, CAS or audit."
+    },
+    {
+      "id": "BARRIER",
+      "dependsOn": [
+        "GUARDED_RPCS"
+      ],
+      "references": [
+        "tests/fixtures/m136-student-write-maintenance.sql"
+      ],
+      "decision": "Install closed private DB barrier and independently authorized operator control while ingress is closed; retain barrier and audit throughout rollback. Test trigger/row locks, inherited privileges, existing writers, lock budget."
+    },
+    {
+      "id": "REHEARSAL",
+      "dependsOn": [
+        "BARRIER"
+      ],
+      "references": [
+        "tests/m137-catalog-review.sql",
+        "tests/m137-auth-privilege-postgrest.test.mjs",
+        "tests/fixtures/m136-student-maintenance-test-controls.sql",
+        "tests/m138-private-auth-postgrest.test.mjs",
+        "tests/m140-counselor-writer-postgrest.test.mjs"
+      ],
+      "decision": "Disposable-only fresh baseline and separately reviewed clean migration pack, forward and failed-transaction/rollback rehearsal; catalog and HTTP negative tests, no test helper or seed in hosted schema, synthetic data only."
+    },
+    {
+      "id": "HOSTED_ACCEPTANCE",
+      "dependsOn": [
+        "REHEARSAL"
+      ],
+      "references": [
+        "tests/fixtures/m132-staging-readiness-review.json"
+      ],
+      "decision": "Require explicit owner/security/operator approvals, isolated project identity, real OIDC + database + ingress proof, dependency remediation and rollout/rollback signoff. Never activate automatically."
+    }
+  ],
+  "findings": [
+    {
+      "id": "SESSION_RPC_REVOKED",
+      "priority": "P0",
+      "state": "candidate_remediated_hosted_pending",
+      "evidence": [
+        "server/api/_lib/staffSessionStore.js",
+        "server/api/_lib/staffOidcPreviewRoutes.js",
+        "tests/fixtures/m105-private-staff-scope-privileges.sql",
+        "tests/fixtures/m138-private-oidc-session-lifecycle.sql",
+        "tests/m138-private-auth-postgrest.test.mjs"
+      ],
+      "remediation": "M-138: private restricted lifecycle for issue/resolve/revoke; do not restore table DML or old invoker grants. M-138 candidate supersedes the historical boundary; require real disposable CI and later clean migration/hosted acceptance."
+    },
+    {
+      "id": "OIDC_DIRECTORY_MISSING",
+      "priority": "P0",
+      "state": "candidate_remediated_hosted_pending",
+      "evidence": [
+        "server/api/_lib/staffOidcPreviewRoutes.js",
+        "tests/fixtures/m138-private-oidc-session-lifecycle.sql",
+        "tests/m138-private-auth-postgrest.test.mjs"
+      ],
+      "remediation": "M-138: exact issuer-bound subject lookup with active role and separate provisioning; no SQL implementation exists in current SQL inventory. M-138 candidate supersedes the historical boundary; require real disposable CI and later clean migration/hosted acceptance."
+    },
+    {
+      "id": "ATTEMPT_RAW_PRIVILEGES",
+      "priority": "P0",
+      "state": "candidate_remediated_hosted_pending",
+      "evidence": [
+        "tests/fixtures/m045-oidc-atomic-store.sql",
+        "tests/fixtures/m138-private-oidc-session-lifecycle.sql",
+        "tests/m138-private-auth-postgrest.test.mjs"
+      ],
+      "remediation": "Review private restricted atomic create/consume and cleanup; raw service-role SELECT exposes PKCE verifier/nonce and INSERT/DELETE bypasses workflow. M-138 candidate supersedes the historical boundary; require real disposable CI and later clean migration/hosted acceptance."
+    },
+    {
+      "id": "MIXED_FIXTURES_AND_HOLD_ARGUMENTS",
+      "priority": "P0",
+      "state": "observed",
+      "evidence": [
+        "tests/fixtures/m047-staff-sessions.sql",
+        "tests/fixtures/m124-student-create-preinsert-reservation.sql",
+        "tests/fixtures/m129-student-scoped-keyset-list.sql"
+      ],
+      "remediation": "Extract reviewed additive migrations from design references, no synthetic data/probes; reconcile API signatures after removing hold/test arguments."
+    },
+    {
+      "id": "HOSTED_ACL_AND_ALL_WRITERS",
+      "priority": "P0",
+      "state": "unverified",
+      "evidence": [
+        "tests/fixtures/m095-source-writer-cutover-gates.json",
+        "tests/fixtures/m090-archive-security-release-gates.json",
+        "tests/fixtures/m140-counselor-scoped-writer.sql",
+        "docs/counselor-reports/m140-counselor-writer-security.md"
+      ],
+      "remediation": "Inspect effective role/column privileges, RLS and policies, exposed schemas, owner/default ACL, inherited memberships, all ten writer surfaces and old ingress; no hosted approval."
+    },
+    {
+      "id": "DEPENDENCY_AUDIT",
+      "priority": "P0",
+      "state": "candidate_remediated_hosted_pending",
+      "evidence": [
+        "package-lock.json",
+        "tests/fixtures/m139-dependency-security.json",
+        "scripts/m139-dependency-security.mjs",
+        "tests/m139-dependency-security.test.mjs",
+        "docs/counselor-reports/m139-dependency-security-remediation.md"
+      ],
+      "remediation": "Record full and omit-dev npm advisory evidence; triage exact vulnerable nodes and patched ranges; no blind npm audit fix --force or deployment. M-139 candidate updates locked development packages; strict full and omit-dev zero-advisory gate, exact commit CI required. No hosted approval."
+    }
+  ],
+  "rollback": {
+    "mode": "deny_first",
+    "steps": [
+      "Close ingress and independent HTTP barrier; stop new login and writes.",
+      "Close DB control and drain admitted transactions; verify source/gate/audit and revoke pilot sessions through restricted operator.",
+      "Keep barriers and audit history; roll back app only to compatible version while closed; do not re-enable raw DML or remove barrier.",
+      "Rehearse failed additive DDL transaction and forward-only repair in disposable clean database; explicit reviewed down plan where data preservation is demonstrated.",
+      "Recheck catalog, HTTP denials and immutable archives; reopen only after new approvals."
+    ],
+    "forbidden": [
+      "copy_fixture_to_hosted",
+      "restore_m047_invoker_grants",
+      "restore_legacy_raw_dml",
+      "unset_flags_as_rollback",
+      "drop_audit_history",
+      "blind_audit_fix_force",
+      "auto_deploy"
+    ]
+  }
+}

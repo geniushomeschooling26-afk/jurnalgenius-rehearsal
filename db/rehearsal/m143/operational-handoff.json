@@ -1,0 +1,112 @@
+{
+  "milestone": "M-143E3C4D",
+  "status": "candidate_only_blocked",
+  "disposableBaseline": {
+    "commit": "2ed2f45a6e9ec274edb457551e5946957d4a0e0f",
+    "run": 43372329174,
+    "offline": 418,
+    "jobs": 4
+  },
+  "candidatePacks": 13,
+  "rawAuditSelectExceptions": [],
+  "closedAuditTables": [
+    "public.m140_counselor_write_audits",
+    "public.m142_counselor_admin_audits",
+    "public.m107_master_write_audits",
+    "public.m124_student_create_audits",
+    "public.m126_student_mutation_audits",
+    "public.m101_academic_write_audits",
+    "public.m104_journal_write_audits"
+  ],
+  "retention": {
+    "automaticDeletion": false,
+    "slotReuse": false,
+    "partitionRotation": false,
+    "historicalBackfill": false,
+    "automaticReconciliationWrite": false,
+    "policyApproved": false,
+    "owner": null,
+    "durationDays": null
+  },
+  "hostedGates": [
+    {
+      "id": "owner_security_staging_authorization",
+      "passed": false,
+      "evidence": null
+    },
+    {
+      "id": "target_project_role_default_acl_review",
+      "passed": false,
+      "evidence": null
+    },
+    {
+      "id": "backup_restore_and_history_comparison",
+      "passed": false,
+      "evidence": null
+    },
+    {
+      "id": "real_oidc_and_staff_operator_enrollment",
+      "passed": false,
+      "evidence": null
+    },
+    {
+      "id": "teacher_counselor_credential_delivery_revocation_recovery",
+      "passed": false,
+      "evidence": null
+    },
+    {
+      "id": "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+      "passed": false,
+      "evidence": null
+    },
+    {
+      "id": "source_writer_legacy_cutover_inventory",
+      "passed": false,
+      "evidence": null
+    },
+    {
+      "id": "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+      "passed": false,
+      "evidence": null
+    },
+    {
+      "id": "real_receiver_retry_reconciliation_and_capacity",
+      "passed": false,
+      "evidence": null
+    },
+    {
+      "id": "host_scheduler_trigger_deadline_heartbeat_alerts",
+      "passed": false,
+      "evidence": null
+    },
+    {
+      "id": "privacy_retention_rotation_and_disposal_approval",
+      "passed": false,
+      "evidence": null
+    },
+    {
+      "id": "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+      "passed": false,
+      "evidence": null
+    },
+    {
+      "id": "m095_all_writer_surfaces_live_approved",
+      "passed": false,
+      "evidence": null
+    },
+    {
+      "id": "m090_all_archive_security_live_approved",
+      "passed": false,
+      "evidence": null
+    },
+    {
+      "id": "production_operator_cutover_and_rollback_approval",
+      "passed": false,
+      "evidence": null
+    }
+  ],
+  "productionReady": false,
+  "stagingReady": false,
+  "activateWriters": false,
+  "approvedHostedDeployment": false
+}

@@ -1,0 +1,31 @@
+{
+  "name": "jurnal-genius-vite-react",
+  "private": true,
+  "version": "1.0.2",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "preflight:production": "node scripts/production-preflight.mjs",
+    "smoke:security": "node scripts/security-gate-smoke.mjs",
+    "smoke:function-budget": "node scripts/function-budget-smoke.mjs",
+    "qa:offline": "node --test tests/m144b2-backup-restore.test.mjs tests/m144b1-pg17-portability.test.mjs tests/m144a-staging-preflight.test.mjs tests/m143v-operational-closure.test.mjs tests/m143u-sheet-scheduler.test.mjs tests/m143t-operator-health.test.mjs tests/m143s-residual-privilege.test.mjs tests/m143r-teacher-export.test.mjs tests/m143q-delivery-status.test.mjs tests/m143p-health-contract.test.mjs tests/m143o-sheet-slot.test.mjs tests/m143n-sheet-worker.test.mjs tests/m143n-sheet-outbox.test.mjs tests/m143m-legacy-closure.test.mjs tests/m143l-teacher-admin-ui.test.mjs tests/m143l-teacher-admin-http.test.mjs tests/m143k-clean-contract.test.mjs tests/m143j-concurrency-contract.test.mjs tests/m143i-fullstack-contract.test.mjs tests/m143h-clean-ui.test.mjs tests/m143g-teacher-http.test.mjs tests/m143f-clean-contract.test.mjs tests/m143e-clean-http.test.mjs tests/m143d-clean-contract.test.mjs tests/m143c-clean-contract.test.mjs tests/m143b-clean-contract.test.mjs tests/m143-clean-pack.test.mjs tests/m142-counselor-admin-http.test.mjs tests/m142-counselor-administration.test.mjs tests/m141-counselor-lifecycle.test.mjs tests/m058-multisource-candidate-isolation.test.mjs tests/m061-writer-surface-inventory.test.mjs tests/m062-gated-writer-isolation.test.mjs tests/m070-snapshot-contract.test.mjs tests/m081-writer-coordination.test.mjs tests/m090-archive-release-readiness.test.mjs tests/m091-archive-authorization-contract.test.mjs tests/m092-staff-scoped-archive-contract.test.mjs tests/m093-concurrent-staff-revocation-contract.test.mjs tests/m094-role-epoch-contract.test.mjs tests/m095-writer-cutover-readiness.test.mjs tests/m096-student-writer-contract.test.mjs tests/m097-student-full-dml-contract.test.mjs tests/m098-staff-archive-bridge.test.mjs tests/m099-private-owned-archive-contract.test.mjs tests/m100-cookie-private-db-bridge-contract.test.mjs tests/m101-scoped-academic-writer-contract.test.mjs tests/m102-journal-cutover-preflight.test.mjs tests/m103-journal-legacy-contract.test.mjs tests/m104-scoped-journal-writer-contract.test.mjs tests/m105-private-staff-scope-contract.test.mjs tests/m106-shared-master-preflight.test.mjs tests/m107-scoped-master-writer-contract.test.mjs tests/m108-private-owned-master-contract.test.mjs tests/m109-master-role-epoch-contract.test.mjs tests/m110-master-endpoint-compatibility.test.mjs tests/m111-master-canonical-contract.test.mjs tests/m112-staff-master-bridge.test.mjs tests/m113-master-row-contract.test.mjs tests/m114-staff-master-preview-cutover.test.mjs tests/m115-staff-master-ui-bootstrap.test.mjs tests/m116-staff-master-scoped-read.test.mjs tests/m117-staff-oidc-preview-routes.test.mjs tests/m118-staff-oidc-rate-failclosed.test.mjs tests/m119-staff-oidc-negative-http.test.mjs tests/m120-oidc-to-master-session-integration.test.mjs tests/m121-atomic-master-bootstrap.test.mjs tests/m122-atomic-bootstrap-contract.test.mjs tests/m123-staff-master-list-contract.test.mjs tests/m124-student-preinsert-contract.test.mjs tests/m125-staff-student-preview.test.mjs tests/m126-student-update-status-contract.test.mjs tests/m127-staff-student-mutation.test.mjs tests/m128-staff-student-read.test.mjs tests/m129-staff-student-list.test.mjs tests/m130-staff-student-ui.test.mjs tests/m131-browser-contract.test.mjs tests/m132-staging-readiness.test.mjs tests/m133-staff-oidc-router.test.mjs tests/m134-student-bootstrap-contract.test.mjs tests/m135-student-rate-failclosed.test.mjs tests/m136-student-write-barrier.test.mjs tests/m137-migration-review.test.mjs tests/m138-private-auth-lifecycle.test.mjs tests/m139-dependency-security.test.mjs tests/m140-counselor-writer.test.mjs tests/m053-counselor-auto-inclusion.test.mjs tests/counselor-reports.test.mjs tests/admin-counselor-review.test.mjs tests/academic-action-audit.test.mjs",
+    "audit:staging": "node scripts/m132-staging-readiness.mjs",
+    "audit:m144a": "node scripts/m144a-staging-preflight.mjs",
+    "audit:migrations": "node scripts/m137-migration-review.mjs",
+    "audit:dependency-lock": "node scripts/m139-dependency-security.mjs --lock-only"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.7.0",
+    "vite": "7.3.8"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
+

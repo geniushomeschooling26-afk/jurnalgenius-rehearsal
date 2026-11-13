@@ -1,0 +1,36 @@
+{
+  "milestone": "M-090",
+  "status": "review_only_not_activated",
+  "productionReady": false,
+  "observedRoute": "server/api/admin/report-draft-archives.js",
+  "observedRouteAuth": "requireAcademicSession",
+  "disabledPrototypes": [
+    "server/api/_lib/staffIndividualSession.js",
+    "server/api/_lib/staffAcademicEndpointGuard.js",
+    "server/api/_lib/staffAcademicObjectScope.js"
+  ],
+  "testOnlyBoundary": "tests/fixtures/m089-restricted-archive-entrypoint.sql",
+  "risk": "Test-only service_role + postgres SECURITY DEFINER is not an individual-staff or object authorization model",
+  "releaseGates": {
+    "individualStaffIdentity": false,
+    "liveRevocableStaffSession": false,
+    "routeLevelStaffAuthorization": false,
+    "atomicStudentObjectAuthorization": false,
+    "authorizationBoundToSameArchiveTransaction": false,
+    "immutableAuditWithRealActor": false,
+    "narrowlyOwnedDefinerWithReviewedRLS": false,
+    "removeServiceRoleDirectInsertAndRawRPCInLiveDatabase": false,
+    "removeGlobalShareSourceTableLock": false,
+    "coordinateEveryActiveSourceWriter": false,
+    "sourceDerivedSnapshotAndMetadata": false,
+    "canonicalDigestAgreementAcrossRuntimes": false,
+    "fullConcurrencyAndRollbackProof": false,
+    "explicitProductionApproval": false
+  },
+  "nonGoals": [
+    "No school authentication rollout",
+    "No production Supabase migration or direct service_role privilege change",
+    "No import of dormant staff prototypes into live routes",
+    "No parent report publication and no PDF/Excel design changes"
+  ]
+}

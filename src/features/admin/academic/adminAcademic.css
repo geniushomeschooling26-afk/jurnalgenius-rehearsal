@@ -1,0 +1,13 @@
+.admin-academic-panel{padding:22px;max-width:900px}
+.admin-academic-panel label{display:flex;flex-direction:column;gap:7px;font-weight:600}
+.admin-academic-panel input,.admin-academic-panel select,.admin-academic-panel textarea{width:100%;box-sizing:border-box;max-width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}
+.admin-academic-student{max-width:530px}
+.admin-academic-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.admin-academic-form label:has(textarea){grid-column:1/-1}
+.admin-academic-actions{display:flex;grid-column:1/-1;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:14px}
+.admin-academic-caption{font-size:13px;color:var(--admin-text-muted,#64748b);line-height:1.65;margin:16px 0}
+.admin-academic-toolbar{display:grid;grid-template-columns:2fr 1fr;gap:15px}
+.admin-academic-grade-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;padding-top:12px}
+.admin-academic-grade-list select{max-width:260px}
+.admin-academic input:focus-visible,.admin-academic select:focus-visible,.admin-academic textarea:focus-visible{outline:3px solid #6478c8;outline-offset:2px}
+@media(max-width:650px){.admin-academic-toolbar,.admin-academic-form,.admin-academic-grade-list{grid-template-columns:minmax(0,1fr)}}

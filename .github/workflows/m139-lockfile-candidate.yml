@@ -1,0 +1,48 @@
+# M-139: generate a candidate lockfile in disposable CI only.
+# Read-only repository access, no publishing, deployment, or lifecycle scripts.
+name: M-139 dependency candidate resolution
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths: [.github/workflows/m139-lockfile-candidate.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Inspect compatible versions and baseline
+        run: |
+          node --version
+          npm --version
+          npm view vite@7 version engines --json --registry=https://registry.npmjs.org
+          npm view @vitejs/plugin-react@4.7.0 peerDependencies engines --json --registry=https://registry.npmjs.org
+          npm ci --ignore-scripts --no-audit --registry=https://registry.npmjs.org
+      - name: Resolve minimal compatible candidate without forced upgrade
+        shell: bash
+        run: |
+          npm install --save-dev --save-exact --package-lock-only --ignore-scripts --no-audit --registry=https://registry.npmjs.org vite@7 @vitejs/plugin-react@4.7.0
+          npm update --package-lock-only --ignore-scripts --no-audit --registry=https://registry.npmjs.org @babel/core baseline-browser-mapping browserslist nanoid postcss source-map-js
+          npm ci --ignore-scripts --no-audit --registry=https://registry.npmjs.org
+          node -e 'const p=require("./package-lock.json"); console.log(JSON.stringify(Object.fromEntries(Object.entries(p.packages).filter(([k,v])=>["node_modules/vite","node_modules/@vitejs/plugin-react","node_modules/esbuild","node_modules/@babel/core","node_modules/baseline-browser-mapping","node_modules/browserslist","node_modules/nanoid","node_modules/postcss","node_modules/source-map-js"].includes(k)).map(([k,v])=>[k,v.version])),null,2))'
+      - name: Audit candidate and emit exact lockfile for review
+        shell: bash
+        run: |
+          set +e
+          npm audit --json --audit-level=low --registry=https://registry.npmjs.org > "$RUNNER_TEMP/m139-all.json"
+          a=$?
+          npm audit --omit=dev --json --audit-level=low --registry=https://registry.npmjs.org > "$RUNNER_TEMP/m139-runtime.json"
+          b=$?
+          set -e
+          node scripts/m137-dependency-audit.mjs "$RUNNER_TEMP/m139-all.json" "$RUNNER_TEMP/m139-runtime.json" "$a" "$b"
+          node -e 'const fs=require("fs"); for(const file of ["package.json","package-lock.json"]){console.log("M139_BEGIN "+file); for(const line of fs.readFileSync(file,"utf8").trimEnd().split("\n")) console.log("M139_FILE "+line); console.log("M139_END "+file)}'
+      - name: Candidate build
+        run: npm run build

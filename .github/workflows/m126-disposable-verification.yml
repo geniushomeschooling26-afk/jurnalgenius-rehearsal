@@ -1,0 +1,381 @@
+# M-109/M-126 owner-requested verification on synthetic disposable Docker only.
+# This workflow must not use Supabase/Vercel credentials or deploy to any school database.
+name: M-131 Browser E2E Verification / M-141 Counselor Sessions
+
+on:
+  push:
+    branches:
+      - feat/counselor-report-foundation
+    paths:
+      - .github/workflows/m126-disposable-verification.yml
+      - server/api/_lib/staffStudentMutationM127.js
+      - server/api/_lib/staffStudentReadM128.js
+      - server/api/_lib/staffStudentListM129.js
+      - server/api/_lib/staffStudentBootstrapM130.js
+      - server/api/admin/staff-student-bootstrap.js
+      - server/api/router.js
+      - src/main.jsx
+      - src/features/admin/students/StaffStudentPreviewPage.jsx
+      - src/features/admin/students/staffStudentPreviewApi.js
+      - src/features/admin/students/staffStudentPreview.css
+      - tests/m130-staff-student-ui.test.mjs
+      - tests/m130-staff-student-ui-postgrest.test.mjs
+      - tests/m131-browser-fixture-server.mjs
+      - tests/m131-browser.spec.mjs
+      - tests/m131-browser-disabled.spec.mjs
+      - tests/m131-browser-contract.test.mjs
+      - tests/m132-staging-readiness.test.mjs
+      - tests/m133-staff-oidc-router.test.mjs
+      - tests/m133-browser.spec.mjs
+      - tests/fixtures/m134-student-atomic-bootstrap.sql
+      - tests/fixtures/m134-student-bootstrap-test-controls.sql
+      - tests/m134-student-bootstrap-contract.test.mjs
+      - tests/m134-student-bootstrap-postgrest.test.mjs
+      - tests/fixtures/m139-dependency-security.json
+      - scripts/m139-dependency-security.mjs
+      - src/features/counselor/**
+      - src/features/admin/counselors/**
+      - tests/m141-*.mjs
+      - tests/m142-*.mjs
+      # All M143 milestone tests, including later lettered sub-milestones.
+      - 'tests/m143*'
+      - 'tests/m144*'
+      - db/rehearsal/m144/**
+      - scripts/m144a-staging-preflight.mjs
+      - 'scripts/m144b2-backup-restore.*'
+      - 'tests/m144b1*'
+      - playwright.m143i.config.mjs
+      - src/features/clean/**
+      - playwright.m143h.config.mjs
+      - db/rehearsal/m143/**
+      - scripts/m143-clean-rehearsal.sh
+      - tests/counselor-auth.test.mjs
+      - playwright.m141.config.mjs
+      - playwright.m142.config.mjs
+      - tests/m140-counselor-writer.test.mjs
+      - tests/m140-counselor-writer-postgrest.test.mjs
+      - tests/fixtures/m140-counselor-scoped-writer.sql
+      - tests/fixtures/m140-counselor-test-controls.sql
+      - tests/counselor-reports.test.mjs
+      - tests/admin-counselor-review.test.mjs
+      - tests/academic-action-audit.test.mjs
+      - tests/m139-dependency-security.test.mjs
+      - vite.config.js
+      - .github/workflows/m139-lockfile-candidate.yml
+      - tests/m138-private-auth-lifecycle.test.mjs
+      - tests/m138-private-auth-postgrest.test.mjs
+      - tests/fixtures/m138-private-oidc-session-lifecycle.sql
+      - tests/fixtures/m138-auth-test-controls.sql
+      - tests/m137-migration-review.test.mjs
+      - tests/m137-catalog-review.sql
+      - tests/m137-auth-privilege-postgrest.test.mjs
+      - tests/fixtures/m137-migration-privilege-review.json
+      - scripts/m137-migration-review.mjs
+      - scripts/m137-dependency-audit.mjs
+      - tests/fixtures/*.sql
+      - package-lock.json
+      - tests/m136-student-write-barrier.test.mjs
+      - tests/m136-student-maintenance-postgrest.test.mjs
+      - tests/fixtures/m136-student-write-maintenance.sql
+      - tests/fixtures/m136-student-maintenance-test-controls.sql
+      - tests/fixtures/m061-source-writer-manifest.json
+      - tests/m135-student-rate-failclosed.test.mjs
+      - tests/m135-student-rate-postgrest.test.mjs
+      - tests/helpers/m135-student-rate-harness.mjs
+      - src/features/admin/students/staffOidcPreviewUiApi.js
+      - tests/fixtures/m132-staging-readiness-review.json
+      - scripts/m132-staging-readiness.mjs
+      - docs/counselor-reports/m132-staging-readiness-security-review.md
+      - server/api/**
+      - supabase/migrations/**
+      - tests/fixtures/m095-source-writer-cutover-gates.json
+      - tests/fixtures/m090-archive-security-release-gates.json
+      - vercel.json
+      - playwright.m131.config.mjs
+      - tests/fixtures/m129-student-scoped-keyset-list.sql
+      - tests/m129-staff-student-list.test.mjs
+      - tests/m129-staff-student-list-postgrest.test.mjs
+      - tests/fixtures/m128-student-scoped-read-cas.sql
+      - tests/m128-staff-student-read.test.mjs
+      - tests/m128-staff-student-read-postgrest.test.mjs
+      - server/api/admin/students.js
+      - server/api/admin/students/**
+      - tests/m124-*.test.mjs
+      - tests/m126-*.test.mjs
+      - tests/m127-*.test.mjs
+      - scripts/m077-local-postgrest-smoke.ps1
+      - package.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-qa:
+    name: Offline QA + Build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact branch commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Record tested source commit
+        run: git rev-parse HEAD
+      - name: Install dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+      - name: M-109 and M-126 focused contracts
+        run: node --test tests/m109-master-role-epoch-contract.test.mjs tests/m126-student-update-status-contract.test.mjs
+      - name: M-127 focused Preview candidate contracts
+        run: node --test tests/m127-staff-student-mutation.test.mjs
+      - name: M-128 focused GET CAS source contracts
+        run: node --test tests/m128-staff-student-read.test.mjs
+      - name: M-129 focused scoped list contracts
+        run: node --test tests/m129-staff-student-list.test.mjs
+      - name: M-130 focused Staff UI and CSRF bootstrap contracts
+        run: node --test tests/m130-staff-student-ui.test.mjs
+      - name: M-131 focused browser fixture isolation contracts
+        run: node --test tests/m131-browser-contract.test.mjs
+      - name: M-132 source-only staging review (BLOCKED is expected)
+        run: |
+          npm run audit:staging
+          node --test tests/m132-staging-readiness.test.mjs
+      - name: M-144A source-only preflight (BLOCKED is expected)
+        run: |
+          npm run audit:m144a
+          node --test tests/m144a-staging-preflight.test.mjs
+      - name: M-133 router and logout contracts
+        run: |
+          node --test tests/m133-staff-oidc-router.test.mjs
+          npm run smoke:function-budget
+      - name: M-134 focused independent student bootstrap
+        run: node --test tests/m134-student-bootstrap-contract.test.mjs
+      - name: M-135 strict student rate limiter through actual default transport
+        run: node --test tests/m135-student-rate-failclosed.test.mjs
+      - name: M-136 focused student maintenance barrier
+        run: node --test tests/m136-student-write-barrier.test.mjs
+      - name: M-137 migration and privilege review (BLOCKED expected)
+        run: |
+          npm run audit:migrations
+          node --test tests/m137-migration-review.test.mjs
+      - name: M-137 npm advisory evidence (full and omit-dev; no automatic fix)
+        shell: bash
+        run: |
+          set +e
+          npm audit --json --audit-level=low --registry=https://registry.npmjs.org > "$RUNNER_TEMP/m137-all.json"
+          all_exit=$?
+          npm audit --omit=dev --json --audit-level=low --registry=https://registry.npmjs.org > "$RUNNER_TEMP/m137-runtime.json"
+          runtime_exit=$?
+          set -e
+          node scripts/m137-dependency-audit.mjs "$RUNNER_TEMP/m137-all.json" "$RUNNER_TEMP/m137-runtime.json" "$all_exit" "$runtime_exit"
+          printf 'M139_FULL_AUDIT_EXIT=%s\nM139_RUNTIME_AUDIT_EXIT=%s\n' "$all_exit" "$runtime_exit" >> "$GITHUB_ENV"
+      - name: M-138 private OIDC and session contract
+        run: node --test tests/m138-private-auth-lifecycle.test.mjs
+      - name: M-139 strict dependency gate (full and omit-dev zero required)
+        shell: bash
+        run: |
+          npm run audit:dependency-lock
+          node scripts/m139-dependency-security.mjs "$RUNNER_TEMP/m137-all.json" "$RUNNER_TEMP/m137-runtime.json" "$M139_FULL_AUDIT_EXIT" "$M139_RUNTIME_AUDIT_EXIT"
+          node --test tests/m139-dependency-security.test.mjs
+      - name: M-140 scoped counselor writer and retired legacy review
+        run: node --test tests/m140-counselor-writer.test.mjs tests/m053-counselor-auto-inclusion.test.mjs tests/counselor-reports.test.mjs tests/admin-counselor-review.test.mjs tests/academic-action-audit.test.mjs
+      - name: M-141 focused counselor lifecycle contracts
+        run: node --test tests/m141-counselor-lifecycle.test.mjs
+      - name: M-142A focused administration contracts
+        run: node --test tests/m142-counselor-administration.test.mjs
+      - name: M-142B focused HTTP and client contracts
+        run: node --test tests/m142-counselor-admin-http.test.mjs
+      - name: M-143A clean migration pack contracts
+        run: node --test tests/m143-clean-pack.test.mjs
+      - name: M-143B clean master/student contract
+        run: node --test tests/m143b-clean-contract.test.mjs
+      - name: M-143C1 clean academic and journal source contracts
+        run: node --test tests/m143c-clean-contract.test.mjs
+      - name: M-143C2 source-derived archive contracts
+        run: node --test tests/m143d-clean-contract.test.mjs
+      - name: M-143D1 clean report HTTP and renderer contracts
+        run: node --test tests/m143e-clean-http.test.mjs
+      - name: M-143D2A individual teacher journal contracts
+        run: node --test tests/m143f-clean-contract.test.mjs
+      - name: M-143D2B teacher journal HTTP contracts
+        run: node --test tests/m143g-teacher-http.test.mjs
+      - name: M-143D3 clean browser client contracts
+        run: node --test tests/m143h-clean-ui.test.mjs
+      - name: M-143D4 real browser isolation contracts
+        run: node --test tests/m143i-fullstack-contract.test.mjs
+      - name: M-143D4B concurrent transaction contracts
+        run: node --test tests/m143j-concurrency-contract.test.mjs
+      - name: M-143E1 teacher administration contracts
+        run: node --test tests/m143k-clean-contract.test.mjs
+      - name: M-143E2 scoped teacher administration HTTP
+        run: node --test tests/m143l-teacher-admin-http.test.mjs
+      - name: M-143E3 legacy closure and scoped recap
+        run: node --test tests/m143m-legacy-closure.test.mjs
+      - name: M-143E3B1 sheet outbox contract
+        run: node --test tests/m143n-sheet-outbox.test.mjs tests/m143n-sheet-worker.test.mjs tests/m143o-sheet-slot.test.mjs
+      - name: M-144A3-S1 Supabase-shaped token exchange and original OIDC security contracts
+        run: |
+          node --check server/api/_lib/staffOidcTokenExchange.js
+          node --test tests/m144a3s1-supabase-token-exchange.test.mjs tests/staff-identity-verification.test.mjs tests/staff-oidc-authorization-flow.test.mjs tests/staff-oidc-token-exchange.test.mjs tests/staff-individual-session.test.mjs
+      - name: Full offline QA (M-143 and prior regressions)
+        run: npm run qa:offline
+      - name: Build (Vite)
+        run: npm run build
+
+  disposable-postgrest:
+    name: M-077 Docker (M-130 + prior security regressions)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout exact branch commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm isolated Docker runner prerequisites
+        shell: bash
+        run: |
+          git rev-parse HEAD
+          docker info --format '{{.OSType}}'
+          pwsh -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
+      - name: M-077 synthetic-only Docker/PostgREST regression suite
+        shell: pwsh
+        run: |
+          ./scripts/m077-local-postgrest-smoke.ps1
+
+  clean-migration-rehearsal:
+    name: M-143/M-144B1 Clean PostgreSQL/PostgREST + browser + concurrency (${{ matrix.profile }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [pg16, pg17]
+    env:
+      JG_M144_PG17: ${{ matrix.profile == 'pg17' && '1' || '0' }}
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked app and pinned browser test dependencies
+        run: |
+          npm ci --ignore-scripts
+          npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund @playwright/test@1.56.1
+      - name: Build isolated clean UI for real database browser acceptance
+        run: VITE_JG_TEACHER_ADMIN_UI_MODE=preview VITE_JG_TEACHER_JOURNAL_UI_MODE=preview VITE_JG_CLEAN_REPORT_UI_MODE=preview VITE_JG_STAFF_STUDENT_UI_MODE=preview VITE_JG_STAFF_OIDC_UI_MODE=preview VITE_JG_COUNSELOR_UI_MODE=preview npm run build
+      - name: Fresh and populated isolated migration rehearsal and real browser
+        run: JG_M143_FULLSTACK_BROWSER=1 bash scripts/m143-clean-rehearsal.sh
+      - name: Upload synthetic-only real browser failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m143d4-real-browser-failure-${{ matrix.profile }}
+          path: ${{ runner.temp }}/m143d4-browser-evidence/
+          if-no-files-found: ignore
+          retention-days: 3
+
+  backup-restore-rehearsal:
+    name: M-144B2 PG17 synthetic backup/restore and post-commit recovery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Disposable PostgreSQL 17 backup and recovery rehearsal
+        run: bash scripts/m144b2-backup-restore.sh
+
+  browser-e2e:
+    name: M-131 Chromium HTTPS (default-OFF + scoped Preview synthetic)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      JG_M131_LOCAL_FIXTURE: synthetic-only
+      JG_M131_TLS_KEY: /tmp/m131-local.key
+      JG_M131_TLS_CERT: /tmp/m131-local.crt
+    steps:
+      - name: Checkout exact branch commit, with no persisted credentials
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Record tested source commit
+        run: git rev-parse HEAD
+      - name: Install locked app dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+      - name: Install pinned disposable Playwright testing tool (not an app dependency)
+        run: npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund @playwright/test@1.56.1
+      - name: Install isolated Chromium and Linux runtime libraries
+        run: npx playwright install --with-deps chromium
+      - name: Generate disposable loopback-only TLS certificate
+        shell: bash
+        run: |
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 \
+            -keyout "$JG_M131_TLS_KEY" -out "$JG_M131_TLS_CERT" \
+            -subj '/CN=localhost' \
+            -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1,IP:127.0.0.2'
+          chmod 600 "$JG_M131_TLS_KEY"
+      - name: Default-OFF browser build (NO student API requests)
+        shell: bash
+        run: |
+          unset VITE_JG_STAFF_STUDENT_UI_MODE
+          npm run build
+          npx playwright test -c playwright.m131.config.mjs tests/m131-browser-disabled.spec.mjs
+      - name: Explicit CI-only Preview Chromium E2E on synthetic HTTPS fixture
+        shell: bash
+        run: |
+          export VITE_JG_STAFF_OIDC_UI_MODE=preview
+          VITE_JG_STAFF_STUDENT_UI_MODE=preview npm run build
+          npx playwright test -c playwright.m131.config.mjs tests/m131-browser.spec.mjs tests/m133-browser.spec.mjs
+      - name: M-141 default-OFF and individual counselor browser E2E
+        shell: bash
+        run: |
+          npm run build
+          npx playwright test -c playwright.m141.config.mjs tests/m141-browser-disabled.spec.mjs
+          VITE_JG_COUNSELOR_UI_MODE=preview npm run build
+          npx playwright test -c playwright.m141.config.mjs tests/m141-browser.spec.mjs
+      - name: M-142B default-OFF and scoped counselor administration browser E2E
+        shell: bash
+        run: |
+          npm run build
+          npx playwright test -c playwright.m142.config.mjs tests/m142-browser-disabled.spec.mjs
+          VITE_JG_COUNSELOR_ADMIN_UI_MODE=preview npm run build
+          npx playwright test -c playwright.m142.config.mjs tests/m142-browser.spec.mjs
+      - name: M-143D3 default-OFF and clean teacher/report browser E2E
+        shell: bash
+        run: |
+          npm run build
+          npx playwright test -c playwright.m143h.config.mjs tests/m143h-browser-disabled.spec.mjs
+          VITE_JG_TEACHER_JOURNAL_UI_MODE=preview VITE_JG_CLEAN_REPORT_UI_MODE=preview VITE_JG_STAFF_STUDENT_UI_MODE=preview VITE_JG_STAFF_OIDC_UI_MODE=preview npm run build
+          npx playwright test -c playwright.m143h.config.mjs tests/m143h-browser.spec.mjs
+      - name: Upload synthetic-only failed browser traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m131-chromium-failure-evidence
+          path: |
+            test-results/m131-artifacts/
+            test-results/m131-html/
+            test-results/m142-artifacts/
+            test-results/m143h-artifacts/
+          if-no-files-found: ignore
+          retention-days: 3
+

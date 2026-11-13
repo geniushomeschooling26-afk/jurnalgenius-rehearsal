@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'./tests',testMatch:/m143h-browser.*\.spec\.mjs/,workers:1,fullyParallel:false,retries:0,timeout:45000,use:{baseURL:'https://127.0.0.1:4177',ignoreHTTPSErrors:true,trace:'retain-on-failure'},outputDir:'test-results/m143h-artifacts',webServer:{command:'node tests/m143h-browser-fixture-server.mjs',url:'https://127.0.0.1:4177',ignoreHTTPSErrors:true,reuseExistingServer:false}});

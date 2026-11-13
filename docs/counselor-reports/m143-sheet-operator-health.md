@@ -1,0 +1,21 @@
+# M-143E3C1 — Operator health candidate
+
+Status: candidate only, runtime evidence pending. Ten-pack disposable rehearsal; no hosted migration, no browser health endpoint, no live Google calls. Previous E3B3 exact evidence remains unchanged.
+
+Service-only RPC `m143_sheet_operator_health()` returns a fixed aggregate DTO using a separate NOLOGIN/NOBYPASSRLS owner with column SELECT only. It compares every current PostgreSQL source revision to its matching outbox row; missing current rows (including historical journals with no backfill) are visible, not silently classified as delivered. Superseded rows never count as current delivery. Pending/retry/leased/delivered/missing partition all source journals. Expired lease and claimable counts are diagnostic snapshots, not claims. Oldest outstanding age is zero if none, seconds otherwise. Active workers count enabled, unexpired enrollment, NOT scheduler heartbeat. No payload, identity, token, sheet binding or receipt is returned. No lock, mutation, external request or public endpoint. RPC is service-only; operator authentication/HTTP facade remains a separate acceptance step.
+
+Status precedence: inconsistent (future job or reservation counter mismatch), disabled, unconfigured, capacity_full, no_active_worker, degraded (missing current, retry or expired lease), backlog, idle. Idle means database snapshot has no outstanding current work; does not assert Google connectivity or receipt readback, real scheduling or production readiness. Full capacity always surfaced, even if existing slots may retry. No automatic allocation/retention/backfill. Missing current jobs require reconciliation policy, not automatic replay.
+
+Tests: catalog checks owner/ACL, default closed; disposable runtime verifies source partition, stale delivery and allocator drift with rolled-back fault injection; actual PostgREST verifies browser denial and exact aggregate DTO. All three pack installations and late rollback include pack 010. Prior M143 tests still required. No hosted flags or credentials, PR #3 Draft, writer 0/10, archive 0/14, all release gates false.
+
+Remaining E3C: authenticated/isolated safe health facade and scheduling/lease budget, scoped per-journal status, teacher export, residual privileges/runbook. M144 requires explicit synthetic isolated real Sheets acceptance and school data governance; M145 remains blocked.
+
+
+## Initial failure and corrected catalog candidate
+
+[Actions #43352265918](https://github.com/geniushomeschooling26-afk/jurnalgenius/actions/runs/43352265918) on exact `2db91b1339a76b2fc420352c48e6c351dcea87a2`: three jobs SUCCESS (offline/build, synthetic Chromium, M077); clean rehearsal failed during initial catalog with `M143N_OWNER operator_health`, before new runtime/real browser/concurrency. Prior M143N catalog allowed service EXECUTE only on worker_access/reserve_destination; pack 010 adds the intentional aggregate health contract. Corrected catalog uses exact regprocedure identities, exact expected owner and EXECUTE for all four private functions, fails any unreviewed function/overload; existing checks remain. Added offline inventory regression. No SQL pack/application ACL change or relaxed security requirement. Corrected candidate runtime evidence pending; M144/M145 remain blocked.
+
+
+## M-143E3C1 verification FINAL PASS — restricted aggregate health (disposable only)
+
+Exact corrected candidate `7ac41c86b78b53bb794b5661d8003944994e63fa` [Actions #43353192934](https://github.com/geniushomeschooling26-afk/jurnalgenius/actions/runs/43353192934): all four jobs SUCCESS, 395/395 offline, Vite 133 modules, ten-pack fresh/populated install and late DDL rollback, E3C1 catalog twice PASS, source revision/allocator fault runtime PASS, actual PostgREST aggregate/denial PASS, real browser 2/2, prior M077/Chromium and 17 lock relationships PASS. First candidate failed on exact prior catalog allowlist; corrected exact signatures/owners/EXECUTE, no SQL pack changes. Health is DB snapshot only; active enrollment is not scheduler heartbeat, no live Google or authenticated hosted operator facade. M144/M145 blocked, no hosted flags, credentials, school DB or deployment. PR #3 draft; M095 0/10, M090 0/14.

@@ -1,0 +1,112 @@
+{
+  "sourceCommit": "3e3b61de9e9dabfec4716d8b9daf2410696cfb92",
+  "actionsRun": 43173820731,
+  "actionsUrl": "https://github.com/geniushomeschooling26-afk/jurnalgenius/actions/runs/43173820731",
+  "observedAt": "2026-11-12T07:14:53Z",
+  "candidateResolutionRun": 43173327633,
+  "baselineCommit": "30645a32b08e323d2ca329d2e5ebc0834c8eb89b",
+  "lockfileGitBlob": "1c1d53981a9f505b616615b938af74d4de6fa548",
+  "fullAuditExit": 0,
+  "runtimeAuditExit": 0,
+  "milestone": "M-139",
+  "auditStatus": "PASS_DEPENDENCY_ADVISORY_GATE",
+  "decision": "BLOCKED",
+  "productionReady": false,
+  "activateWriters": false,
+  "full": {
+    "scope": "full",
+    "total": 0,
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "vulnerabilities": []
+  },
+  "runtime": {
+    "scope": "runtime",
+    "total": 0,
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "vulnerabilities": []
+  },
+  "note": "Actual npm registry advisory evidence only; not hosted or release approval.",
+  "versions": [
+    {
+      "name": "vite",
+      "from": "5.4.21",
+      "to": "7.3.8"
+    },
+    {
+      "name": "esbuild",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "name": "browserslist",
+      "from": "4.28.2",
+      "to": "4.29.5"
+    },
+    {
+      "name": "nanoid",
+      "from": "3.3.12",
+      "to": "3.3.20"
+    },
+    {
+      "name": "postcss",
+      "from": "8.5.15",
+      "to": "8.5.32"
+    },
+    {
+      "name": "source-map-js",
+      "from": "1.2.1",
+      "to": "1.2.2"
+    },
+    {
+      "name": "baseline-browser-mapping",
+      "from": "2.10.32",
+      "to": "2.11.36"
+    },
+    {
+      "name": "@babel/core",
+      "from": "7.29.0",
+      "to": "7.29.13"
+    }
+  ],
+  "directDev": {
+    "@vitejs/plugin-react": "4.7.0",
+    "vite": "7.3.8"
+  },
+  "changedDevNodes": 51,
+  "addedDevNodes": 6,
+  "removedNodes": 0,
+  "unchangedRuntimeNodes": 5,
+  "build": {
+    "vite": "7.3.8",
+    "modules": 123,
+    "vercelFunctionEntries": 1
+  },
+  "qa": {
+    "focused": 6,
+    "offline": 295,
+    "chromium": 9,
+    "m138Postgrest": 5,
+    "m137Postgrest": 3,
+    "m136Postgrest": 3,
+    "allJobs": "success"
+  },
+  "limitations": [
+    "npm audit is time-scoped advisory evidence, not proof of absence of vulnerabilities",
+    "Playwright and CI runner tooling are separate from app lockfile audit",
+    "Vite major upgrade verified on disposable CI, not hosted deployment or every local OS",
+    "No SQL migration, source writer or archive release approval"
+  ],
+  "ciNote": "Chromium download endpoint timed out once after 30000ms; installation recovered and both browser suites passed."
+}

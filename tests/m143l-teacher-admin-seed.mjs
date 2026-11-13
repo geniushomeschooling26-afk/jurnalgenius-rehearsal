@@ -1,0 +1,11 @@
+import {adminId,teacherId,teacherName,staffDigest,provider,student,subject} from './m143l-teacher-admin-data.mjs';
+const q=s=>"'"+s.replaceAll("'","''")+"'";
+console.log("begin; update m136_maintenance_private.master_write_control set writes_open=true where singleton;");
+console.log("insert into public.teachers(id,code,name) values ("+[q(teacherId),q('m143-e2-browser'),q(teacherName)].join(',')+");");
+console.log("update m136_maintenance_private.master_write_control set writes_open=false where singleton;");
+console.log("insert into m042_audit_prototype.staff_identities(id,provider_subject,role,active) values ("+[q(adminId),q(provider),q('academic_admin'),'true'].join(',')+");");
+console.log("insert into public.m049_staff_student_scopes(staff_id,student_id,grant_kind) values ("+[q(adminId),q(student),q('manage')].join(',')+");");
+console.log("insert into m143_teacher_admin_private.teacher_scopes(staff_id,teacher_id,enabled) values ("+[q(adminId),q(teacherId),'true'].join(',')+");");
+console.log("insert into m143_teacher_admin_private.subject_scopes(staff_id,teacher_id,subject_id,enabled) values ("+[q(adminId),q(teacherId),q(subject),'true'].join(',')+");");
+console.log("do $$begin if not public.m138_issue_staff_session("+[q(staffDigest),q(adminId),q(provider),q('academic_admin')].join(',')+") then raise exception 'M143L_STAFF_ISSUE';end if;end$$;");
+console.log("update m143_teacher_admin_private.control set enabled=true where singleton; commit;");

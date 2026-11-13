@@ -1,0 +1,213 @@
+{
+  "milestone": "M-132",
+  "status": "review_only_blocked",
+  "scope": "repository_static_review_no_hosted_access",
+  "stagingReady": false,
+  "productionReady": false,
+  "activateWriters": false,
+  "approvedHostedDeployment": false,
+  "reviewedBaseline": "932232ddcd45b86235d299b01fae8e5d292425c5",
+  "technicalBaseline": {
+    "sha": "28f02f89132b3a35e8bae18a517a5bac617cd484",
+    "run": 42825970408,
+    "offline": 248,
+    "chromium": 8,
+    "m130Docker": 3
+  },
+  "blockers": [
+    {
+      "id": "OIDC_ROUTER",
+      "priority": "P0",
+      "state": "source_remediated_hosted_pending",
+      "evidence": [
+        "server/api/router.js",
+        "server/api/admin/staff-oidc/start.js",
+        "server/api/admin/staff-oidc/callback.js",
+        "server/api/admin/staff-oidc/logout.js",
+        "server/api/admin/staff-master-bootstrap.js",
+        "vercel.json",
+        "server/api/admin/staff-oidc/logout-bootstrap.js"
+      ],
+      "acceptance": "Register guarded routes in the single Vercel router; verify original URL, duplicate parameters, encoded path and same-origin headers through actual ingress. No extra deployed functions.",
+      "remediationMilestone": "M-133"
+    },
+    {
+      "id": "OIDC_HANDOFF",
+      "priority": "P0",
+      "state": "source_remediated_hosted_pending",
+      "evidence": [
+        "server/api/_lib/staffOidcPreviewRoutes.js",
+        "src/main.jsx",
+        "src/features/admin/students/StaffStudentPreviewPage.jsx",
+        "src/features/admin/students/staffOidcPreviewUiApi.js"
+      ],
+      "acceptance": "Fixed allowlisted individual staff landing, real login and logout UX, no shared admin fallback, and correct session-bound CSRF for logout; test full hosted redirect/cookie sequence.",
+      "remediationMilestone": "M-133"
+    },
+    {
+      "id": "STUDENT_BOOTSTRAP_SCOPE",
+      "priority": "P0",
+      "state": "source_remediated_hosted_pending",
+      "evidence": [
+        "server/api/_lib/staffStudentBootstrapM130.js",
+        "tests/fixtures/m121-atomic-master-bootstrap.sql",
+        "tests/fixtures/m134-student-atomic-bootstrap.sql",
+        "tests/fixtures/m134-student-bootstrap-test-controls.sql",
+        "tests/m134-student-bootstrap-postgrest.test.mjs"
+      ],
+      "acceptance": "Student-specific atomic identity bootstrap validates active session, current academic_admin role and authorization epoch without unrelated global master grants. Real disposable tests must prove exact student/category scopes on separate data RPCs; hosted migration and acceptance still pending.",
+      "remediationMilestone": "M-134"
+    },
+    {
+      "id": "RATE_LIMIT_CONTRACT",
+      "priority": "P0",
+      "state": "source_remediated_hosted_pending",
+      "evidence": [
+        "server/api/_lib/rateLimit.js",
+        "server/api/_lib/staffStudentPreviewCutover.js",
+        "server/api/_lib/staffStudentMutationM127.js",
+        "server/api/_lib/staffStudentReadM128.js",
+        "server/api/_lib/staffStudentListM129.js",
+        "tests/m135-student-rate-failclosed.test.mjs",
+        "tests/m135-student-rate-postgrest.test.mjs"
+      ],
+      "acceptance": "All four student adapters opt into strict boolean failClosed rate limiting; malformed, missing, denied and degraded decisions cannot reach source RPC, verified using real handler and disposable limiter RPC. Hosted trusted proxy IP handling, server HMAC secret configuration, ingress and effective quota behavior still require separate acceptance.",
+      "remediationMilestone": "M-135"
+    },
+    {
+      "id": "ROLLBACK_LEGACY_FALLTHROUGH",
+      "priority": "P0",
+      "state": "source_remediated_hosted_pending",
+      "evidence": [
+        "server/api/admin/students.js",
+        "server/api/admin/students/[id].js",
+        "server/api/admin/students/[id]/status.js",
+        "server/api/_lib/adminStudents.js",
+        "server/api/_lib/studentWriteBarrierM136.js",
+        "tests/fixtures/m136-student-write-maintenance.sql",
+        "tests/fixtures/m136-student-maintenance-test-controls.sql",
+        "tests/m136-student-write-barrier.test.mjs",
+        "tests/m136-student-maintenance-postgrest.test.mjs"
+      ],
+      "acceptance": "All candidate HTTP student writes require explicit independent Preview barrier, no legacy write route or helper fallback. Disposable database gate defaults closed and serializes actual source writes versus maintenance closure. Hosted install, verified privileges, old deployment ingress isolation, and rollback rehearsal remain required.",
+      "remediationMilestone": "M-136"
+    },
+    {
+      "id": "MIGRATION_AND_PRIVILEGES",
+      "priority": "P0",
+      "state": "source_observed",
+      "evidence": [
+        "tests/fixtures/m045-oidc-atomic-store.sql",
+        "tests/fixtures/m047-staff-sessions.sql",
+        "tests/fixtures/m121-atomic-master-bootstrap.sql",
+        "tests/fixtures/m124-student-create-preinsert-reservation.sql",
+        "tests/fixtures/m126-student-update-status-transaction.sql",
+        "tests/fixtures/m128-student-scoped-read-cas.sql",
+        "tests/fixtures/m129-student-scoped-keyset-list.sql",
+        "scripts/supabase-catalog-readonly-preflight.sql",
+        "tests/fixtures/m134-student-atomic-bootstrap.sql",
+        "tests/fixtures/m136-student-write-maintenance.sql",
+        "tests/fixtures/m137-migration-privilege-review.json",
+        "scripts/m137-migration-review.mjs",
+        "tests/m137-catalog-review.sql",
+        "tests/m137-auth-privilege-postgrest.test.mjs",
+        "docs/counselor-reports/m137-migration-privilege-dependency-review.md",
+        "tests/fixtures/m138-private-oidc-session-lifecycle.sql",
+        "tests/m138-private-auth-postgrest.test.mjs",
+        "docs/counselor-reports/m138-private-oidc-session-lifecycle.md"
+      ],
+      "acceptance": "Prepare separately reviewed additive staging migrations and exact dependency order; no fixture seed, hold parameter or test helper. Review schema exposure, owner, search_path, RLS and grants including inherited privileges and raw DML. Rehearse rollback on isolated database. M-137 review identifies incompatible M-047/M-105 session privileges, missing M-117 directory SQL, raw M-045 attempt privileges and mixed fixtures; private auth lifecycle and clean reviewed migration pack still required. No change to blocker state. M-138 implements restricted candidate replacements in disposable SQL; clean migration pack, hosted ACL and acceptance still required.",
+      "reviewMilestone": "M-137"
+    },
+    {
+      "id": "LEGACY_SOURCE_AND_ARCHIVE",
+      "priority": "P0",
+      "state": "source_observed",
+      "evidence": [
+        "tests/fixtures/m061-source-writer-manifest.json",
+        "tests/fixtures/m095-source-writer-cutover-gates.json",
+        "tests/fixtures/m090-archive-security-release-gates.json",
+        "server/api/admin/report-draft-archives.js",
+        "tests/fixtures/m140-counselor-scoped-writer.sql",
+        "server/api/_lib/counselorWriterM140.js",
+        "docs/counselor-reports/m140-counselor-writer-security.md"
+      ],
+      "acceptance": "Close all ten source-writer bypasses before full archive/production cutover; isolate pilot from other writers and preserve submitted counselor report entering parent draft. Keep fourteen archive gates false pending independent evidence. M-140 counselor source candidate retires raw DML/legacy review and uses private per-student-month grants; independent counselor issuance/read UI, other source surfaces, hosted ACL and clean migrations remain required."
+    },
+    {
+      "id": "HOSTED_ACCEPTANCE",
+      "priority": "P0",
+      "state": "not_verified_hosted",
+      "evidence": [
+        "docs/counselor-reports/m131-browser-e2e-staff-sessions.md",
+        "server/api/_lib/staffOidcTokenExchange.js",
+        "server/api/_lib/staffOidcPreviewRoutes.js"
+      ],
+      "acceptance": "Explicit owner authorization and isolated project identity, synthetic dataset, selected IdP client compatibility and MFA, pinned JWKS rotation, exact redirect/origin, secret storage, real ingress rate and session revocation, evidence and rollback owner signoff."
+    }
+  ],
+  "phases": [
+    {
+      "id": "P0",
+      "name": "Source corrections and review",
+      "requires": [
+        "OIDC_ROUTER",
+        "OIDC_HANDOFF",
+        "STUDENT_BOOTSTRAP_SCOPE",
+        "RATE_LIMIT_CONTRACT"
+      ],
+      "mayDeploy": false
+    },
+    {
+      "id": "P1",
+      "name": "Migration and maintenance barrier rehearsal in disposable DB",
+      "requires": [
+        "MIGRATION_AND_PRIVILEGES",
+        "ROLLBACK_LEGACY_FALLTHROUGH",
+        "LEGACY_SOURCE_AND_ARCHIVE"
+      ],
+      "mayDeploy": false
+    },
+    {
+      "id": "P2",
+      "name": "Separate owner-approved isolated hosted synthetic read-only pilot",
+      "requires": [
+        "HOSTED_ACCEPTANCE"
+      ],
+      "mayDeploy": false
+    },
+    {
+      "id": "P3",
+      "name": "Separate authorization for controlled write pilot and staged release",
+      "requires": [
+        "HOSTED_ACCEPTANCE",
+        "LEGACY_SOURCE_AND_ARCHIVE",
+        "ROLLBACK_LEGACY_FALLTHROUGH"
+      ],
+      "mayDeploy": false
+    }
+  ],
+  "rollback": {
+    "mode": "deny_first",
+    "steps": [
+      "Close isolated pilot ingress and write barrier; keep guard enabled",
+      "Stop new sessions and mutations; revoke pilot sessions and drain in-flight transactions",
+      "Capture audit/gate/row evidence and compare to preflight snapshot",
+      "Roll back application and compatible additive migration changes under reviewed operator plan; never restore broad grants or drop audit history",
+      "Verify deny-by-default, no raw DML and archive integrity; reopen only on new approval"
+    ],
+    "forbidden": [
+      "unset_all_flags_as_rollback",
+      "copy_docker_fixture_to_hosted",
+      "restore_legacy_raw_dml",
+      "auto_enable_production",
+      "publish_parent_reports"
+    ]
+  },
+  "approvals": {
+    "owner": null,
+    "securityReviewer": null,
+    "stagingOperator": null,
+    "productionRelease": null
+  }
+}

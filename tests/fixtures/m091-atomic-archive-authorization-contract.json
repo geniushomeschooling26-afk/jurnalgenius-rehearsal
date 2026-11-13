@@ -1,0 +1,174 @@
+{
+  "milestone": "M-091",
+  "status": "test_only_transaction_authorization_contract",
+  "productionReady": false,
+  "activated": false,
+  "purpose": "Atomic staff session, per-student archive permission, source validation, archive insert and audit: proposed ordering, not implemented database enforcement",
+  "referenceFixtures": [
+    "tests/fixtures/m047-staff-sessions.sql",
+    "tests/fixtures/m049-scoped-object-atomic-audit.sql",
+    "tests/fixtures/m050-concurrent-audit-idempotency.sql",
+    "tests/fixtures/m089-restricted-archive-entrypoint.sql"
+  ],
+  "route": "server/api/admin/report-draft-archives.js",
+  "supportedAction": "draft_archive:create",
+  "requestOrigin": "trusted_server_cookie_digest_only",
+  "neverAcceptFromBody": [
+    "staffId",
+    "role",
+    "authorization",
+    "scope",
+    "sessionDigest",
+    "snapshotHash",
+    "warnings",
+    "missing"
+  ],
+  "orderedSteps": [
+    {
+      "id": "validate_http_request",
+      "phase": "server",
+      "requires": [
+        "exact_staff_route",
+        "method_origin_csrf",
+        "rate_limit",
+        "strict_student_month_request"
+      ]
+    },
+    {
+      "id": "begin_transaction",
+      "phase": "database",
+      "requires": [
+        "trusted_server_only_database_call"
+      ]
+    },
+    {
+      "id": "verify_session_and_staff",
+      "phase": "database",
+      "requires": [
+        "session_digest_hash",
+        "session_not_revoked",
+        "session_not_expired",
+        "staff_active",
+        "role_academic_admin",
+        "auth_epoch_matches",
+        "stable_row_locks"
+      ]
+    },
+    {
+      "id": "authorize_student_scope",
+      "phase": "database",
+      "requires": [
+        "exact_student_id",
+        "archive_create_permission",
+        "current_scope_not_revoked",
+        "stable_scope_row_lock"
+      ]
+    },
+    {
+      "id": "lock_shared_master_epoch",
+      "phase": "database",
+      "requires": [
+        "shared_master_epoch_coordinated_with_writers"
+      ]
+    },
+    {
+      "id": "lock_student_and_journal",
+      "phase": "database",
+      "requires": [
+        "student_gate",
+        "old_and_new_journal_membership_if_applicable",
+        "ordered_locks"
+      ]
+    },
+    {
+      "id": "read_and_validate_all_sources",
+      "phase": "database",
+      "requires": [
+        "student_profile_attitudes",
+        "submitted_counselor_included",
+        "journal_attendance_teacher_subject",
+        "phantom_protection",
+        "no_truncation"
+      ]
+    },
+    {
+      "id": "derive_metadata_and_snapshot",
+      "phase": "database",
+      "requires": [
+        "trusted_missing",
+        "trusted_warnings",
+        "internal_preview_only",
+        "source_snapshot_consistency"
+      ]
+    },
+    {
+      "id": "derive_trusted_digest",
+      "phase": "database",
+      "requires": [
+        "single_canonical_byte_contract",
+        "server_or_db_owned_digest"
+      ]
+    },
+    {
+      "id": "insert_or_verify_immutable_archive",
+      "phase": "database",
+      "requires": [
+        "deduplicate_by_student_month_digest",
+        "stored_snapshot_equals_computed",
+        "draft_only"
+      ]
+    },
+    {
+      "id": "append_actor_audit",
+      "phase": "database",
+      "requires": [
+        "verified_staff_actor",
+        "unique_request_id",
+        "same_student_month_archive",
+        "append_only_audit"
+      ]
+    },
+    {
+      "id": "commit",
+      "phase": "database",
+      "requires": [
+        "single_commit_for_archive_and_audit"
+      ]
+    }
+  ],
+  "transactionalFrom": "begin_transaction",
+  "transactionalThrough": "commit",
+  "failClosedCases": [
+    "no_cookie_or_tampered_cookie",
+    "inactive_staff",
+    "expired_or_revoked_session",
+    "reverted_role_epoch",
+    "auditor_attempts_create",
+    "staff_without_student_scope",
+    "scope_revoked_concurrently",
+    "student_id_substituted",
+    "replayed_request_conflicting_payload",
+    "journal_membership_changed",
+    "snapshot_metadata_modified",
+    "untrusted_or_noncanonical_digest",
+    "audit_insert_failure",
+    "uncoordinated_direct_service_role_write"
+  ],
+  "unresolved": [
+    "live_individual_staff_login",
+    "db_session_and_scope_tx_lock_proof",
+    "all_real_source_writers_cooperate",
+    "replace_M058_global_table_locks",
+    "database_owned_canonical_digest_matches_node",
+    "staff_actor_audit",
+    "reviewed_non_superuser_function_owner",
+    "production_approval"
+  ],
+  "forbiddenActivations": [
+    "DO_NOT_DEPLOY",
+    "DO_NOT_MERGE_PR_3",
+    "DO_NOT_MODIFY_SCHOOL_DATABASE",
+    "DO_NOT_ENABLE_DORMANT_STAFF_LOGIN",
+    "DO_NOT_CHANGE_APPROVED_PDF_XLSX"
+  ]
+}

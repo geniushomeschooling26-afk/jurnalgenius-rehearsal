@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'./tests',testMatch:/m143(?:i-fullstack|l-teacher-admin)\.spec\.mjs/,workers:1,fullyParallel:false,retries:0,timeout:120000,use:{baseURL:'https://127.0.0.1:4178',ignoreHTTPSErrors:true,trace:'retain-on-failure'},outputDir:'/evidence/m143i-results',webServer:{command:'node tests/m143i-fullstack-server.mjs',url:'https://127.0.0.1:4178',ignoreHTTPSErrors:true,reuseExistingServer:false,timeout:30000}});

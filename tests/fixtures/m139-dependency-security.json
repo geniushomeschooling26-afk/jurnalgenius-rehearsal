@@ -1,0 +1,393 @@
+{
+  "milestone": "M-139",
+  "status": "candidate_remediation_hosted_blocked",
+  "baselineCommit": "30645a32b08e323d2ca329d2e5ebc0834c8eb89b",
+  "candidateResolutionCommit": "1f473426fbc6ecaf608f38a89bacafa91ecbe106",
+  "candidateResolutionRun": 43173327633,
+  "productionReady": false,
+  "activateWriters": false,
+  "registry": "https://registry.npmjs.org/",
+  "node": "24.x",
+  "auditPolicy": {
+    "fullMax": 0,
+    "runtimeMax": 0,
+    "auditLevel": "low",
+    "ignoreScripts": true,
+    "forceFix": false
+  },
+  "directDev": {
+    "@vitejs/plugin-react": "4.7.0",
+    "vite": "7.3.8"
+  },
+  "runtimeRoot": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "runtimePackages": {
+    "node_modules/js-tokens": {
+      "version": "4.0.0",
+      "resolved": "https://registry.npmjs.org/js-tokens/-/js-tokens-4.0.0.tgz",
+      "integrity": "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ=="
+    },
+    "node_modules/loose-envify": {
+      "version": "1.4.0",
+      "resolved": "https://registry.npmjs.org/loose-envify/-/loose-envify-1.4.0.tgz",
+      "integrity": "sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==",
+      "license": "MIT",
+      "dependencies": {
+        "js-tokens": "^3.0.0 || ^4.0.0"
+      },
+      "bin": {
+        "loose-envify": "cli.js"
+      }
+    },
+    "node_modules/react": {
+      "version": "18.3.1",
+      "resolved": "https://registry.npmjs.org/react/-/react-18.3.1.tgz",
+      "integrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==",
+      "license": "MIT",
+      "dependencies": {
+        "loose-envify": "^1.1.0"
+      },
+      "engines": {
+        "node": ">=0.10.0"
+      }
+    },
+    "node_modules/react-dom": {
+      "version": "18.3.1",
+      "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-18.3.1.tgz",
+      "integrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==",
+      "license": "MIT",
+      "dependencies": {
+        "loose-envify": "^1.1.0",
+        "scheduler": "^0.23.2"
+      },
+      "peerDependencies": {
+        "react": "^18.3.1"
+      }
+    },
+    "node_modules/scheduler": {
+      "version": "0.23.2",
+      "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.23.2.tgz",
+      "integrity": "sha512-UOShsPwz7NrMUqhR6t0hWjFduvOzbtv7toDH1/hIrfRNIDBnnBWd0CwJTGvTpngVlmwGCdP9/Zl/tVrDqcuYzQ==",
+      "license": "MIT",
+      "dependencies": {
+        "loose-envify": "^1.1.0"
+      }
+    }
+  },
+  "remediated": [
+    {
+      "name": "vite",
+      "from": "5.4.21",
+      "to": "7.3.8"
+    },
+    {
+      "name": "esbuild",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "name": "browserslist",
+      "from": "4.28.2",
+      "to": "4.29.5"
+    },
+    {
+      "name": "nanoid",
+      "from": "3.3.12",
+      "to": "3.3.20"
+    },
+    {
+      "name": "postcss",
+      "from": "8.5.15",
+      "to": "8.5.32"
+    },
+    {
+      "name": "source-map-js",
+      "from": "1.2.1",
+      "to": "1.2.2"
+    },
+    {
+      "name": "baseline-browser-mapping",
+      "from": "2.10.32",
+      "to": "2.11.36"
+    },
+    {
+      "name": "@babel/core",
+      "from": "7.29.0",
+      "to": "7.29.13"
+    }
+  ],
+  "changed": [
+    {
+      "path": "node_modules/@babel/code-frame",
+      "from": "7.29.0",
+      "to": "7.29.7"
+    },
+    {
+      "path": "node_modules/@babel/compat-data",
+      "from": "7.29.3",
+      "to": "7.29.7"
+    },
+    {
+      "path": "node_modules/@babel/core",
+      "from": "7.29.0",
+      "to": "7.29.13"
+    },
+    {
+      "path": "node_modules/@babel/generator",
+      "from": "7.29.1",
+      "to": "7.29.14"
+    },
+    {
+      "path": "node_modules/@babel/helper-compilation-targets",
+      "from": "7.28.6",
+      "to": "7.29.13"
+    },
+    {
+      "path": "node_modules/@babel/helper-globals",
+      "from": "7.28.0",
+      "to": "7.29.7"
+    },
+    {
+      "path": "node_modules/@babel/helper-module-imports",
+      "from": "7.28.6",
+      "to": "7.29.7"
+    },
+    {
+      "path": "node_modules/@babel/helper-module-transforms",
+      "from": "7.28.6",
+      "to": "7.29.14"
+    },
+    {
+      "path": "node_modules/@babel/helper-string-parser",
+      "from": "7.27.1",
+      "to": "7.29.14"
+    },
+    {
+      "path": "node_modules/@babel/helper-validator-identifier",
+      "from": "7.28.5",
+      "to": "7.29.7"
+    },
+    {
+      "path": "node_modules/@babel/helper-validator-option",
+      "from": "7.27.1",
+      "to": "7.29.7"
+    },
+    {
+      "path": "node_modules/@babel/helpers",
+      "from": "7.29.2",
+      "to": "7.29.14"
+    },
+    {
+      "path": "node_modules/@babel/parser",
+      "from": "7.29.3",
+      "to": "7.29.14"
+    },
+    {
+      "path": "node_modules/@babel/template",
+      "from": "7.28.6",
+      "to": "7.29.7"
+    },
+    {
+      "path": "node_modules/@babel/traverse",
+      "from": "7.29.0",
+      "to": "7.29.14"
+    },
+    {
+      "path": "node_modules/@babel/types",
+      "from": "7.29.0",
+      "to": "7.29.14"
+    },
+    {
+      "path": "node_modules/@esbuild/aix-ppc64",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/android-arm",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/android-arm64",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/android-x64",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/darwin-arm64",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/darwin-x64",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/freebsd-arm64",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/freebsd-x64",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/linux-arm",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/linux-arm64",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/linux-ia32",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/linux-loong64",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/linux-mips64el",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/linux-ppc64",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/linux-riscv64",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/linux-s390x",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/linux-x64",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/netbsd-x64",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/openbsd-x64",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/sunos-x64",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/win32-arm64",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/win32-ia32",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/@esbuild/win32-x64",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/baseline-browser-mapping",
+      "from": "2.10.32",
+      "to": "2.11.36"
+    },
+    {
+      "path": "node_modules/browserslist",
+      "from": "4.28.2",
+      "to": "4.29.5"
+    },
+    {
+      "path": "node_modules/caniuse-lite",
+      "from": "1.0.30001793",
+      "to": "1.0.30001826"
+    },
+    {
+      "path": "node_modules/electron-to-chromium",
+      "from": "1.5.361",
+      "to": "1.5.483"
+    },
+    {
+      "path": "node_modules/esbuild",
+      "from": "0.21.5",
+      "to": "0.28.2"
+    },
+    {
+      "path": "node_modules/nanoid",
+      "from": "3.3.12",
+      "to": "3.3.20"
+    },
+    {
+      "path": "node_modules/node-releases",
+      "from": "2.0.46",
+      "to": "2.0.63"
+    },
+    {
+      "path": "node_modules/postcss",
+      "from": "8.5.15",
+      "to": "8.5.32"
+    },
+    {
+      "path": "node_modules/semver",
+      "from": "6.3.1",
+      "to": "6.3.2"
+    },
+    {
+      "path": "node_modules/source-map-js",
+      "from": "1.2.1",
+      "to": "1.2.2"
+    },
+    {
+      "path": "node_modules/update-browserslist-db",
+      "from": "1.2.3",
+      "to": "1.3.4"
+    },
+    {
+      "path": "node_modules/vite",
+      "from": "5.4.21",
+      "to": "7.3.8"
+    }
+  ],
+  "added": [
+    "node_modules/@esbuild/netbsd-arm64",
+    "node_modules/@esbuild/openbsd-arm64",
+    "node_modules/@esbuild/openharmony-arm64",
+    "node_modules/fdir",
+    "node_modules/picomatch",
+    "node_modules/tinyglobby"
+  ],
+  "removed": [],
+  "limitations": [
+    "npm audit is time-scoped advisory evidence, not proof of absence of vulnerabilities",
+    "Playwright and CI runner tooling are separate from app lockfile audit",
+    "Vite major upgrade verified on disposable CI, not hosted deployment or every local OS",
+    "No SQL migration, source writer or archive release approval"
+  ]
+}

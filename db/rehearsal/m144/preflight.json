@@ -1,0 +1,248 @@
+{
+  "milestone": "M-144A",
+  "status": "source_preflight_only_blocked",
+  "candidate": {
+    "commit": "2b0f39dee6a8dbcdc6888b2077161fafcdae10bf",
+    "tree": "35bee101e82dbb17129db925966d658322b772ac",
+    "run": 43372921124,
+    "jobsPassed": 4,
+    "offlinePassed": 421,
+    "pack": [
+      {
+        "path": "db/rehearsal/m143/001-auth-counselor.sql",
+        "gitBlob": "ab4284908d7769aaecd2c093e63c3cc2342091f3"
+      },
+      {
+        "path": "db/rehearsal/m143/002-guarded-master-student.sql",
+        "gitBlob": "3628bb5a3d912062a42ad9de1329e26e59df366e"
+      },
+      {
+        "path": "db/rehearsal/m143/003-guarded-journal-academic.sql",
+        "gitBlob": "c664a377116194b814ca9e2b41a7f352d0efa0fb"
+      },
+      {
+        "path": "db/rehearsal/m143/004-atomic-draft-archive.sql",
+        "gitBlob": "98c3fbf58dd22cf571914ac649bd470be01b7052"
+      },
+      {
+        "path": "db/rehearsal/m143/005-teacher-journal.sql",
+        "gitBlob": "dbbf1ac437f642e3cb9a269187c5201878dc0a59"
+      },
+      {
+        "path": "db/rehearsal/m143/006-teacher-administration.sql",
+        "gitBlob": "1d66a5b918aa7cffcba89c37168d5c3bf1bbee01"
+      },
+      {
+        "path": "db/rehearsal/m143/007-legacy-read-closure.sql",
+        "gitBlob": "74806027e41288690f3d9a64c5face2bd7212c4b"
+      },
+      {
+        "path": "db/rehearsal/m143/008-sheet-outbox.sql",
+        "gitBlob": "e4e60cfaf5e52b250da5a050c8783bc5def8fad2"
+      },
+      {
+        "path": "db/rehearsal/m143/009-sheet-destination.sql",
+        "gitBlob": "8ecb17e7ed0be901e80a9838c1180baff4ff6fda"
+      },
+      {
+        "path": "db/rehearsal/m143/010-sheet-operator-health.sql",
+        "gitBlob": "057f5c9a1a1e3f69c856a134ab72ca893fb47e73"
+      },
+      {
+        "path": "db/rehearsal/m143/011-teacher-delivery-status.sql",
+        "gitBlob": "48ac86738f7db8c3c53c81351404d0860c8d1e02"
+      },
+      {
+        "path": "db/rehearsal/m143/012-operator-health-facade.sql",
+        "gitBlob": "b418695ea0eb854c6ee6ad252395e2190b5c4468"
+      },
+      {
+        "path": "db/rehearsal/m143/013-audit-read-closure.sql",
+        "gitBlob": "c8d9b11b785de233c8fa10ee983754d88b86b573"
+      }
+    ],
+    "baseline": [
+      {
+        "path": "supabase/migrations/20260810000100_core_schema.sql",
+        "gitBlob": "d2de4b7772309071e8b61ddfee360166d619ae36"
+      },
+      {
+        "path": "supabase/migrations/20260810000200_create_journal_rpc.sql",
+        "gitBlob": "966db96a90610e69835c670cc5d037fefe6afe67"
+      },
+      {
+        "path": "supabase/migrations/20260810000300_update_journal_rpc.sql",
+        "gitBlob": "98ac38888fcf30263eea44f7690394df9f605154"
+      },
+      {
+        "path": "supabase/migrations/20260810000400_local_hardening.sql",
+        "gitBlob": "d12ab209de264d1ce9cd99b6acb372899c018b07"
+      },
+      {
+        "path": "supabase/migrations/20260811000100_admin_teacher_integrity.sql",
+        "gitBlob": "72717c4da33c7700b409977b6e770b41d734532c"
+      },
+      {
+        "path": "supabase/migrations/20260811000200_admin_student_integrity.sql",
+        "gitBlob": "9584c4c20cefb5cce4e97cb6819899bc26181460"
+      },
+      {
+        "path": "supabase/migrations/20260811000300_admin_subject_integrity.sql",
+        "gitBlob": "e655a8057d23ee31c4863f783ef8fde745c1e933"
+      },
+      {
+        "path": "supabase/migrations/20261022000100_counselor_report_foundation.sql",
+        "gitBlob": "2b1acc69b4e1f24e98be7b695348e3613adde77a"
+      },
+      {
+        "path": "supabase/migrations/20261022000200_counselor_write_rpc.sql",
+        "gitBlob": "bdddcc02ef5bef3fe232ab0f8bfd2775c6549d44"
+      },
+      {
+        "path": "supabase/migrations/20261022000300_admin_counselor_review.sql",
+        "gitBlob": "970c7667febd3cd91494bbeb058da3baa4251d61"
+      },
+      {
+        "path": "supabase/migrations/20261022000400_academic_data_and_attitudes.sql",
+        "gitBlob": "821053f231c5b3813c492e78b9a2e0723fc1103c"
+      },
+      {
+        "path": "supabase/migrations/20261022000500_student_draft_report_archives.sql",
+        "gitBlob": "1c13751d16e3ec49fa5cd6944674f7fc2899680a"
+      },
+      {
+        "path": "supabase/migrations/20261022000600_draft_archive_integrity.sql",
+        "gitBlob": "1cd6765fd1de415a5768ade43cb81992ebf04b5b"
+      },
+      {
+        "path": "supabase/migrations/20261023000100_trigger_function_execute_hardening.sql",
+        "gitBlob": "1e0c36264df69a266a96d72ef41e9b35cecbe38d"
+      }
+    ]
+  },
+  "target": {
+    "stagingRef": "jbalmcdlclnipljkurpe",
+    "productionRef": "qsrkbfxhlhmwsekwcxkx",
+    "historicalName": "JurnalGenius-Staging",
+    "historicalEvidence": [
+      "docs/counselor-reports/m013-new-supabase-staging-target.md",
+      "docs/counselor-reports/m014-staging-installed.md",
+      "docs/counselor-reports/m015-staging-security-and-fixtures.md"
+    ],
+    "historicalOnly": true,
+    "verifiedProjectIdentity": false,
+    "verifiedSyntheticOnly": false,
+    "verifiedIsolation": false,
+    "verifiedMigrationHistory": false,
+    "previewOrigin": null,
+    "verifiedPreviewBinding": false
+  },
+  "approvalScope": {
+    "requested": "metadata_only_staging_preflight",
+    "owner": null,
+    "securityReviewer": null,
+    "stagingOperator": null,
+    "productionOperator": null,
+    "authorizedWindow": null,
+    "evidence": null
+  },
+  "phases": [
+    {
+      "id": "M-144A",
+      "gates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review"
+      ],
+      "mayDeploy": false
+    },
+    {
+      "id": "M-144B",
+      "gates": [
+        "backup_restore_and_history_comparison"
+      ],
+      "mayDeploy": false
+    },
+    {
+      "id": "M-144C",
+      "gates": [
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory"
+      ],
+      "mayDeploy": false
+    },
+    {
+      "id": "M-144D",
+      "gates": [
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval"
+      ],
+      "mayDeploy": false
+    },
+    {
+      "id": "M-144E",
+      "gates": [
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "mayDeploy": false
+    },
+    {
+      "id": "M-145",
+      "gates": [
+        "production_operator_cutover_and_rollback_approval"
+      ],
+      "mayDeploy": false
+    }
+  ],
+  "checks": [
+    {
+      "id": "target_project_identity_and_organization",
+      "verified": false,
+      "evidence": null
+    },
+    {
+      "id": "staging_not_production_or_replica",
+      "verified": false,
+      "evidence": null
+    },
+    {
+      "id": "synthetic_only_inventory_attestation",
+      "verified": false,
+      "evidence": null
+    },
+    {
+      "id": "baseline_history_and_schema_checksum_mapping",
+      "verified": false,
+      "evidence": null
+    },
+    {
+      "id": "effective_role_acl_default_privileges_and_exposed_schemas",
+      "verified": false,
+      "evidence": null
+    },
+    {
+      "id": "preview_ingress_and_old_deployment_isolation",
+      "verified": false,
+      "evidence": null
+    },
+    {
+      "id": "server_only_secret_binding_and_oidc_registration",
+      "verified": false,
+      "evidence": null
+    },
+    {
+      "id": "approved_read_only_scope_and_window",
+      "verified": false,
+      "evidence": null
+    }
+  ],
+  "stagingReady": false,
+  "productionReady": false,
+  "activateWriters": false,
+  "approvedHostedDeployment": false
+}

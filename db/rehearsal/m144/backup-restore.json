@@ -1,0 +1,167 @@
+{
+  "milestone": "M-144B2",
+  "status": "candidate_only_blocked",
+  "portabilityCandidate": "51e2fdb26f3e73f32d996b22d2151f8ad755d883",
+  "portabilityRun": 43385209375,
+  "originalCandidate": "2b0f39dee6a8dbcdc6888b2077161fafcdae10bf",
+  "preamble": {
+    "path": "db/rehearsal/m144/pg17-migration-preamble.sql",
+    "gitBlob": "35bed538432ad9ec30e7dc3ad71f0e03f2237ac4",
+    "transactionLocal": true
+  },
+  "baseline": [
+    {
+      "path": "supabase/migrations/20260810000100_core_schema.sql",
+      "version": "20261023020842",
+      "sha256": "8140feb8b9a653ae05cd0be5118f20483fb08ce0c42421963f2d9873d7db24cc",
+      "name": "core_schema"
+    },
+    {
+      "path": "supabase/migrations/20260810000200_create_journal_rpc.sql",
+      "version": "20261023020911",
+      "sha256": "21660c608276fa0c4622b86efbf54a9478a0851c2c993722841ccb2f270f4578",
+      "name": "create_journal_rpc"
+    },
+    {
+      "path": "supabase/migrations/20260810000300_update_journal_rpc.sql",
+      "version": "20261023020916",
+      "sha256": "a9d538b880c5bd1efe58a84319a9bedb9fc98ac232e7a41e333d7aba8998ce8d",
+      "name": "update_journal_rpc"
+    },
+    {
+      "path": "supabase/migrations/20260810000400_local_hardening.sql",
+      "version": "20261023020922",
+      "sha256": "c543d14d46013b3f119ccb70cc6f45fb50c3be0d63f02190def52f9f7b482bdb",
+      "name": "local_hardening"
+    },
+    {
+      "path": "supabase/migrations/20260811000100_admin_teacher_integrity.sql",
+      "version": "20261023020928",
+      "sha256": "f38051610e9283dc4d675899cbfaa9f1388e296d0ebe13292280d086eb3dcc09",
+      "name": "admin_teacher_integrity"
+    },
+    {
+      "path": "supabase/migrations/20260811000200_admin_student_integrity.sql",
+      "version": "20261023020934",
+      "sha256": "56bc150762c8b48d043e2cfa49659b0ab697d551d93aa2ae7c908c9be7117797",
+      "name": "admin_student_integrity"
+    },
+    {
+      "path": "supabase/migrations/20260811000300_admin_subject_integrity.sql",
+      "version": "20261023020940",
+      "sha256": "08cb35af561eb10bc1584481dd9c9180201613bf20b9546229e7fdfab28e9803",
+      "name": "admin_subject_integrity"
+    },
+    {
+      "path": "supabase/migrations/20261022000100_counselor_report_foundation.sql",
+      "version": "20261023020947",
+      "sha256": "404ade35934430f0a6aa524959fa4dc5594821a5386a3c0ca59efb7cae9835a6",
+      "name": "counselor_report_foundation"
+    },
+    {
+      "path": "supabase/migrations/20261022000200_counselor_write_rpc.sql",
+      "version": "20261023020953",
+      "sha256": "f07856930f80c43caa097fecead57310a62d8cc5d38a60e4ca1d7d3c61dcb456",
+      "name": "counselor_write_rpc"
+    },
+    {
+      "path": "supabase/migrations/20261022000300_admin_counselor_review.sql",
+      "version": "20261023020959",
+      "sha256": "d5ff99663ca8618984fdd1009906cdfa328766d2f1bc71467b8b1ec66c8c9eb5",
+      "name": "admin_counselor_review"
+    },
+    {
+      "path": "supabase/migrations/20261022000400_academic_data_and_attitudes.sql",
+      "version": "20261023021005",
+      "sha256": "f8c3b6f3437b799c42e847e6aec491bd22b9f361bd00bb5a605756243a93c754",
+      "name": "academic_data_and_attitudes"
+    },
+    {
+      "path": "supabase/migrations/20261022000500_student_draft_report_archives.sql",
+      "version": "20261023021023",
+      "sha256": "1240ef88b44e1aca369acd3bbcfd5fdbc4720517ae8a31e2c90c0464252e6a17",
+      "name": "student_draft_report_archives"
+    },
+    {
+      "path": "supabase/migrations/20261022000600_draft_archive_integrity.sql",
+      "version": "20261023021029",
+      "sha256": "941bc43b5fd3744bab775be12d0fcf6cbad738b9680e05a4780e1f26808e8b72",
+      "name": "draft_archive_integrity"
+    },
+    {
+      "path": "supabase/migrations/20261023000100_trigger_function_execute_hardening.sql",
+      "version": "20261023021841",
+      "sha256": "49646bd47c55eff6e496a97fd162a25361d5a03cfdbeb2d2d447c5e7e7b7a5db",
+      "name": "trigger_function_execute_hardening"
+    }
+  ],
+  "pack": [
+    {
+      "path": "db/rehearsal/m143/001-auth-counselor.sql",
+      "gitBlob": "ab4284908d7769aaecd2c093e63c3cc2342091f3"
+    },
+    {
+      "path": "db/rehearsal/m143/002-guarded-master-student.sql",
+      "gitBlob": "3628bb5a3d912062a42ad9de1329e26e59df366e"
+    },
+    {
+      "path": "db/rehearsal/m143/003-guarded-journal-academic.sql",
+      "gitBlob": "c664a377116194b814ca9e2b41a7f352d0efa0fb"
+    },
+    {
+      "path": "db/rehearsal/m143/004-atomic-draft-archive.sql",
+      "gitBlob": "98c3fbf58dd22cf571914ac649bd470be01b7052"
+    },
+    {
+      "path": "db/rehearsal/m143/005-teacher-journal.sql",
+      "gitBlob": "dbbf1ac437f642e3cb9a269187c5201878dc0a59"
+    },
+    {
+      "path": "db/rehearsal/m143/006-teacher-administration.sql",
+      "gitBlob": "1d66a5b918aa7cffcba89c37168d5c3bf1bbee01"
+    },
+    {
+      "path": "db/rehearsal/m143/007-legacy-read-closure.sql",
+      "gitBlob": "74806027e41288690f3d9a64c5face2bd7212c4b"
+    },
+    {
+      "path": "db/rehearsal/m143/008-sheet-outbox.sql",
+      "gitBlob": "e4e60cfaf5e52b250da5a050c8783bc5def8fad2"
+    },
+    {
+      "path": "db/rehearsal/m143/009-sheet-destination.sql",
+      "gitBlob": "8ecb17e7ed0be901e80a9838c1180baff4ff6fda"
+    },
+    {
+      "path": "db/rehearsal/m143/010-sheet-operator-health.sql",
+      "gitBlob": "057f5c9a1a1e3f69c856a134ab72ca893fb47e73"
+    },
+    {
+      "path": "db/rehearsal/m143/011-teacher-delivery-status.sql",
+      "gitBlob": "48ac86738f7db8c3c53c81351404d0860c8d1e02"
+    },
+    {
+      "path": "db/rehearsal/m143/012-operator-health-facade.sql",
+      "gitBlob": "b418695ea0eb854c6ee6ad252395e2190b5c4468"
+    },
+    {
+      "path": "db/rehearsal/m143/013-audit-read-closure.sql",
+      "gitBlob": "c8d9b11b785de233c8fa10ee983754d88b86b573"
+    }
+  ],
+  "backupFormat": "pg_dump_custom",
+  "restore": "fresh_disposable_container",
+  "roleRecovery": "pinned_synthetic_fixture_plus_exact_role_catalog",
+  "dataScope": "synthetic_only",
+  "hostedProof": false,
+  "productionReady": false,
+  "stagingReady": false,
+  "activateWriters": false,
+  "approvedHostedDeployment": false,
+  "approvals": {
+    "owner": null,
+    "securityReviewer": null,
+    "stagingOperator": null,
+    "productionOperator": null
+  }
+}

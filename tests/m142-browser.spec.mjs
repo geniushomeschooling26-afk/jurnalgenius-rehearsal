@@ -1,0 +1,21 @@
+import {test,expect} from '@playwright/test';
+test('M-142B mobile scoped administration, account lifecycle, grant/revoke and conflict reload',async({page,context})=>{
+ await context.addCookies([{name:'__Host-jg_staff_session',value:'m142'+'Z'.repeat(39),url:'https://127.0.0.1:4176',secure:true,httpOnly:true,sameSite:'Strict'}]);
+ await page.setViewportSize({width:390,height:844});await page.goto('/staff-preview/counselors');
+ await page.getByRole('button',{name:'Muat konselor',exact:true}).click();await page.getByRole('button',{name:'Konselor Sintetis 142'}).click();
+ await expect(page.getByText('Status: Belum memiliki akun')).toBeVisible();
+ await page.getByLabel('Nama pengguna').fill('m142.browser');await page.getByLabel('Password awal').fill('M142-browser-synthetic-password');
+ await page.getByRole('button',{name:'Buat akun nonaktif'}).click();await expect(page.getByText('Status: Nonaktif')).toBeVisible();
+ await page.getByRole('button',{name:'Aktifkan akun',exact:true}).click();await expect(page.getByText('Status: Aktif',{exact:true})).toBeVisible();
+ await page.getByLabel('Bulan laporan').fill('2027-03');await page.getByRole('button',{name:'Muat siswa',exact:true}).click();await page.getByRole('button',{name:'Siswa Sintetis 142'}).click();
+ await page.getByRole('button',{name:'Berikan penugasan'}).click();await expect(page.getByText('Ditugaskan · revisi 0',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Cabut penugasan'}).click();await expect(page.getByText('Belum ditugaskan · revisi 1',{exact:true})).toBeVisible();
+ await page.getByLabel('Bulan laporan').fill('2027-04');await page.getByRole('button',{name:'Siswa Sintetis 142'}).click();
+ await page.getByRole('button',{name:'Berikan penugasan'}).click();await expect(page.getByRole('alert')).toContainText('Versi berubah');
+ await expect(page.getByRole('button',{name:'Berikan penugasan'})).toBeDisabled();
+ await page.getByRole('button',{name:'Muat ulang data'}).click();await expect(page.getByRole('button',{name:'Berikan penugasan'})).toBeEnabled();
+ await page.getByRole('button',{name:'Berikan penugasan'}).click();await expect(page.getByText('Ditugaskan · revisi 0',{exact:true})).toBeVisible();
+ await page.getByLabel('Password baru').fill('M142-new-browser-password');await page.getByRole('button',{name:'Reset password dan cabut sesi'}).click();await expect(page.getByText('Revisi: 2',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Nonaktifkan akun'}).click();await expect(page.getByText('Status: Nonaktif')).toBeVisible();
+ expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
+});

@@ -1,0 +1,184 @@
+{
+  "milestone": "M-081",
+  "branch": "feat/counselor-report-foundation",
+  "status": "design_only_fail_closed",
+  "allowProduction": false,
+  "activateGate": false,
+  "validatedAgainst": "tests/fixtures/m061-source-writer-manifest.json",
+  "plannedProtocol": {
+    "lockOrder": [
+      "master_epoch_read_or_write_if_used_before_student_locks",
+      "journal_identity_lock_before_journal_membership_enumeration",
+      "sorted_distinct_student_ids_for_every_affected_student",
+      "validate_revisions_sources_staff_scope_then_insert_and_audit_in_one_transaction"
+    ],
+    "rules": [
+      "Every writer of source data must cooperate; direct service_role REST PATCH remains a proven M080 bypass.",
+      "Global master epoch is only a design option and must be transaction-scoped; no session-level advisory locks.",
+      "An archive and a shared master name writer must coordinate via the same epoch; a lone before/after check without an atomic commit boundary is insufficient.",
+      "Journal replacement must lock union(old members,new members) and account for both old and new journal months; a journal identity mutex is needed to prevent membership set drift.",
+      "Sorted student locks alone do not protect absent students if gate creation requires an existing students FK; preinsert reservation is unresolved.",
+      "Staff identity/role/scope, revocation, append-only audit, server-computed canonical digest, and immutable archive insert must succeed or fail atomically.",
+      "Counselor submitted is immediately eligible for internal draft; verified is not mandatory.",
+      "No live school API, migration, browser client, or staging/production activation is permitted by M081."
+    ],
+    "blockers": [
+      "ungated_live_service_role_writes",
+      "journal_membership_and_date_transitions",
+      "shared_teacher_subject_fanout",
+      "staff_scope_and_session_revocation",
+      "canonical_digest_trust",
+      "transaction_deadlock_timeout_retry_coverage",
+      "cross_student_lock_performance_and_release_approval"
+    ]
+  },
+  "surfaces": [
+    {
+      "id": "student_master",
+      "scope": "student_identity",
+      "coordination": "student_gate_or_preinsert_reservation",
+      "requiredSafeguards": [
+        "staff_scope",
+        "student_identity_reservation",
+        "same_transaction_audit"
+      ],
+      "reason": "New student ID is absent from FK-backed M059 gate; inserting students needs a design for reservations before rows exist.",
+      "liveWritersCoordinated": false,
+      "enableProduction": false
+    },
+    {
+      "id": "academic_profile",
+      "scope": "student",
+      "coordination": "student_gate",
+      "requiredSafeguards": [
+        "staff_scope",
+        "lock_before_missing_row_check",
+        "cas_version",
+        "same_transaction_audit"
+      ],
+      "reason": "Profile may be missing; FOR UPDATE on missing row provides no lock.",
+      "liveWritersCoordinated": false,
+      "enableProduction": false
+    },
+    {
+      "id": "monthly_attitudes",
+      "scope": "student_month",
+      "coordination": "student_gate",
+      "requiredSafeguards": [
+        "staff_scope",
+        "month_alignment",
+        "lock_before_missing_row_check",
+        "cas_version",
+        "same_transaction_audit"
+      ],
+      "reason": "Student+month gate alignment must be documented before adopting a narrower gate.",
+      "liveWritersCoordinated": false,
+      "enableProduction": false
+    },
+    {
+      "id": "journal_create",
+      "scope": "student_set",
+      "coordination": "journal_identity_and_sorted_student_gates",
+      "requiredSafeguards": [
+        "staff_scope",
+        "journal_identity_serialization",
+        "sorted_membership_set",
+        "month_alignment",
+        "same_transaction_audit"
+      ],
+      "reason": "New memberships are phantom rows until inserted; all named students must be covered.",
+      "liveWritersCoordinated": false,
+      "enableProduction": false
+    },
+    {
+      "id": "journal_replace",
+      "scope": "union_old_new_student_sets_and_old_new_months",
+      "coordination": "journal_identity_and_sorted_student_gates",
+      "requiredSafeguards": [
+        "staff_scope",
+        "journal_identity_serialization",
+        "sorted_membership_set",
+        "removed_students_included",
+        "old_new_months",
+        "recheck_membership",
+        "same_transaction_audit"
+      ],
+      "reason": "DELETE + re-INSERT changes memberships; lock affected old and new students, even removals.",
+      "liveWritersCoordinated": false,
+      "enableProduction": false
+    },
+    {
+      "id": "counselor_draft_submit",
+      "scope": "student_month",
+      "coordination": "student_gate",
+      "requiredSafeguards": [
+        "staff_scope",
+        "lock_before_missing_row_check",
+        "submitted_enters_internal_preview",
+        "same_transaction_audit"
+      ],
+      "reason": "Submitted reports enter internal parent preview; verified is not mandatory.",
+      "liveWritersCoordinated": false,
+      "enableProduction": false
+    },
+    {
+      "id": "counselor_legacy_review",
+      "scope": "student_month",
+      "coordination": "disable_or_coordinated_student_gate",
+      "requiredSafeguards": [
+        "staff_scope",
+        "legacy_route_review",
+        "state_transition_guard",
+        "same_transaction_audit"
+      ],
+      "reason": "Callable legacy verified/revision_requested transition must not silently create an approval requirement.",
+      "liveWritersCoordinated": false,
+      "enableProduction": false
+    },
+    {
+      "id": "teacher_shared_master",
+      "scope": "all_referencing_student_months",
+      "coordination": "shared_master_epoch_writer",
+      "requiredSafeguards": [
+        "staff_scope",
+        "shared_name_fanout",
+        "epoch_before_mutation",
+        "same_transaction_audit"
+      ],
+      "reason": "Teacher name is read through journal joins; single-student gate cannot protect all readers.",
+      "liveWritersCoordinated": false,
+      "enableProduction": false
+    },
+    {
+      "id": "subject_shared_master",
+      "scope": "all_referencing_student_months",
+      "coordination": "shared_master_epoch_writer",
+      "requiredSafeguards": [
+        "staff_scope",
+        "shared_name_fanout",
+        "epoch_before_mutation",
+        "same_transaction_audit"
+      ],
+      "reason": "Subject name is read through journal joins; single-student gate cannot protect all readers.",
+      "liveWritersCoordinated": false,
+      "enableProduction": false
+    },
+    {
+      "id": "archive_consumer",
+      "scope": "student_month",
+      "coordination": "master_epoch_reader_then_student_gate",
+      "requiredSafeguards": [
+        "staff_scope",
+        "epoch_before_student_lock",
+        "atomic_source_reads",
+        "source_membership_check",
+        "server_canonical_sha256",
+        "immutable_insert",
+        "same_transaction_audit"
+      ],
+      "reason": "M058 table-wide SHARE locks and M057 double-read are not production-ready.",
+      "liveWritersCoordinated": false,
+      "enableProduction": false
+    }
+  ]
+}

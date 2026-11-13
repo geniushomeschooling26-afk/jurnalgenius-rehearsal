@@ -1,0 +1,237 @@
+{
+  "milestone": "M-061",
+  "branch": "feat/counselor-report-foundation",
+  "status": "inventory_only_no_live_gate_activation",
+  "sourceTables": [
+    "students",
+    "student_academic_profiles",
+    "student_monthly_attitudes",
+    "journals",
+    "journal_students",
+    "teachers",
+    "subjects",
+    "counselor_reports",
+    "student_report_draft_archives"
+  ],
+  "lockProtocol": "prototype_m059_dormant",
+  "surfaces": [
+    {
+      "id": "student_master",
+      "source": "students",
+      "api": "server/api/_lib/adminStudents.js",
+      "routes": [
+        "server/api/admin/students.js",
+        "server/api/admin/students/[id].js",
+        "server/api/admin/students/[id]/status.js"
+      ],
+      "writeTokens": [
+        "createAdminStudent",
+        "updateAdminStudent",
+        "setAdminStudentActive",
+        "retiredStudentWriter",
+        "STUDENT_WRITES_BLOCKED"
+      ],
+      "scope": "student",
+      "risk": "changing name, code, level, category or active flag changes student identity / eligibility; INSERT creates an unprotected previously absent student; M-136 removes legacy DML from candidate source but hosted older deployments and DB privileges remain unapproved.",
+      "priority": "P0"
+    },
+    {
+      "id": "academic_profile",
+      "source": "student_academic_profiles",
+      "api": "server/api/_lib/adminAcademicData.js",
+      "routes": [
+        "server/api/admin/student-profiles/[id].js"
+      ],
+      "writeTokens": [
+        "saveAcademicProfile",
+        "admin_save_student_academic_profile"
+      ],
+      "sql": "supabase/migrations/20261022000400_academic_data_and_attitudes.sql",
+      "sqlTokens": [
+        "create or replace function public.admin_save_student_academic_profile",
+        "insert into public.student_academic_profiles",
+        "update public.student_academic_profiles"
+      ],
+      "scope": "student",
+      "risk": "updates guardian PII and profile version; create-on-missing must participate in same lock before insert",
+      "priority": "P0"
+    },
+    {
+      "id": "monthly_attitudes",
+      "source": "student_monthly_attitudes",
+      "api": "server/api/_lib/adminAcademicData.js",
+      "routes": [
+        "server/api/admin/student-attitudes.js"
+      ],
+      "writeTokens": [
+        "saveMonthlyAttitude",
+        "admin_save_monthly_attitudes"
+      ],
+      "sql": "supabase/migrations/20261022000400_academic_data_and_attitudes.sql",
+      "sqlTokens": [
+        "create or replace function public.admin_save_monthly_attitudes",
+        "insert into public.student_monthly_attitudes",
+        "update public.student_monthly_attitudes"
+      ],
+      "scope": "student_month",
+      "risk": "student and month key; create-on-missing and CAS revision must share gate with snapshot",
+      "priority": "P0"
+    },
+    {
+      "id": "journal_create",
+      "source": "journals,journal_students",
+      "api": "server/api/journals.js",
+      "routes": [
+        "server/api/journals.js"
+      ],
+      "writeTokens": [
+        "create_journal_from_payload",
+        "method: 'POST'"
+      ],
+      "sql": "supabase/migrations/20260810000200_create_journal_rpc.sql",
+      "sqlTokens": [
+        "create or replace function public.create_journal_from_payload",
+        "insert into public.journals",
+        "insert into public.journal_students"
+      ],
+      "scope": "student_set_and_month",
+      "risk": "locks every student listed in new session in deterministic UUID order before inserting parent and membership rows; phantom membership otherwise bypasses snapshot",
+      "priority": "P0"
+    },
+    {
+      "id": "journal_replace",
+      "source": "journals,journal_students",
+      "api": "server/api/journals.js",
+      "routes": [
+        "server/api/journals.js"
+      ],
+      "writeTokens": [
+        "update_journal_from_payload",
+        "method: 'POST'"
+      ],
+      "sql": "supabase/migrations/20260810000300_update_journal_rpc.sql",
+      "sqlTokens": [
+        "create or replace function public.update_journal_from_payload",
+        "update public.journals",
+        "delete from public.journal_students",
+        "insert into public.journal_students"
+      ],
+      "scope": "union_old_new_student_sets_and_old_new_months",
+      "risk": "replaces all attendance membership rows; lock both old and new student sets BEFORE delete/insert, even removed pupils, and account for date / teacher / subject reassignment",
+      "priority": "P0"
+    },
+    {
+      "id": "counselor_draft_submit",
+      "source": "counselor_reports",
+      "api": "server/api/_lib/counselorReports.js",
+      "routes": [
+        "server/api/counselor/reports.js",
+        "server/api/counselor/reports/[id].js",
+        "server/api/counselor/reports/[id]/submit.js"
+      ],
+      "writeTokens": [
+        "writeCounselorReport",
+        "COUNSELOR_WRITES_BLOCKED"
+      ],
+      "sql": "supabase/migrations/20261022000200_counselor_write_rpc.sql",
+      "sqlTokens": [
+        "create or replace function public.counselor_write_report",
+        "insert into public.counselor_reports",
+        "update public.counselor_reports"
+      ],
+      "scope": "student_month",
+      "risk": "draft does not show, submitted enters internal parent report without academic-admin approval; revoke/resubmit changes visibility; M-140 retires legacy candidate write adapter and routes, adds scoped private candidate; older hosted deployments and SQL baseline remain unapproved.",
+      "priority": "P0"
+    },
+    {
+      "id": "counselor_legacy_review",
+      "source": "counselor_reports",
+      "api": "server/api/_lib/adminCounselorReports.js",
+      "routes": [
+        "server/api/admin/counselor-reports/[id]/review.js"
+      ],
+      "writeTokens": [
+        "reviewAdminCounselorReport",
+        "COUNSELOR_REVIEW_RETIRED"
+      ],
+      "sql": "supabase/migrations/20261022000300_admin_counselor_review.sql",
+      "sqlTokens": [
+        "create or replace function public.admin_review_counselor_report",
+        "update public.counselor_reports"
+      ],
+      "scope": "student_month",
+      "risk": "legacy HTTP route STILL callable though approval UI removed; changing status to revision_requested excludes report and verified historical entries remain readable; M-140 retires legacy candidate write adapter and routes, adds scoped private candidate; older hosted deployments and SQL baseline remain unapproved.",
+      "priority": "P0"
+    },
+    {
+      "id": "teacher_shared_master",
+      "source": "teachers",
+      "api": "server/api/_lib/adminTeachers.js",
+      "routes": [
+        "server/api/admin/teachers.js",
+        "server/api/admin/teachers/[id].js",
+        "server/api/admin/teachers/[id]/status.js"
+      ],
+      "writeTokens": [
+        "createAdminTeacher",
+        "updateAdminTeacher",
+        "setAdminTeacherActive",
+        "method: 'POST'",
+        "method: 'PATCH'"
+      ],
+      "scope": "fanout_all_referencing_students_months",
+      "risk": "teacher NAME appears in every matching journal snapshot; direct single-student gate insufficient for renames; active status affects future journal eligibility",
+      "priority": "P1"
+    },
+    {
+      "id": "subject_shared_master",
+      "source": "subjects",
+      "api": "server/api/_lib/adminSubjects.js",
+      "routes": [
+        "server/api/admin/subjects.js",
+        "server/api/admin/subjects/[id].js",
+        "server/api/admin/subjects/[id]/status.js"
+      ],
+      "writeTokens": [
+        "createAdminSubject",
+        "updateAdminSubject",
+        "setAdminSubjectActive",
+        "method: 'POST'",
+        "method: 'PATCH'"
+      ],
+      "scope": "fanout_all_referencing_students_months",
+      "risk": "subject NAME appears in shared journal snapshot; renames require fanout invalidation or separate immutable labels/revision clock",
+      "priority": "P1"
+    },
+    {
+      "id": "archive_consumer",
+      "source": "student_report_draft_archives",
+      "api": "server/api/_lib/studentReportDraftArchives.js",
+      "routes": [
+        "server/api/admin/report-draft-archives.js"
+      ],
+      "writeTokens": [
+        "createReportDraftArchive",
+        "assertPreviewSourcesUnchanged",
+        "assertCounselorSourceMatchesPreview"
+      ],
+      "scope": "student_month",
+      "risk": "read/lock gate must span ALL source reads plus archive insert; M-057 double-read is NOT atomically safe; original snapshots immutable",
+      "priority": "P0"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "server/api/_lib/journalSheetMirror.js",
+      "reason": "sheet sync metadata only; inspect any future change touching journal_date/material/student membership"
+    },
+    {
+      "path": "server/api/_lib/studentMonthlyPreview.js",
+      "reason": "read-only report materialization; a consumer, not a source writer"
+    },
+    {
+      "path": "server/api/_lib/staffStudentListM129.js",
+      "reason": "M-129 separate default-OFF read-only staff student listing adapter; POST is solely to service-role-only rpc/m129_scoped_student_list, never direct source-table DML. Explicit URL canonicalization contains students? for GET, which triggers the M-061 broad writer regex; M-129 contracts verify no raw students table write."
+    }
+  ]
+}

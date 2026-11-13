@@ -1,0 +1,47 @@
+{
+  "milestone": "M-102",
+  "status": "preflight_only_fail_closed",
+  "branch": "feat/counselor-report-foundation",
+  "environment": "source_only_no_school_db",
+  "productionReady": false,
+  "activateJournalWriters": false,
+  "activeRouteChanged": false,
+  "m101UserEvidence": {
+    "commit": "55a82af2d96cec507074368fd339c41c2f16d2d1",
+    "offlinePass": 86,
+    "httpPass": 64
+  },
+  "paths": {
+    "route": "server/api/journals.js",
+    "createRpc": "create_journal_from_payload",
+    "createMigration": "supabase/migrations/20260810000200_create_journal_rpc.sql",
+    "createMigrationFound": true,
+    "replaceRpc": "update_journal_from_payload",
+    "replaceMigration": "supabase/migrations/20260810000300_update_journal_rpc.sql",
+    "replaceMigrationFound": true,
+    "smokeRunner": "scripts/m077-local-postgrest-smoke.ps1",
+    "createMigrationLoadedInRunner": true,
+    "replaceMigrationLoadedInRunner": true
+  },
+  "gaps": [
+    "legacy_create_rpc_security_definer_granted_to_service_role",
+    "legacy_journal_rpc_exercised_only_in_unsecured_m103_docker_baseline",
+    "service_role_journal_and_membership_direct_dml_not_cut_over",
+    "legacy_update_rpc_security_definer_granted_to_service_role",
+    "journal_identity_mutex_and_membership_phantoms_unproven",
+    "old_new_student_union_and_old_new_months_unproven_in_db",
+    "staff_scope_actor_audit_and_atomic_rollback_unproven_on_journal",
+    "real_cookie_route_integration_and_least_privilege_review_pending"
+  ],
+  "requiredHttpProofs": [
+    "legacy_rpc_and_direct_journal_dml_denied_after_test_only_cutover",
+    "journal_create_uses_identity_mutex_and_new_member_gates",
+    "journal_replace_uses_identity_mutex_sorted_union_including_removed_students",
+    "old_and_new_month_snapshots_consistent_across_date_changes",
+    "staff_scope_revocation_and_per_member_permissions_in_one_transaction",
+    "cas_uniqueness_audit_failure_rolls_back_parent_children_and_all_gates",
+    "concurrent_membership_edit_and_archive_reader_cannot_bypass_gates",
+    "unrelated_student_not_blocked_by_journal_a_transaction",
+    "test_only_superuser_function_not_promoted_to_production"
+  ]
+}

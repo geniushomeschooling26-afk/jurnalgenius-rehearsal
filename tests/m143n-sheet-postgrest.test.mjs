@@ -1,0 +1,33 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createHmac} from 'node:crypto';import {setTimeout as delay} from 'node:timers/promises';
+import {workerToken,workerDigest,staffDigest,payload} from './m143n-sheet-transport-data.mjs';
+import {runSheetDeliveryOnce} from '../server/api/_lib/sheetWorkerM143.js';
+import {envelopeFromClaim,expectedReceipt} from '../server/api/_lib/sheetProjectionM143.js';
+import {createSyntheticSheetReceiver} from './m143n-sheet-receiver-synthetic.mjs';
+const base=process.env.JG_M143_TEST_BASE,secret=process.env.JG_M143_JWT_SECRET;assert.equal(base,'http://m143-rest:3001');assert.ok(secret?.length>=32);
+for(const k of ['SUPABASE_URL','SUPABASE_SECRET_KEY','DATABASE_URL','PGHOST','PGPASSWORD','VERCEL_ENV','GAS_WEB_APP_URL','GAS_API_SECRET'])assert.ok(!process.env[k],k);
+function jwt(role){const a=Buffer.from(JSON.stringify({alg:'HS256',typ:'JWT'})).toString('base64url'),b=Buffer.from(JSON.stringify({role,exp:Math.floor(Date.now()/1000)+600})).toString('base64url');return a+'.'+b+'.'+createHmac('sha256',secret).update(a+'.'+b).digest('base64url');}
+const rest=(path,body,role='service_role')=>fetch(base+'/'+path,{method:body===undefined?'GET':'POST',body:body===undefined?undefined:JSON.stringify(body),headers:{'Content-Type':'application/json',Authorization:'Bearer '+jwt(role)},signal:AbortSignal.timeout(15000),redirect:'error'});
+const rpc=async(name,args)=>{const r=await rest('rpc/'+name,args);if(r.status!==200||!r.ok)throw Error('RPC_HTTP_'+r.status);return r.json();};
+const claimArgs=journalId=>({p_digest:workerDigest,p_action:'claim',p_journal:journalId,p_job:null,p_lease:null,p_revision:null,p_payload_digest:null,p_receipt:null,p_error:null});
+const write=(op,p,rev,req)=>rpc('m104_guarded_journal_write',{p_session_digest:staffDigest,p_operation:op,p_payload:p,p_expected_revision:rev,p_request_id:req});
+test('M-143E3B2 actual clean PostgREST worker + synthetic receiver: lost response, exact retry, revision fence, stale ACK',async()=>{
+ const create=await write('create',payload,0,'m143n-http-create');assert.equal(create.success,true);const jid=create.journalId,receiver=createSyntheticSheetReceiver();
+ for(const role of ['anon','authenticated'])assert.ok((await rest('rpc/m143_sheet_worker',claimArgs(jid),role)).status>=400);
+ assert.ok((await rest('outbox?select=*')).status>=400);
+ let sent=null;
+ const lost=await runSheetDeliveryOnce({workerToken,journalId:jid,rpc,deliver:async e=>{sent=e;assert.deepEqual(await receiver.apply(e).json(),expectedReceipt(e));throw Error('synthetic lost response');}});
+ assert.equal(lost.state,'retry');assert.equal(receiver.count(),1);
+ assert.equal((await runSheetDeliveryOnce({workerToken,journalId:jid,rpc,deliver:()=>{throw Error('not due');}})).state,'idle');
+ const deadline=Date.now()+15000;let retry;
+ do{await delay(400);retry=await runSheetDeliveryOnce({workerToken,journalId:jid,rpc,deliver:e=>{assert.deepEqual(e,sent);return receiver.apply(e);}});assert.ok(['idle','delivered'].includes(retry.state),JSON.stringify(retry));}while(retry.state==='idle'&&Date.now()<deadline);
+ assert.equal(retry.state,'delivered');assert.equal(receiver.count(),1);assert.equal(receiver.inspect(jid).projection.students.length,2);
+ const replacement={...payload,originalSessionKey:payload.sessionKey,materiPelajaran:'HTTP newer projection',siswa:[payload.siswa[0]]};
+ assert.equal((await write('replace',replacement,0,'m143n-http-replace')).revision,1);
+ const old=(await rpc('m143_sheet_worker',claimArgs(jid))).job;assert.equal(old.revision,1);
+ assert.equal((await write('replace',{...replacement,materiPelajaran:'HTTP latest projection'},1,'m143n-http-latest')).revision,2);
+ const latest=await runSheetDeliveryOnce({workerToken,journalId:jid,rpc,deliver:e=>receiver.apply(e)});assert.equal(latest.state,'delivered');assert.equal(latest.revision,2);
+ assert.equal(receiver.apply(envelopeFromClaim(old)).status,409);assert.equal(receiver.inspect(jid).projection.material,'HTTP latest projection');assert.equal(receiver.inspect(jid).projection.students.length,1);assert.equal(receiver.inspect(jid).projection.students[0].academicNote,'=literal text');
+ const stale=await rpc('m143_sheet_worker',{...claimArgs(jid),p_action:'ack',p_job:old.id,p_lease:old.lease,p_revision:1,p_payload_digest:old.digest,p_receipt:old.id});
+ assert.deepEqual(stale,{success:false,code:'SHEET_SUPERSEDED'});assert.equal((await runSheetDeliveryOnce({workerToken,journalId:jid,rpc,deliver:()=>{throw Error('must be idle');}})).state,'idle');
+ assert.equal(await rpc('m138_revoke_staff_session',{p_session_digest:staffDigest}),true);
+});

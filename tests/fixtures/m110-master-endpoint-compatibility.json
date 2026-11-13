@@ -1,0 +1,95 @@
+{
+  "milestone": "M-110",
+  "status": "source_only_master_endpoint_compatibility_blocked",
+  "environment": "offline_source_contract_only",
+  "priorVerified": {
+    "commit": "56569ffdf61c3dd111152dd45b6661cc7cbc4c05",
+    "offlinePass": 117,
+    "httpDockerPass": 93,
+    "date": "2026-11-07"
+  },
+  "activateProduction": false,
+  "migrateDatabase": false,
+  "modifyActiveRoutes": false,
+  "expectedRoutes": {
+    "teacher": [
+      "server/api/admin/teachers.js",
+      "server/api/admin/teachers/[id].js",
+      "server/api/admin/teachers/[id]/status.js"
+    ],
+    "subject": [
+      "server/api/admin/subjects.js",
+      "server/api/admin/subjects/[id].js",
+      "server/api/admin/subjects/[id]/status.js"
+    ]
+  },
+  "findings": [
+    {
+      "id": "teacher_code_case",
+      "severity": "P0",
+      "current": "lowercase_slug",
+      "pilot": "uppercase_teacher_code",
+      "blocker": "M107/M108 teacher create and rename mismatch active normalized values"
+    },
+    {
+      "id": "teacher_name_range",
+      "severity": "P1",
+      "current": "3_to_80_characters",
+      "pilot": "2_to_100_characters",
+      "blocker": "Live accepted/rejected names differ from test-only master RPC"
+    },
+    {
+      "id": "case_folded_duplicates",
+      "severity": "P0",
+      "current": "preflight_case_insensitive_name_check",
+      "pilot": "unique_plain_text_name_code",
+      "blocker": "Database uniqueness is case sensitive without matching functional constraint; client preflight is raceable"
+    },
+    {
+      "id": "atomic_epoch_actor",
+      "severity": "P0",
+      "current": "direct_rest_without_epoch_cas_audit_id",
+      "pilot": "expected_epoch_and_actor_request_id_required",
+      "blocker": "Routes do not send DB CAS epoch or atomic audit id"
+    },
+    {
+      "id": "individual_staff_auth",
+      "severity": "P0",
+      "current": "shared_admin_session",
+      "pilot": "revocable_individual_staff_cookie_and_role_epoch",
+      "blocker": "Existing shared admin session cannot be treated as per-person authorization"
+    },
+    {
+      "id": "response_shape",
+      "severity": "P1",
+      "current": "teacher_or_subject_row_mapping",
+      "pilot": "master_id_actor_epoch_fanout_and_audit_txn",
+      "blocker": "Client expects row shape, pilot returns operation/audit metadata only"
+    },
+    {
+      "id": "shared_fanout",
+      "severity": "P0",
+      "current": "no_atomic_master_epoch_or_fanout",
+      "pilot": "global_epoch_and_referenced_student_month_fanout",
+      "blocker": "Every source writer and archive reader must participate in common epoch/transaction contract"
+    },
+    {
+      "id": "production_dependencies",
+      "severity": "P0",
+      "current": "other_live_source_writers_ungated",
+      "pilot": "synthetic_Docker_only",
+      "blocker": "M095 10 sources and M090 14 archive release gates remain false"
+    }
+  ],
+  "requiredBeforeIntegration": [
+    "agree_canonical_teacher_code_case_and_existing_data_strategy",
+    "same_db_constraint_for_case_folded_names_and_codes",
+    "no_client_only_duplicate_check_or_toctou",
+    "typed_operation_and_response_contract_for_all_six_write_routes",
+    "real_individual_staff_session_cookie_plus_csrf_and_origin",
+    "transaction_revalidates_live_staff_auth_epoch_and_global_master_scope",
+    "epoch_cas_master_mutation_and_actor_audit_atomic",
+    "shared_fanout_snapshot_coordinated_with_all_live_writers",
+    "reviewed_staged_rollout_and_rollback_with_all_release_gates"
+  ]
+}

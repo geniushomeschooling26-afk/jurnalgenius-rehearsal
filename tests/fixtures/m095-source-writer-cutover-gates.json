@@ -1,0 +1,349 @@
+{
+  "milestone": "M-095",
+  "status": "review_only_writer_cutover_blocked",
+  "environment": "no_school_supabase_access",
+  "productionReady": false,
+  "activateWriters": false,
+  "manifestSources": [
+    "tests/fixtures/m061-source-writer-manifest.json",
+    "tests/fixtures/m081-writer-coordination-contract.json",
+    "tests/fixtures/m090-archive-security-release-gates.json"
+  ],
+  "knownBypassProofs": [
+    {
+      "id": "direct_student_patch",
+      "test": "tests/m080-scoped-gate-postgrest.test.mjs",
+      "status": "confirmed_disposable_docker"
+    },
+    {
+      "id": "direct_teacher_patch",
+      "test": "tests/m082-epoch-student-lock-postgrest.test.mjs",
+      "status": "confirmed_disposable_docker"
+    }
+  ],
+  "phases": [
+    "inventory_and_deny_uncoordinated_direct_writes",
+    "staff_role_scope_revocation_and_atomic_audit",
+    "student_identity_profile_attitudes",
+    "journal_create_and_replace_membership",
+    "counselor_draft_submit_and_legacy_review",
+    "shared_teacher_and_subject_master_epoch",
+    "archive_without_global_table_locks_with_canonical_digest",
+    "concurrent_end_to_end_release_review"
+  ],
+  "productionReleaseConditions": [
+    "all_ten_source_surfaces_replaced_and_covered",
+    "no_direct_service_role_rest_writer_bypass",
+    "real_staff_session_cookie_and_student_scope_in_transaction",
+    "every_active_writer_obeys_same_lock_protocol",
+    "journal_phantoms_and_shared_master_labels_protected",
+    "source_snapshot_and_metadata_derived_from_trusted_read",
+    "byte-identical_canonical_digest_for_node_and_postgresql",
+    "immutable_archive_and_actor_audit_commit_or_rollback_together",
+    "concurrent_revocation_and_source_update_stress_and_recovery",
+    "rls_least_privilege_security_definer_review",
+    "no_global_share_source_table_locks",
+    "explicit_owner_review_approval_and_staged_rollout"
+  ],
+  "surfaceGates": [
+    {
+      "id": "student_master",
+      "source": "students",
+      "priority": "P0",
+      "phase": "student_identity_and_preinsert_reservation",
+      "existingApi": "server/api/_lib/adminStudents.js",
+      "existingRoutes": [
+        "server/api/admin/students.js",
+        "server/api/admin/students/[id].js",
+        "server/api/admin/students/[id]/status.js"
+      ],
+      "scope": "student_identity",
+      "coordination": "student_gate_or_preinsert_reservation",
+      "mandatorySafeguards": [
+        "staff_scope",
+        "student_identity_reservation",
+        "same_transaction_audit"
+      ],
+      "surfaceSpecificProofs": [
+        "reservation_for_absent_student",
+        "no_direct_rest_upsert",
+        "staff_scope_and_atomic_audit"
+      ],
+      "noDirectWriteBypassProven": false,
+      "coordinatedOnLiveEndpoints": false,
+      "sameTransactionAuthorizationProvenLive": false,
+      "actorAuditAndRollbackProvenLive": false,
+      "productionApproved": false
+    },
+    {
+      "id": "academic_profile",
+      "source": "student_academic_profiles",
+      "priority": "P0",
+      "phase": "single_student_source_writes",
+      "existingApi": "server/api/_lib/adminAcademicData.js",
+      "existingRoutes": [
+        "server/api/admin/student-profiles/[id].js"
+      ],
+      "scope": "student",
+      "coordination": "student_gate",
+      "mandatorySafeguards": [
+        "staff_scope",
+        "lock_before_missing_row_check",
+        "cas_version",
+        "same_transaction_audit"
+      ],
+      "surfaceSpecificProofs": [
+        "gate_before_missing_row_check",
+        "version_compare_and_swap",
+        "source_writer_transaction_audit"
+      ],
+      "noDirectWriteBypassProven": false,
+      "coordinatedOnLiveEndpoints": false,
+      "sameTransactionAuthorizationProvenLive": false,
+      "actorAuditAndRollbackProvenLive": false,
+      "productionApproved": false
+    },
+    {
+      "id": "monthly_attitudes",
+      "source": "student_monthly_attitudes",
+      "priority": "P0",
+      "phase": "single_student_source_writes",
+      "existingApi": "server/api/_lib/adminAcademicData.js",
+      "existingRoutes": [
+        "server/api/admin/student-attitudes.js"
+      ],
+      "scope": "student_month",
+      "coordination": "student_gate",
+      "mandatorySafeguards": [
+        "staff_scope",
+        "month_alignment",
+        "lock_before_missing_row_check",
+        "cas_version",
+        "same_transaction_audit"
+      ],
+      "surfaceSpecificProofs": [
+        "student_month_gate",
+        "version_compare_and_swap",
+        "source_writer_transaction_audit"
+      ],
+      "noDirectWriteBypassProven": false,
+      "coordinatedOnLiveEndpoints": false,
+      "sameTransactionAuthorizationProvenLive": false,
+      "actorAuditAndRollbackProvenLive": false,
+      "productionApproved": false
+    },
+    {
+      "id": "journal_create",
+      "source": "journals,journal_students",
+      "priority": "P0",
+      "phase": "journal_membership_writes",
+      "existingApi": "server/api/journals.js",
+      "existingRoutes": [
+        "server/api/journals.js"
+      ],
+      "scope": "student_set",
+      "coordination": "journal_identity_and_sorted_student_gates",
+      "mandatorySafeguards": [
+        "staff_scope",
+        "journal_identity_serialization",
+        "sorted_membership_set",
+        "month_alignment",
+        "same_transaction_audit"
+      ],
+      "surfaceSpecificProofs": [
+        "journal_identity_mutex",
+        "sorted_new_membership_student_locks",
+        "phantom_insert_protection"
+      ],
+      "noDirectWriteBypassProven": false,
+      "coordinatedOnLiveEndpoints": false,
+      "sameTransactionAuthorizationProvenLive": false,
+      "actorAuditAndRollbackProvenLive": false,
+      "productionApproved": false
+    },
+    {
+      "id": "journal_replace",
+      "source": "journals,journal_students",
+      "priority": "P0",
+      "phase": "journal_membership_writes",
+      "existingApi": "server/api/journals.js",
+      "existingRoutes": [
+        "server/api/journals.js"
+      ],
+      "scope": "union_old_new_student_sets_and_old_new_months",
+      "coordination": "journal_identity_and_sorted_student_gates",
+      "mandatorySafeguards": [
+        "staff_scope",
+        "journal_identity_serialization",
+        "sorted_membership_set",
+        "removed_students_included",
+        "old_new_months",
+        "recheck_membership",
+        "same_transaction_audit"
+      ],
+      "surfaceSpecificProofs": [
+        "journal_identity_mutex",
+        "sorted_union_of_old_and_new_students",
+        "old_and_new_months",
+        "removed_members_preserved_in_lock_scope",
+        "revalidate_membership_under_lock"
+      ],
+      "noDirectWriteBypassProven": false,
+      "coordinatedOnLiveEndpoints": false,
+      "sameTransactionAuthorizationProvenLive": false,
+      "actorAuditAndRollbackProvenLive": false,
+      "productionApproved": false
+    },
+    {
+      "id": "counselor_draft_submit",
+      "source": "counselor_reports",
+      "priority": "P0",
+      "phase": "counselor_visibility_writes",
+      "existingApi": "server/api/_lib/counselorReports.js",
+      "existingRoutes": [
+        "server/api/counselor/reports.js",
+        "server/api/counselor/reports/[id].js",
+        "server/api/counselor/reports/[id]/submit.js"
+      ],
+      "scope": "student_month",
+      "coordination": "student_gate",
+      "mandatorySafeguards": [
+        "staff_scope",
+        "lock_before_missing_row_check",
+        "submitted_enters_internal_preview",
+        "same_transaction_audit"
+      ],
+      "surfaceSpecificProofs": [
+        "submitted_visible_without_admin_verification",
+        "draft_excluded_from_preview",
+        "version_and_status_transaction"
+      ],
+      "noDirectWriteBypassProven": false,
+      "coordinatedOnLiveEndpoints": false,
+      "sameTransactionAuthorizationProvenLive": false,
+      "actorAuditAndRollbackProvenLive": false,
+      "productionApproved": false
+    },
+    {
+      "id": "counselor_legacy_review",
+      "source": "counselor_reports",
+      "priority": "P0",
+      "phase": "legacy_counselor_route_retirement_or_gate",
+      "existingApi": "server/api/_lib/adminCounselorReports.js",
+      "existingRoutes": [
+        "server/api/admin/counselor-reports/[id]/review.js"
+      ],
+      "scope": "student_month",
+      "coordination": "disable_or_coordinated_student_gate",
+      "mandatorySafeguards": [
+        "staff_scope",
+        "legacy_route_review",
+        "state_transition_guard",
+        "same_transaction_audit"
+      ],
+      "surfaceSpecificProofs": [
+        "route_cannot_bypass_student_scope",
+        "explicit_compatibility_or_retirement_plan",
+        "no_new_mandatory_approval"
+      ],
+      "noDirectWriteBypassProven": false,
+      "coordinatedOnLiveEndpoints": false,
+      "sameTransactionAuthorizationProvenLive": false,
+      "actorAuditAndRollbackProvenLive": false,
+      "productionApproved": false
+    },
+    {
+      "id": "teacher_shared_master",
+      "source": "teachers",
+      "priority": "P1",
+      "phase": "shared_master_epoch_writes",
+      "existingApi": "server/api/_lib/adminTeachers.js",
+      "existingRoutes": [
+        "server/api/admin/teachers.js",
+        "server/api/admin/teachers/[id].js",
+        "server/api/admin/teachers/[id]/status.js"
+      ],
+      "scope": "all_referencing_student_months",
+      "coordination": "shared_master_epoch_writer",
+      "mandatorySafeguards": [
+        "staff_scope",
+        "shared_name_fanout",
+        "epoch_before_mutation",
+        "same_transaction_audit"
+      ],
+      "surfaceSpecificProofs": [
+        "master_epoch_before_change",
+        "all_referencing_students_fanout",
+        "direct_patch_denied"
+      ],
+      "noDirectWriteBypassProven": false,
+      "coordinatedOnLiveEndpoints": false,
+      "sameTransactionAuthorizationProvenLive": false,
+      "actorAuditAndRollbackProvenLive": false,
+      "productionApproved": false
+    },
+    {
+      "id": "subject_shared_master",
+      "source": "subjects",
+      "priority": "P1",
+      "phase": "shared_master_epoch_writes",
+      "existingApi": "server/api/_lib/adminSubjects.js",
+      "existingRoutes": [
+        "server/api/admin/subjects.js",
+        "server/api/admin/subjects/[id].js",
+        "server/api/admin/subjects/[id]/status.js"
+      ],
+      "scope": "all_referencing_student_months",
+      "coordination": "shared_master_epoch_writer",
+      "mandatorySafeguards": [
+        "staff_scope",
+        "shared_name_fanout",
+        "epoch_before_mutation",
+        "same_transaction_audit"
+      ],
+      "surfaceSpecificProofs": [
+        "master_epoch_before_change",
+        "all_referencing_students_fanout",
+        "direct_patch_denied"
+      ],
+      "noDirectWriteBypassProven": false,
+      "coordinatedOnLiveEndpoints": false,
+      "sameTransactionAuthorizationProvenLive": false,
+      "actorAuditAndRollbackProvenLive": false,
+      "productionApproved": false
+    },
+    {
+      "id": "archive_consumer",
+      "source": "student_report_draft_archives",
+      "priority": "P0",
+      "phase": "atomic_snapshot_and_archive_writer",
+      "existingApi": "server/api/_lib/studentReportDraftArchives.js",
+      "existingRoutes": [
+        "server/api/admin/report-draft-archives.js"
+      ],
+      "scope": "student_month",
+      "coordination": "master_epoch_reader_then_student_gate",
+      "mandatorySafeguards": [
+        "staff_scope",
+        "epoch_before_student_lock",
+        "atomic_source_reads",
+        "source_membership_check",
+        "server_canonical_sha256",
+        "immutable_insert",
+        "same_transaction_audit"
+      ],
+      "surfaceSpecificProofs": [
+        "session_and_student_scope_locked_in_transaction",
+        "no_global_share_table_locks",
+        "source_derived_snapshot_and_metadata",
+        "canonical_hash_byte_agreement",
+        "archive_and_actor_audit_atomic"
+      ],
+      "noDirectWriteBypassProven": false,
+      "coordinatedOnLiveEndpoints": false,
+      "sameTransactionAuthorizationProvenLive": false,
+      "actorAuditAndRollbackProvenLive": false,
+      "productionApproved": false
+    }
+  ]
+}

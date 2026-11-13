@@ -1,0 +1,61 @@
+ api/index.js                                      |  3 [32m+[m
+ package.json                                      |  3 [32m+[m[31m-[m
+ scripts/apply-p27-hobby-consolidation.ps1         | 24 [32m++++++[m
+ scripts/function-budget-smoke.mjs                 | 24 [32m++++++[m
+ scripts/generate-admin-credentials.mjs            |  2 [32m+[m[31m-[m
+ scripts/production-preflight.mjs                  | 17 [32m++++[m
+ scripts/security-gate-smoke.mjs                   |  4 [32m+[m[31m-[m
+ {api => server/api}/_lib/adminAuth.js             |  0
+ {api => server/api}/_lib/adminDashboard.js        |  0
+ {api => server/api}/_lib/adminPassword.js         |  0
+ {api => server/api}/_lib/adminRecap.js            |  0
+ {api => server/api}/_lib/adminSession.js          |  0
+ {api => server/api}/_lib/adminStudents.js         |  0
+ {api => server/api}/_lib/adminSubjects.js         |  0
+ {api => server/api}/_lib/adminSync.js             |  0
+ {api => server/api}/_lib/adminTeachers.js         |  0
+ {api => server/api}/_lib/gasConfig.js             |  0
+ {api => server/api}/_lib/journalRead.js           |  0
+ {api => server/api}/_lib/journalReportData.js     |  0
+ {api => server/api}/_lib/journalReportHtml.js     |  0
+ {api => server/api}/_lib/journalSheetMirror.js    |  0
+ {api => server/api}/_lib/journalValidation.js     |  0
+ {api => server/api}/_lib/masterData.js            |  0
+ {api => server/api}/_lib/opsStatus.js             |  0
+ {api => server/api}/_lib/rateLimit.js             |  0
+ {api => server/api}/_lib/requestContext.js        |  0
+ {api => server/api}/_lib/requestSecurity.js       |  0
+ {api => server/api}/_lib/sheetSyncService.js      |  0
+ {api => server/api}/_lib/supabase.js              |  0
+ {api => server/api}/_lib/syncAuth.js              |  0
+ {api => server/api}/_lib/syncStatus.js            |  0
+ {api => server/api}/admin/dashboard.js            |  0
+ {api => server/api}/admin/login.js                |  0
+ {api => server/api}/admin/recap.js                |  0
+ {api => server/api}/admin/session.js              |  0
+ {api => server/api}/admin/students.js             |  0
+ {api => server/api}/admin/students/[id].js        |  0
+ {api => server/api}/admin/students/[id]/status.js |  0
+ {api => server/api}/admin/subjects.js             |  0
+ {api => server/api}/admin/subjects/[id].js        |  0
+ {api => server/api}/admin/subjects/[id]/status.js |  0
+ {api => server/api}/admin/sync-retry.js           |  0
+ {api => server/api}/admin/sync.js                 |  0
+ {api => server/api}/admin/teachers.js             |  0
+ {api => server/api}/admin/teachers/[id].js        |  0
+ {api => server/api}/admin/teachers/[id]/status.js |  0
+ {api => server/api}/export-jurnal.js              |  0
+ {api => server/api}/health.js                     |  0
+ {api => server/api}/journals.js                   |  0
+ {api => server/api}/jurnal-sessions.js            |  0
+ {api => server/api}/master-data.js                |  0
+ {api => server/api}/migrate-legacy-journals.js    |  0
+ {api => server/api}/retry-sheet-sync.js           |  0
+ server/api/router.js                              | 97 [32m+++++++++++++++++++++++[m
+ {api => server/api}/submit-fasilitas.js           |  0
+ {api => server/api}/submit-jurnal.js              |  0
+ {api => server/api}/sync-journal-sheet.js         |  0
+ {api => server/api}/sync-status.js                |  0
+ vercel.json                                       |  4 [32m+[m[31m-[m
+ vercel.local.json                                 |  6 [32m++[m
+ 60 files changed, 178 insertions(+), 6 deletions(-)

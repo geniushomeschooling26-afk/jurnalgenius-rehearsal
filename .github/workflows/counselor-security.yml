@@ -1,0 +1,372 @@
+name: Counselor security checks
+
+on:
+  pull_request:
+    paths:
+      - 'server/api/counselor/**'
+      - 'server/api/admin/counselor-reports*'
+      - 'server/api/admin/counselor-reports/**'
+      - 'server/api/_lib/adminCounselorReports.js'
+      - 'server/api/_lib/adminAcademicData.js'
+      - 'server/api/_lib/academicAuth.js'
+      - 'server/api/_lib/supabase.js'
+      - 'server/api/_lib/gasConfig.js'
+      - 'server/api/_lib/syncAuth.js'
+      - 'server/api/admin/academic-session.js'
+      - 'server/api/admin/login.js'
+      - 'server/api/admin/session.js'
+      - 'src/features/admin/academic/AcademicAccessGate.jsx'
+      - 'server/api/admin/student-profiles/**'
+      - 'server/api/admin/student-attitudes.js'
+      - 'src/features/admin/academic/**'
+      - 'src/features/admin/counselor/**'
+      - 'src/features/admin/AdminApp.jsx'
+      - 'src/features/admin/shared/AdminNav.jsx'
+      - 'src/features/admin/shared/AdminShell.jsx'
+      - 'server/api/_lib/counselorSession.js'
+      - 'server/api/_lib/counselorReports.js'
+      - 'src/features/counselor/**'
+      - 'src/features/facility/HomeDashboard.jsx'
+      - 'src/App.jsx'
+      - 'server/api/router.js'
+      - 'supabase/migrations/*counselor*'
+      - 'tests/counselor-auth.test.mjs'
+      - 'tests/counselor-schema-smoke.sql'
+      - 'tests/counselor-reports.test.mjs'
+      - 'tests/counselor-write-smoke.sql'
+      - 'tests/counselor-admin-review-smoke.sql'
+      - 'tests/admin-counselor-review.test.mjs'
+      - 'tests/admin-academic-data.test.mjs'
+      - 'tests/student-report-preview.test.mjs'
+      - 'server/api/_lib/counselorParentDraftPolicy.js'
+      - 'tests/m053-counselor-auto-inclusion.test.mjs'
+      - 'server/api/_lib/counselorCorrectionCandidate.js'
+      - 'tests/fixtures/m054-counselor-self-correction.sql'
+      - 'tests/m054-counselor-self-correction-smoke.sql'
+      - 'tests/m054-counselor-self-correction.test.mjs'
+      - 'tests/postgrest-m054-counselor-correction.test.mjs'
+      - 'server/api/_lib/counselorArchiveFreshness.js'
+      - 'src/features/admin/reports/archiveCounselorCurrency.js'
+      - 'tests/m055-counselor-archive-currency.test.mjs'
+      - 'tests/m055-archive-freshness-route.test.mjs'
+      - 'tests/postgrest-m055-counselor-archive-currency.test.mjs'
+      - 'server/api/_lib/counselorArchivePreflight.js'
+      - 'tests/m056-counselor-snapshot-preflight.test.mjs'
+      - 'tests/fixtures/m056-atomic-archive-candidate.sql'
+      - 'tests/postgrest-m056-atomic-archive.test.mjs'
+      - 'server/api/_lib/reportSourceStability.js'
+      - 'tests/m057-full-source-stability.test.mjs'
+      - 'tests/m057-full-archive-roundtrip.test.mjs'
+      - 'tests/postgrest-m057-all-sources-race.test.mjs'
+      - 'tests/fixtures/m058-multisource-atomic-snapshot.sql'
+      - 'tests/postgrest-m058-multisource-atomic.test.mjs'
+      - 'tests/m058-atomic-snapshot-smoke.sql'
+      - 'tests/m058-multisource-candidate-isolation.test.mjs'
+      - 'tests/fixtures/m059-student-write-gates.sql'
+      - 'tests/m059-student-gate-smoke.sql'
+      - 'tests/postgrest-m059-student-gates.test.mjs'
+      - 'tests/m054-postgrest-persisted-verification.sql'
+      - 'tests/report-keterangan-parity.test.mjs'
+      - 'shared/reportActivityRemark.js'
+      - 'server/api/_lib/reportActivityRemark.js'
+      - 'tests/academic-role-auth.test.mjs'
+      - 'tests/academic-session-expiry.test.mjs'
+      - 'tests/academic-cross-role-isolation.test.mjs'
+      - 'tests/academic-action-audit.test.mjs'
+      - 'tests/staff-identity-verification.test.mjs'
+      - 'tests/staff-oidc-authorization-flow.test.mjs'
+      - 'tests/staff-oidc-token-exchange.test.mjs'
+      - 'tests/staff-individual-session.test.mjs'
+      - 'tests/staff-academic-endpoint-guard.test.mjs'
+      - 'server/api/_lib/staffAcademicObjectScope.js'
+      - 'tests/staff-academic-object-scope.test.mjs'
+      - 'tests/fixtures/m049-scoped-object-atomic-audit.sql'
+      - 'tests/m049-object-scope-audit-smoke.sql'
+      - 'tests/postgrest-object-scope-audit.test.mjs'
+      - 'tests/fixtures/m050-concurrent-audit-idempotency.sql'
+      - 'tests/m050-concurrent-audit-smoke.sql'
+      - 'tests/m050-postgrest-persisted-verification.sql'
+      - 'tests/postgrest-m050-concurrency.test.mjs'
+      - 'tests/staff-m050-atomic-write.test.mjs'
+      - 'server/api/_lib/staffAcademicProfileCandidate.js'
+      - 'tests/staff-m051-profile-candidate.test.mjs'
+      - 'tests/fixtures/m051-scoped-real-profile-transaction.sql'
+      - 'tests/m051-profile-transaction-smoke.sql'
+      - 'tests/postgrest-m051-real-profile.test.mjs'
+      - 'server/api/_lib/staffMonthlyAttitudesCandidate.js'
+      - 'tests/fixtures/m052-scoped-real-attitudes-transaction.sql'
+      - 'tests/m052-real-attitudes-smoke.sql'
+      - 'tests/staff-m052-attitudes-candidate.test.mjs'
+      - 'tests/postgrest-m052-real-attitudes.test.mjs'
+      - 'tests/m052-postgrest-persisted-verification.sql'
+      - 'tests/postgrest-staff-academic-guard.test.mjs'
+      - 'server/api/_lib/staffAcademicEndpointGuard.js'
+      - 'server/api/_lib/staffIndividualSession.js'
+      - 'server/api/_lib/staffSessionStore.js'
+      - 'tests/fixtures/m047-staff-sessions.sql'
+      - 'tests/m047-staff-session-smoke.sql'
+      - 'tests/postgrest-staff-session.test.mjs'
+      - 'server/api/_lib/staffOidcTokenExchange.js'
+      - 'server/api/_lib/staffOidcAuthorizationFlow.js'
+      - 'server/api/_lib/staffIdentityVerification.js'
+      - 'tests/fixtures/m042-staff-audit-prototype.sql'
+      - 'tests/m042-staff-audit-smoke.sql'
+      - 'tests/fixtures/m045-oidc-atomic-store.sql'
+      - 'tests/m045-oidc-store-smoke.sql'
+      - 'tests/postgrest-oidc-atomic-store.test.mjs'
+      - 'server/api/_lib/staffOidcAttemptStore.js'
+      - 'server/api/_lib/academicActionAudit.js'
+      - 'server/api/_lib/adminSession.js'
+      - 'src/features/admin/academic/academicSessionFailure.js'
+      - 'tests/academic-login-rate-limit.test.mjs'
+      - 'tests/report-draft-formats.test.mjs'
+      - 'tests/report-draft-download.test.mjs'
+      - 'tests/report-draft-download-client.test.mjs'
+      - 'tests/report-archive-scope.test.mjs'
+      - 'tests/report-draft-idempotency.test.mjs'
+      - 'tests/report-draft-history.test.mjs'
+      - 'tests/report-draft-browser-consistency.test.mjs'
+      - 'tests/postgrest-draft-history.test.mjs'
+      - 'tests/postgrest-draft-idempotency.test.mjs'
+      - 'src/features/admin/reports/archiveSelectionGuard.js'
+      - 'src/features/admin/reports/draftArchiveDownload.js'
+      - 'tests/report-template-parity.test.mjs'
+      - 'tests/report-print-boundaries.test.mjs'
+      - 'tests/report-readable-prototype.test.mjs'
+      - 'tests/compare-readable-prototype.py'
+      - 'server/api/_lib/reportReadableDraftPdf.js'
+      - 'tests/verify-report-print-layout.py'
+      - 'tests/audit-report-readability.py'
+      - 'tests/pdf-text-extract.mjs'
+      - 'tests/generate-report-fixture.mjs'
+      - 'tests/validate-report-fixture.py'
+      - 'tests/report-draft-archive-smoke.sql'
+      - 'tests/academic-staging-smoke.test.mjs'
+      - 'tests/vercel-preview-isolation.test.mjs'
+      - 'tests/staging-password-helper.test.mjs'
+      - 'scripts/hash-staging-password.mjs'
+      - 'tests/academic-report-join-smoke.sql'
+      - 'tests/postgrest-academic-fixture.sql'
+      - 'tests/postgrest-query-integration.test.mjs'
+      - 'tests/postgrest-counselor-workflow.test.mjs'
+      - 'scripts/check-academic-staging.mjs'
+      - 'scripts/supabase-catalog-readonly-preflight.sql'
+      - 'supabase/migrations/20261022000600_draft_archive_integrity.sql'
+      - 'supabase/migrations/20261023000100_trigger_function_execute_hardening.sql'
+      - 'tests/trigger-function-hardening-smoke.sql'
+      - 'server/api/_lib/studentReportDraftArchives.js'
+      - 'server/api/_lib/reportDraftXlsx.js'
+      - 'server/api/_lib/reportBlankoStyleAssets.js'
+      - 'server/api/_lib/reportBlankoXlsx.js'
+      - 'tests/report-blanko-layout.test.mjs'
+      - 'server/api/_lib/reportDraftLayout.js'
+      - 'server/api/_lib/reportDraftPdf.js'
+      - 'server/api/admin/report-draft-archives*'
+      - 'server/api/admin/report-draft-archives/**'
+      - 'src/features/admin/reports/DraftArchivesPanel.jsx'
+      - 'src/features/admin/reports/draftArchives.css'
+      - 'supabase/migrations/*student_draft_report_archives.sql'
+      - 'src/features/admin/reports/**'
+      - 'server/api/_lib/studentMonthlyPreview.js'
+      - 'server/api/admin/student-report-preview.js'
+      - 'tests/admin-academic-smoke.sql'
+      - '.github/workflows/counselor-security.yml'
+  push:
+    branches:
+      - 'main'
+
+permissions:
+  contents: read
+
+jobs:
+  security-and-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+      - run: npm ci --ignore-scripts
+      - name: Verify counselor auth and route isolation
+        run: node --test tests/counselor-auth.test.mjs tests/counselor-reports.test.mjs tests/admin-counselor-review.test.mjs tests/admin-academic-data.test.mjs tests/student-report-preview.test.mjs tests/m053-counselor-auto-inclusion.test.mjs tests/m054-counselor-self-correction.test.mjs tests/m055-counselor-archive-currency.test.mjs tests/m055-archive-freshness-route.test.mjs tests/m056-counselor-snapshot-preflight.test.mjs tests/m057-full-source-stability.test.mjs tests/m057-full-archive-roundtrip.test.mjs tests/m058-multisource-candidate-isolation.test.mjs tests/report-keterangan-parity.test.mjs tests/academic-role-auth.test.mjs tests/academic-session-expiry.test.mjs tests/academic-cross-role-isolation.test.mjs tests/academic-action-audit.test.mjs tests/staff-identity-verification.test.mjs tests/staff-oidc-authorization-flow.test.mjs tests/staff-oidc-token-exchange.test.mjs tests/staff-individual-session.test.mjs tests/staff-academic-endpoint-guard.test.mjs tests/staff-academic-object-scope.test.mjs tests/staff-m050-atomic-write.test.mjs tests/staff-m051-profile-candidate.test.mjs tests/staff-m052-attitudes-candidate.test.mjs tests/report-draft-formats.test.mjs tests/report-blanko-layout.test.mjs tests/report-draft-download.test.mjs tests/report-draft-download-client.test.mjs tests/report-archive-scope.test.mjs tests/report-draft-idempotency.test.mjs tests/report-draft-history.test.mjs tests/report-draft-browser-consistency.test.mjs tests/report-template-parity.test.mjs tests/report-print-boundaries.test.mjs tests/report-readable-prototype.test.mjs tests/academic-staging-smoke.test.mjs tests/vercel-preview-isolation.test.mjs tests/staging-password-helper.test.mjs tests/academic-login-rate-limit.test.mjs
+      - name: Ensure React app still builds
+        run: npm run build
+      - name: Generate synthetic parent-report drafts
+        run: node tests/generate-report-fixture.mjs
+      - name: Validate XLSX and PDF binary structure
+        run: python3 tests/validate-report-fixture.py
+      - name: Install PDF rendering tools for deterministic print QA
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: M-028 — verify PDF print geometry and Excel OOXML print areas
+        run: |
+          command -v pdfinfo
+          command -v pdftotext
+          command -v pdftoppm
+          python3 tests/verify-report-print-layout.py
+      - name: M-029 — generate human print legibility and academic release-blocker checklist
+        run: python3 tests/audit-report-readability.py
+      - name: M-030 — render and compare readable PDF print candidate A/B
+        run: python3 tests/compare-readable-prototype.py
+      - name: Render first page for visual review when Poppler available
+        run: |
+          if command -v pdftoppm >/dev/null; then
+            pdftoppm -f 1 -l 1 -singlefile -scale-to 1100 -png \
+              "$RUNNER_TEMP/jurnalgenius-draft-samples/CONTOH-DRAF-JurnalGenius.pdf" \
+              "$RUNNER_TEMP/jurnalgenius-draft-samples/CONTOH-DRAF-JurnalGenius-preview"
+          fi
+      - name: Upload synthetic, non-sensitive sample exports
+        uses: actions/upload-artifact@v4
+        with:
+          name: jurnalgenius-draft-report-samples
+          path: ${{ runner.temp }}/jurnalgenius-draft-samples/*
+          retention-days: 7
+
+  database-constraints:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      PGHOST: localhost
+      PGPORT: '5432'
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare isolated roles and schema
+        run: |
+          psql -v ON_ERROR_STOP=1 -c 'CREATE SCHEMA IF NOT EXISTS extensions'
+          psql -v ON_ERROR_STOP=1 -c 'CREATE ROLE anon'
+          psql -v ON_ERROR_STOP=1 -c 'CREATE ROLE authenticated'
+          psql -v ON_ERROR_STOP=1 -c 'CREATE ROLE service_role'
+          # Supabase service_role bypasses RLS; local PostgREST must model that behavior.
+          psql -v ON_ERROR_STOP=1 -c 'ALTER ROLE service_role BYPASSRLS'
+      - name: Apply existing core schema and counselor migration
+        run: |
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20260810000100_core_schema.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20260810000400_local_hardening.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261022000100_counselor_report_foundation.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261022000200_counselor_write_rpc.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261022000300_admin_counselor_review.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261022000400_academic_data_and_attitudes.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261022000500_student_draft_report_archives.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261022000600_draft_archive_integrity.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261023000100_trigger_function_execute_hardening.sql
+      - name: Exercise private report constraints and RLS grants
+        run: |
+          psql -v ON_ERROR_STOP=1 -f tests/counselor-schema-smoke.sql
+          psql -v ON_ERROR_STOP=1 -f tests/counselor-write-smoke.sql
+          psql -v ON_ERROR_STOP=1 -f tests/counselor-admin-review-smoke.sql
+          psql -v ON_ERROR_STOP=1 -f tests/admin-academic-smoke.sql
+          psql -v ON_ERROR_STOP=1 -f tests/report-draft-archive-smoke.sql
+          psql -v ON_ERROR_STOP=1 -f tests/academic-report-join-smoke.sql
+          psql -v ON_ERROR_STOP=1 -f tests/trigger-function-hardening-smoke.sql
+          psql -v ON_ERROR_STOP=1 -f scripts/supabase-catalog-readonly-preflight.sql
+      - name: M-042 — exercise staff identity and append-only audit only in ephemeral CI
+        run: |
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/m042-staff-audit-prototype.sql
+          psql -v ON_ERROR_STOP=1 -f tests/m042-staff-audit-smoke.sql
+      - name: M-045 — install and test atomic OIDC storage ONLY in disposable PostgreSQL
+        run: |
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/m045-oidc-atomic-store.sql
+          psql -v ON_ERROR_STOP=1 -f tests/m045-oidc-store-smoke.sql
+      - name: M-047 — test revocable per-staff sessions on disposable PostgreSQL
+        run: |
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/m047-staff-sessions.sql
+          psql -v ON_ERROR_STOP=1 -f tests/m047-staff-session-smoke.sql
+      - name: Load synthetic PostgREST fixture
+        run: psql -v ON_ERROR_STOP=1 -f tests/postgrest-academic-fixture.sql
+      - name: M-049 — install per-student scope and atomic audit fixture in isolated PostgreSQL
+        run: |
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/m049-scoped-object-atomic-audit.sql
+          psql -v ON_ERROR_STOP=1 -f tests/m049-object-scope-audit-smoke.sql
+      - name: M-050 — install and test idempotent CAS + atomic audit in disposable PostgreSQL
+        run: |
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/m050-concurrent-audit-idempotency.sql
+          psql -v ON_ERROR_STOP=1 -f tests/m050-concurrent-audit-smoke.sql
+      - name: M-051 — install and test real profile-write candidate in disposable PostgreSQL only
+        run: |
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/m051-scoped-real-profile-transaction.sql
+          psql -v ON_ERROR_STOP=1 -f tests/m051-profile-transaction-smoke.sql
+      - name: M-052 — install and test real monthly attitudes atomic candidate in CI-only PostgreSQL
+        run: |
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/m052-scoped-real-attitudes-transaction.sql
+          psql -v ON_ERROR_STOP=1 -f tests/m052-real-attitudes-smoke.sql
+      - name: M-054 — test counselor-owned correction with audit on disposable PostgreSQL
+        run: |
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/m054-counselor-self-correction.sql
+          psql -v ON_ERROR_STOP=1 -f tests/m054-counselor-self-correction-smoke.sql
+      - name: M-056 — install source-locked archive write candidate in disposable PostgreSQL
+        run: psql -v ON_ERROR_STOP=1 -f tests/fixtures/m056-atomic-archive-candidate.sql
+      - name: M-058 — install all-source atomic archive prototype in ephemeral database
+        run: |
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/m058-multisource-atomic-snapshot.sql
+          psql -v ON_ERROR_STOP=1 -f tests/m058-atomic-snapshot-smoke.sql
+      - name: M-059 — CI-only cooperative per-student gate proof
+        run: |
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/m059-student-write-gates.sql
+          psql -v ON_ERROR_STOP=1 -f tests/m059-student-gate-smoke.sql
+      - name: Start isolated PostgREST API server
+        env:
+          JG_POSTGREST_TEST_JWT_SECRET: "only-for-ephemeral-ci-postgrest-integration-2026"
+        run: |
+          docker run --rm -d --name jurnalgenius-postgrest-ci --network host \
+            -e PGRST_DB_URI="postgres://postgres:postgres@127.0.0.1:5432/postgres" \
+            -e PGRST_DB_SCHEMAS=public \
+            -e PGRST_DB_ANON_ROLE=anon \
+            -e PGRST_JWT_SECRET="$JG_POSTGREST_TEST_JWT_SECRET" \
+            -e PGRST_SERVER_PORT=3001 \
+            postgrest/postgrest:v12.2.8
+          healthy=0
+          for attempt in $(seq 1 45); do
+            code=$(curl --max-time 2 -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3001/ || true)
+            if [ "$code" != "000" ]; then healthy=1; break; fi
+            sleep 1
+          done
+          if [ "$healthy" -ne 1 ]; then
+            docker logs jurnalgenius-postgrest-ci
+            exit 1
+          fi
+      - name: Test real PostgREST monthly student and counselor joins
+        env:
+          JG_POSTGREST_TEST_BASE: http://127.0.0.1:3001
+          JG_POSTGREST_TEST_JWT_SECRET: "only-for-ephemeral-ci-postgrest-integration-2026"
+        run: |
+          node --test tests/postgrest-query-integration.test.mjs
+          node --test tests/postgrest-counselor-workflow.test.mjs
+          node --test tests/postgrest-m054-counselor-correction.test.mjs
+          node --test tests/postgrest-m055-counselor-archive-currency.test.mjs
+          node --test tests/postgrest-m056-atomic-archive.test.mjs
+          psql -v ON_ERROR_STOP=1 -f tests/m054-postgrest-persisted-verification.sql
+          node --test tests/postgrest-draft-idempotency.test.mjs
+          node --test tests/postgrest-draft-history.test.mjs
+          node --test tests/postgrest-oidc-atomic-store.test.mjs
+          node --test tests/postgrest-staff-session.test.mjs
+          node --test tests/postgrest-staff-academic-guard.test.mjs
+          node --test tests/postgrest-object-scope-audit.test.mjs
+          node --test tests/postgrest-m051-real-profile.test.mjs
+          node --test tests/postgrest-m052-real-attitudes.test.mjs
+          psql -v ON_ERROR_STOP=1 -f tests/m052-postgrest-persisted-verification.sql
+          node --test tests/postgrest-m050-concurrency.test.mjs
+          node --test tests/postgrest-m057-all-sources-race.test.mjs
+          node --test tests/postgrest-m058-multisource-atomic.test.mjs
+          node --test tests/postgrest-m059-student-gates.test.mjs
+          psql -v ON_ERROR_STOP=1 -f tests/m050-postgrest-persisted-verification.sql
+      - name: Clean up integration API container
+        if: always()
+        run: docker rm -f jurnalgenius-postgrest-ci || true

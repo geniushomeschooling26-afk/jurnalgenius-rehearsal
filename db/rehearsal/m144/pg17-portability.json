@@ -1,0 +1,27 @@
+{
+  "milestone": "M-144B1",
+  "status": "candidate_only_blocked",
+  "originalCandidate": "2b0f39dee6a8dbcdc6888b2077161fafcdae10bf",
+  "sourcePreflight": "cb325b25b7582fa4e1073ee3e3456fdd3ad314c7",
+  "preamble": {
+    "path": "db/rehearsal/m144/pg17-migration-preamble.sql",
+    "gitBlob": "35bed538432ad9ec30e7dc3ad71f0e03f2237ac4",
+    "transactionLocal": true
+  },
+  "migrationRole": "postgres",
+  "profile": "postgres17_non_superuser",
+  "membership": "migration_creator_only_set_and_inherit",
+  "packCount": 13,
+  "baselineCount": 14,
+  "productionReady": false,
+  "stagingReady": false,
+  "activateWriters": false,
+  "approvedHostedDeployment": false,
+  "approvals": {
+    "owner": null,
+    "securityReviewer": null,
+    "stagingOperator": null,
+    "productionOperator": null
+  },
+  "hostedProof": false
+}
