@@ -11,6 +11,7 @@ on:
       - tests/m144a3s3-image-metadata.test.mjs
       - scripts/m144a3s3f-image-lock.mjs
       - scripts/m144a3s3f-browser.mjs
+      - tests/fixtures/m144a3s3f-playwright/**
       - tests/m144a3s3f-browser.vite.config.mjs
       - tests/fixtures/m144a3s3f-image-lock.json
       - tests/m144a3s3f-consent-binding.test.mjs
@@ -33,7 +34,7 @@ jobs:
         with:
           node-version: '24'
       - name: Install exact audited dependencies
-        run: npm ci --ignore-scripts --registry=https://registry.npmjs.org
+        run: npm ci --include=dev --ignore-scripts --registry=https://registry.npmjs.org
       - name: Verify strict dependency lock
         run: node scripts/m139-dependency-security.mjs --lock-only
       - name: Verify image metadata parser and harness syntax
@@ -42,7 +43,25 @@ jobs:
           node --check scripts/m144a3s3-live.mjs
           node --test tests/m144a3s3-image-metadata.test.mjs tests/m144a3s3f-consent-binding.test.mjs
           node --check scripts/m144a3s3f-browser.mjs
+      - name: Resolve isolated browser dependency candidate (R1 evidence)
+        working-directory: tests/fixtures/m144a3s3f-playwright
+        run: |
+          if [ ! -f package-lock.json ]; then
+            npm install --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org
+            echo 'M144S3F_R1_LOCK_CANDIDATE_ONLY'
+          fi
+          npm ci --include=dev --ignore-scripts --registry=https://registry.npmjs.org
+          npm audit --audit-level=low --registry=https://registry.npmjs.org
+          node --input-type=module -e "await import('@playwright/test'); console.log('PLAYWRIGHT_IMPORT_PASS')"
+      - name: Upload isolated browser lock evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m144a3s3f-playwright-lock
+          path: tests/fixtures/m144a3s3f-playwright/package-lock.json
+          if-no-files-found: error
       - name: Install Chromium for real provider E2E
-        run: npx playwright install --with-deps chromium
+        working-directory: tests/fixtures/m144a3s3f-playwright
+        run: npx --no-install playwright install --with-deps chromium
       - name: Disposable real provider / SDK / M-138 database callback
         run: bash scripts/m144a3s3-live.sh

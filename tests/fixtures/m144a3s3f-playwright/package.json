@@ -1,0 +1,11 @@
+{
+  "name": "jurnalgenius-m144a3s3f-playwright",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0"
+  }
+}
