@@ -8,6 +8,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createClient} from '@supabase/supabase-js';
+import {runBrowserRehearsal} from './m144a3s3f-browser.mjs';
 import {createAcademicConsentFlow,validateAcademicCallback} from '../src/features/admin/auth/supabaseAcademicConsent.js';
 import {startPreviewStaffOidc,callbackPreviewStaffOidc,bootstrapPreviewStaffLogout,logoutPreviewStaffOidc} from '../server/api/_lib/staffOidcPreviewRoutes.js';
 import {verifyStaffIdToken} from '../server/api/_lib/staffIdentityVerification.js';
@@ -16,7 +17,7 @@ import {staffSessionDigestFromRequest} from '../server/api/_lib/staffIndividualS
 import {enforceRateLimit} from '../server/api/_lib/rateLimit.js';
 
 const E=process.env, tmp=E.JG_S3_TMP;
-const provider='https://127.0.0.1:49173',issuer=provider+'/auth/v1',app='https://m144s3-app.example.test',callback=app+'/api/admin/staff-oidc/callback';
+const provider='https://127.0.0.1:49173',issuer=provider+'/auth/v1',app='https://localhost:49174',callback=app+'/api/admin/staff-oidc/callback';
 const kid='m144s3-ephemeral-rsa', enc=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
 const uid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const opaque=/^[A-Za-z0-9_-]{43}$/;
@@ -269,7 +270,12 @@ async function run(){
   const denial=sdkFlow(denied);await denial.login(deniedUser.email,deniedUser.password);
   check((await denial.decide('deny')).denied===true,'PROVIDER_DENIAL');
   check(Number(sql('select count(*) from public.m047_staff_sessions;'))===settledSessions&&sql('select count(*) from public.students;')==='0','NO_SCHOOL_DATA_OR_EXTRA_SESSION');
-  marker('S3_REAL_FIRST_LOGIN_AND_NEGATIVES_PASS_REPEAT_BLOCKED');
+  marker('S3_LEGACY_FLAG_OFF_REAL_FIRST_LOGIN_AND_NEGATIVES_PASS');
+  marker('S3F_REAL_CHROMIUM');
+  const browserClient=await register(),browserUser=await createUser('browser-academic-admin'),browserIdentity=enroll(browserUser);
+  const browserUnknown=await createUser('browser-unknown'),browserDenied=await createUser('browser-denied');
+  await runBrowserRehearsal({tmp,provider,app,client:browserClient,user:browserUser,unknown:browserUnknown,denied:browserDenied,identity:browserIdentity,deps:depsFor(browserClient),store,sql,value});
+  marker('S3F_REAL_PROVIDER_BROWSER_COMPLETE');
  }finally{
   proxy.closeAllConnections();await new Promise(r=>proxy.close(r));globalThis.fetch=rawFetch;
  }

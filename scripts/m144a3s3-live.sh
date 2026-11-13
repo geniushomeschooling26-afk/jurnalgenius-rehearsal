@@ -25,22 +25,19 @@ cleanup(){
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-pg_tag=postgres:17.6
-auth_tag=supabase/gotrue:v2.197.0
-rest_tag=postgrest/postgrest:v12.2.8
-# Exact tags; inspect JSON once per image and validate all registry digests.
-# Execute by the immutable ID from the same inspected object, not a second tag lookup.
+# Exact reviewed registry digests AND linux/amd64 image IDs from passing S3 run.
 resolve_image(){
- local tag="$1" key="$2" metadata="$tmp/$2-image.json" evidence
- docker pull "$tag" >/dev/null
- docker image inspect "$tag" > "$metadata"
- evidence="$(node scripts/m144a3s3-image-metadata.mjs --evidence < "$metadata")"
- printf 'M144S3_IMAGE %s %s\n' "$tag" "$evidence" >&2
- node scripts/m144a3s3-image-metadata.mjs --id < "$metadata"
+ local key="$1" ref metadata="$tmp/$1-image.json" id
+ ref="$(node scripts/m144a3s3f-image-lock.mjs "$key" reference)"
+ docker pull --platform linux/amd64 "$ref" >/dev/null
+ docker image inspect "$ref" > "$metadata"
+ id="$(node scripts/m144a3s3f-image-lock.mjs "$key" verify < "$metadata")"
+ printf 'M144S3F_IMAGE_LOCK_PASS %s %s %s\n' "$key" "$ref" "$id" >&2
+ printf '%s\n' "$id"
 }
-pg_image="$(resolve_image "$pg_tag" pg)"
-auth_image="$(resolve_image "$auth_tag" auth)"
-rest_image="$(resolve_image "$rest_tag" rest)"
+pg_image="$(resolve_image pg)"
+auth_image="$(resolve_image auth)"
+rest_image="$(resolve_image rest)"
 docker network create --driver bridge --internal "$net" >/dev/null
 [[ "$(docker network inspect --format '{{.Internal}}' "$net")" == true ]]
 guard(){
@@ -100,6 +97,6 @@ unset restpass
 export JG_S3_AUTH_IP="$(docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$auth")"
 export JG_S3_REST_IP="$(docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$rest")"
 export JG_S3_APP_PG="$jdb"
-openssl req -x509 -newkey rsa:2048 -sha256 -nodes -days 1 -keyout "$tmp/tls.key" -out "$tmp/tls.crt" -subj '/CN=127.0.0.1' -addext 'subjectAltName=IP:127.0.0.1' >/dev/null 2>&1
+openssl req -x509 -newkey rsa:2048 -sha256 -nodes -days 1 -keyout "$tmp/tls.key" -out "$tmp/tls.crt" -subj '/CN=127.0.0.1' -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost' >/dev/null 2>&1
 NODE_EXTRA_CA_CERTS="$tmp/tls.crt" node scripts/m144a3s3-live.mjs
 echo 'M144S3_REAL_PROVIDER_REHEARSAL_COMPLETE'

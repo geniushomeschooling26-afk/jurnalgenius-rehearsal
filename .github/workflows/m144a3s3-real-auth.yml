@@ -9,6 +9,14 @@ on:
       - scripts/m144a3s3-live.mjs
       - scripts/m144a3s3-image-metadata.mjs
       - tests/m144a3s3-image-metadata.test.mjs
+      - scripts/m144a3s3f-image-lock.mjs
+      - scripts/m144a3s3f-browser.mjs
+      - tests/m144a3s3f-browser.vite.config.mjs
+      - tests/fixtures/m144a3s3f-image-lock.json
+      - tests/m144a3s3f-consent-binding.test.mjs
+      - server/api/_lib/staffOidcConsentBinding.js
+      - server/api/_lib/staffOidcPreviewRoutes.js
+      - src/features/admin/auth/**
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,6 +40,9 @@ jobs:
         run: |
           bash -n scripts/m144a3s3-live.sh
           node --check scripts/m144a3s3-live.mjs
-          node --test tests/m144a3s3-image-metadata.test.mjs
+          node --test tests/m144a3s3-image-metadata.test.mjs tests/m144a3s3f-consent-binding.test.mjs
+          node --check scripts/m144a3s3f-browser.mjs
+      - name: Install Chromium for real provider E2E
+        run: npx playwright install --with-deps chromium
       - name: Disposable real provider / SDK / M-138 database callback
         run: bash scripts/m144a3s3-live.sh

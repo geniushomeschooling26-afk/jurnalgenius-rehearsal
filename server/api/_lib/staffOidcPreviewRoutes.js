@@ -6,6 +6,7 @@ import {
   startStaffOidcAuthorization,consumeStaffOidcCallback,
   clearStaffOidcAttemptCookie,STAFF_OIDC_ATTEMPT_COOKIE,
 } from './staffOidcAuthorizationFlow.js';
+import {bindProviderAuthorization,verifyConsentBinding,parseConsentBindingCookie,clearConsentBindingCookie,CONSENT_BINDING_PATH} from './staffOidcConsentBinding.js';
 import {makeM138StaffOidcAttemptStore} from './staffOidcAttemptM138.js';
 import {exchangeAndResolveStaffOidc} from './staffOidcTokenExchange.js';
 import {
@@ -191,7 +192,7 @@ async function lookup(subject,rest,observer=null){
 }
 export async function startPreviewStaffOidc(req,res,{
   env=process.env,rest=supabaseRest,limiter=enforceRateLimit,
-  attemptStore=null,nowMs=Date.now(),
+  attemptStore=null,nowMs=Date.now(),fetchImpl=globalThis.fetch,
 }={}){
   headers(res);
   const trusted=exactConfig(env);
@@ -209,6 +210,11 @@ export async function startPreviewStaffOidc(req,res,{
     const result=await startStaffOidcAuthorization({
       config:trusted.config,store,nowMs,
     });
+    if(env.JG_STAFF_OIDC_REPEAT_CONSENT_MODE==='preview'){
+      const browserBinding=result.setCookie.split(';')[0].slice(STAFF_OIDC_ATTEMPT_COOKIE.length+1);
+      const bound=await bindProviderAuthorization({authorizationUrl:result.authorizationUrl,browserBinding,config:trusted.config,secret:env.JG_STAFF_MASTER_CSRF_SECRET,nowMs,fetchImpl});
+      return redirect(res,302,bound.redirect,[result.setCookie,bound.setCookie]);
+    }
     return redirect(res,302,result.authorizationUrl,result.setCookie);
   }catch{return no(res,503,'STAFF_OIDC_START_UNAVAILABLE');}
 }
@@ -219,7 +225,9 @@ export async function callbackPreviewStaffOidc(req,res,{
 }={}){
   headers(res);
   // Clear only temporary OIDC attempt cookie on all callback failures.
-  res.setHeader('Set-Cookie',clearStaffOidcAttemptCookie());
+  const repeat=env?.JG_STAFF_OIDC_REPEAT_CONSENT_MODE==='preview';
+  const cleared=repeat?[clearStaffOidcAttemptCookie(),clearConsentBindingCookie()]:clearStaffOidcAttemptCookie();
+  res.setHeader('Set-Cookie',cleared);
   const trusted=exactConfig(env);
   if(!trusted||typeof rest!=='function'||typeof limiter!=='function'
     ||typeof fetchImpl!=='function')
@@ -235,6 +243,7 @@ export async function callbackPreviewStaffOidc(req,res,{
     if(!await rate(req,res,limiter,'m117-staff-oidc-callback'))
       return res.headersSent||res.writableEnded?undefined:
         no(res,503,'STAFF_OIDC_LIMIT_UNAVAILABLE');
+    if(repeat)verifyConsentBinding({ticket:parseConsentBindingCookie(req.headers.cookie),browserBinding:binding,config:trusted.config,secret:env.JG_STAFF_MASTER_CSRF_SECRET,nowMs,state:params.state});
     const store=attemptStore||makeM138StaffOidcAttemptStore({rest});
     const consumed=await consumeStaffOidcCallback({
       config:trusted.config,store,callback:params,
@@ -252,8 +261,26 @@ export async function callbackPreviewStaffOidc(req,res,{
     });
     reportStage(testStageObserver,'session-issued');
     return redirect(res,303,trusted.appOrigin+STAFF_LANDING,
-      [clearStaffOidcAttemptCookie(),issued.setCookie]);
+      [clearStaffOidcAttemptCookie(),...(repeat?[clearConsentBindingCookie()]:[]),issued.setCookie]);
   }catch{return no(res,401,'STAFF_OIDC_CALLBACK_REJECTED');}
+}
+// S3F: read only the server-authenticated state for this exact authorization_id.
+// No attempt consumption, session creation, provider token or role returned.
+export async function readPreviewConsentBinding(req,res,{
+  env=process.env,limiter=enforceRateLimit,nowMs=Date.now(),
+}={}){
+  headers(res);
+  const trusted=exactConfig(env);
+  if(!trusted||env.JG_STAFF_OIDC_REPEAT_CONSENT_MODE!=='preview'||typeof limiter!=='function')return no(res,503,'STAFF_OIDC_CONSENT_DISABLED');
+  const id=req?.headers?.['x-jg-authorization-id'];
+  if(req?.method!=='GET'||req.url!==CONSENT_BINDING_PATH||Object.keys(req.query||{}).length||
+     !sameOrigin(req,trusted.appOrigin)||req.headers['sec-fetch-mode']==='navigate'||
+     req.headers['x-jg-staff-auth']!=='preview'||typeof id!=='string'||!/^[A-Za-z0-9_-]{16,256}$/.test(id))return no(res,403,'STAFF_OIDC_CONSENT_DENIED');
+  try{
+    if(!await rate(req,res,limiter,'m144s3f-consent-binding'))return res.headersSent||res.writableEnded?undefined:no(res,503,'STAFF_OIDC_LIMIT_UNAVAILABLE');
+    const proof=verifyConsentBinding({ticket:parseConsentBindingCookie(req.headers.cookie),browserBinding:tokenCookie(req),config:trusted.config,secret:env.JG_STAFF_MASTER_CSRF_SECRET,nowMs,authorizationId:id});
+    return res.status(200).json({success:true,...proof});
+  }catch{return no(res,401,'STAFF_OIDC_CONSENT_REJECTED');}
 }
 // M-133: logout-only proof, no master or student scope is granted.
 export async function bootstrapPreviewStaffLogout(req,res,{

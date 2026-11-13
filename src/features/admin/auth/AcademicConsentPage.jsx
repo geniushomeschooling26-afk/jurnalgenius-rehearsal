@@ -21,7 +21,9 @@ export default function AcademicConsentPage({createClient=createAcademicAuthClie
     const secret=password;setPassword('');
     try{
       const next=createAcademicConsentFlow({config,authorizationId:id,createClient});
-      await next.login(email,secret);setEmail('');setFlow(next);setStage('consent');
+      const result=await next.login(email,secret);setEmail('');
+      if(result.redirect){setStage('closed');location.replace(result.redirect);}
+      else{setFlow(next);setStage('consent');}
     }catch{setEmail('');setStage('failed');}
     finally{lock.current=false;setBusy(false);}
   }

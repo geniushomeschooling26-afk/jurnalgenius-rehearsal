@@ -30,6 +30,7 @@ import adminStudentReportPreview from './admin/student-report-preview.js';
 import adminStudentStatus from './admin/students/[id]/status.js';
 import staffStudentBootstrap from './admin/staff-student-bootstrap.js';
 import staffMasterBootstrap from './admin/staff-master-bootstrap.js';
+import staffOidcConsentBinding from './admin/staff-oidc/consent-binding.js';
 import staffOidcStart from './admin/staff-oidc/start.js';
 import staffOidcCallback from './admin/staff-oidc/callback.js';
 import staffOidcLogout from './admin/staff-oidc/logout.js';
@@ -74,6 +75,7 @@ const STATIC_ROUTES = new Map([
   ['admin/staff-student-bootstrap', staffStudentBootstrap],
   ['admin/staff-master-bootstrap', staffMasterBootstrap],
   ['admin/staff-oidc/start', staffOidcStart],
+  ['admin/staff-oidc/consent-binding', staffOidcConsentBinding],
   ['admin/staff-oidc/callback', staffOidcCallback],
   ['admin/staff-oidc/logout', staffOidcLogout],
   ['admin/staff-oidc/logout-bootstrap', staffOidcLogoutBootstrap],
@@ -159,7 +161,7 @@ const STAFF_EXACT_ROUTES=new Set([
   'admin/clean-reports','admin/clean-reports/bootstrap',
   'admin/operator-health','admin/operator-health/bootstrap',
   'teacher/journal','teacher/journal/bootstrap',
-  'admin/staff-oidc/start','admin/staff-oidc/callback',
+  'admin/staff-oidc/start','admin/staff-oidc/callback','admin/staff-oidc/consent-binding',
   'admin/staff-oidc/logout','admin/staff-oidc/logout-bootstrap',
 ]);
 function exactStaffRoute(req,route){
