@@ -28,14 +28,19 @@ trap 'exit 143' TERM
 pg_tag=postgres:17.6
 auth_tag=supabase/gotrue:v2.197.0
 rest_tag=postgrest/postgrest:v12.2.8
-# Exact version tags, resolve immutable image IDs before starting any container.
-for image in "$pg_tag" "$auth_tag" "$rest_tag"; do
- docker pull "$image" >/dev/null
- docker image inspect --format '{{.Id}} {{join .RepoDigests ","}}' "$image" | sed "s|^|M144S3_IMAGE $image |"
-done
-pg_image="$(docker image inspect --format '{{.Id}}' "$pg_tag")"
-auth_image="$(docker image inspect --format '{{.Id}}' "$auth_tag")"
-rest_image="$(docker image inspect --format '{{.Id}}' "$rest_tag")"
+# Exact tags; inspect JSON once per image and validate all registry digests.
+# Execute by the immutable ID from the same inspected object, not a second tag lookup.
+resolve_image(){
+ local tag="$1" key="$2" metadata="$tmp/$2-image.json" evidence
+ docker pull "$tag" >/dev/null
+ docker image inspect "$tag" > "$metadata"
+ evidence="$(node scripts/m144a3s3-image-metadata.mjs --evidence < "$metadata")"
+ printf 'M144S3_IMAGE %s %s\n' "$tag" "$evidence" >&2
+ node scripts/m144a3s3-image-metadata.mjs --id < "$metadata"
+}
+pg_image="$(resolve_image "$pg_tag" pg)"
+auth_image="$(resolve_image "$auth_tag" auth)"
+rest_image="$(resolve_image "$rest_tag" rest)"
 docker network create --driver bridge --internal "$net" >/dev/null
 [[ "$(docker network inspect --format '{{.Internal}}' "$net")" == true ]]
 guard(){

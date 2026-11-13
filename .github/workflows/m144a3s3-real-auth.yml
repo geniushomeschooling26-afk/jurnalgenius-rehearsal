@@ -7,6 +7,8 @@ on:
       - .github/workflows/m144a3s3-real-auth.yml
       - scripts/m144a3s3-live.sh
       - scripts/m144a3s3-live.mjs
+      - scripts/m144a3s3-image-metadata.mjs
+      - tests/m144a3s3-image-metadata.test.mjs
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,5 +28,10 @@ jobs:
         run: npm ci --ignore-scripts --registry=https://registry.npmjs.org
       - name: Verify strict dependency lock
         run: node scripts/m139-dependency-security.mjs --lock-only
+      - name: Verify image metadata parser and harness syntax
+        run: |
+          bash -n scripts/m144a3s3-live.sh
+          node --check scripts/m144a3s3-live.mjs
+          node --test tests/m144a3s3-image-metadata.test.mjs
       - name: Disposable real provider / SDK / M-138 database callback
         run: bash scripts/m144a3s3-live.sh
