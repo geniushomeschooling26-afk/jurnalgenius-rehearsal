@@ -16,9 +16,13 @@ export function reviewDependencyLock(root=ROOT){
  check(m.milestone==='M-139'&&m.productionReady===false&&m.activateWriters===false&&m.auditPolicy.fullMax===0&&m.auditPolicy.runtimeMax===0&&m.auditPolicy.forceFix===false&&m.auditPolicy.ignoreScripts===true,'POLICY');
  check(w.productionReady===false&&w.activateWriters===false&&w.surfaceGates.length===10&&w.surfaceGates.every(g=>g.productionApproved===false)&&a.productionReady===false&&Object.keys(a.releaseGates).length===14&&Object.values(a.releaseGates).every(v=>v===false),'RELEASE_GATES');
  check(lock.lockfileVersion===3&&pkg.engines.node==='24.x'&&lock.packages[''].engines.node===pkg.engines.node,'LOCK_NODE');
- check(isDeepStrictEqual(pkg.dependencies,m.runtimeRoot)&&isDeepStrictEqual(lock.packages[''].dependencies,m.runtimeRoot),'RUNTIME_ROOT');
+ const sdk=read('tests/fixtures/m144a3s2-sdk-lock.json');
+ check(sdk.milestone==='M-144A3-S2'&&sdk.resolutionRun===43402970538&&sdk.productionReady===false&&sdk.activateWriters===false&&sdk.version==='2.119.0'&&Object.keys(sdk.addedRuntimePackages).length===9,'SDK_REVIEW');
+ const expectedRoot={...m.runtimeRoot,'@supabase/supabase-js':sdk.version};
+ check(isDeepStrictEqual(sdk.runtimeRoot,expectedRoot)&&isDeepStrictEqual(pkg.dependencies,expectedRoot)&&isDeepStrictEqual(lock.packages[''].dependencies,expectedRoot),'RUNTIME_ROOT');
+ check(lock.packages['node_modules/@supabase/supabase-js']?.version===sdk.version&&Object.keys(sdk.addedRuntimePackages).every(k=>!(k in m.runtimePackages)&&!sdk.addedRuntimePackages[k].dev),'SDK_PIN');
  const runtime=Object.fromEntries(Object.entries(lock.packages).filter(([k,v])=>k&&!v.dev));
- check(isDeepStrictEqual(runtime,m.runtimePackages),'RUNTIME_GRAPH');
+ check(isDeepStrictEqual(runtime,{...m.runtimePackages,...sdk.addedRuntimePackages}),'RUNTIME_GRAPH');
  check(isDeepStrictEqual(pkg.devDependencies,m.directDev)&&isDeepStrictEqual(lock.packages[''].devDependencies,m.directDev)&&Object.keys(m.directDev).length===2,'DIRECT_DEV');
  check(!pkg.overrides&&!pkg.resolutions&&Object.values(m.directDev).every(v=>exact.test(v)),'PINNING');
  for(const [name,v] of Object.entries(m.directDev))check(lock.packages['node_modules/'+name]?.version===v,'DIRECT_LOCK');

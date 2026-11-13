@@ -3,12 +3,14 @@
 export const SUPABASE_AUTH_ORIGIN = 'https://jbalmcdlclnipljkurpe.supabase.co';
 export const ACADEMIC_PREVIEW_ORIGIN = 'https://jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app';
 export const CONSENT_PATH = '/oauth/consent';
+export const LOGIN_PATH = '/auth/staff-login';
 export const START_PATH = '/api/admin/staff-oidc/start';
 export const CALLBACK_PATH = '/api/admin/staff-oidc/callback';
 const ID = /^[A-Za-z0-9._:-]{8,128}$/;
 const STATE = /^[A-Za-z0-9_-]{43}$/;
 const CODE = /^[\x21-\x7e]{1,2048}$/;
 const KEY = /^sb_publishable_[A-Za-z0-9_-]{16,256}$/;
+const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const AUTHORIZATION_ID = /^[A-Za-z0-9_-]{16,256}$/;
 function reject(){throw new Error('ACADEMIC_CONSENT_REJECTED');}
 export function academicConsentConfig(env={}, locationOrigin=''){
@@ -37,13 +39,13 @@ export function parseAcademicAuthorization(location,config){
      !AUTHORIZATION_ID.test(entries[0][1])) reject();
   return entries[0][1];
 }
-export function validateAcademicDetails(details,id,config){
+export function validateAcademicDetails(details,id,config,userId){
   // Redirect-only already-consented response cannot prove client/scope here.
   // Fail closed until S3 verifies a safe repeat-consent contract.
   if(!config || !details || typeof details!=='object' || Array.isArray(details) ||
      details.authorization_id!==id || !AUTHORIZATION_ID.test(id) ||
      details.client?.id!==config.clientId || details.redirect_uri!==config.callback ||
-     details.scope!=='openid' || 'redirect_url' in details) reject();
+     details.scope!=='openid' || typeof userId!=='string' || !UUID.test(userId) || details.user?.id!==userId || 'redirect_url' in details) reject();
   return Object.freeze({authorizationId:id,clientId:config.clientId,scope:'openid'});
 }
 export function validateAcademicCallback(raw,config,decision){
@@ -74,12 +76,12 @@ export function createAcademicConsentFlow({config,authorizationId,createClient}=
     auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,
       flowType:'pkce'},
   });
-  let stage='login',busy=false,proof=null;
+  let stage='login',busy=false,proof=null,userId=null;
   async function guarded(expected,fn){
     if(busy || stage!==expected) reject();
     busy=true;
     try{return await fn();}catch{
-      stage='closed';proof=null;
+      stage='closed';proof=null;userId=null;
       throw new Error('ACADEMIC_CONSENT_REJECTED');
     }finally{busy=false;}
   }
@@ -91,10 +93,11 @@ export function createAcademicConsentFlow({config,authorizationId,createClient}=
         const result=await client.auth.signInWithPassword({email,password});
         if(result?.error||!result?.data?.session) reject();
         const user=await client.auth.getUser();
-        if(user?.error||!user?.data?.user?.id||user.data.user.is_anonymous!==false) reject();
+        if(user?.error||typeof user?.data?.user?.id!=='string'||!UUID.test(user.data.user.id)||user.data.user.is_anonymous!==false) reject();
+        userId=user.data.user.id;
         const details=await client.auth.oauth.getAuthorizationDetails(authorizationId);
         if(details?.error) reject();
-        proof=validateAcademicDetails(details?.data,authorizationId,config);
+        proof=validateAcademicDetails(details?.data,authorizationId,config,userId);
         stage='consent';return proof;
       });
     },
@@ -102,14 +105,16 @@ export function createAcademicConsentFlow({config,authorizationId,createClient}=
       return guarded('consent',async()=>{
         if(!proof||!['approve','deny'].includes(decision)) reject();
         // Re-read server details immediately before acting, never trust stale UI.
+        const current=await client.auth.getUser();
+        if(current?.error||current?.data?.user?.id!==userId||current.data.user.is_anonymous!==false) reject();
         const fresh=await client.auth.oauth.getAuthorizationDetails(authorizationId);
         if(fresh?.error) reject();
-        validateAcademicDetails(fresh?.data,authorizationId,config);
+        validateAcademicDetails(fresh?.data,authorizationId,config,userId);
         const method=decision==='approve'?'approveAuthorization':'denyAuthorization';
         const result=await client.auth.oauth[method](authorizationId,{skipBrowserRedirect:true});
         if(result?.error) reject();
         const redirect=validateAcademicCallback(result?.data?.redirect_url,config,decision);
-        proof=null;stage='closed';
+        proof=null;userId=null;stage='closed';
         // No signOut before callback: provider may revoke the authorization code.
         // Memory-only provider session is discarded on full page navigation.
         return decision==='approve'?{redirect}:{denied:true};

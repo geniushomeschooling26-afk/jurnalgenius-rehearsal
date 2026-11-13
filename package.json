@@ -17,6 +17,7 @@
     "audit:dependency-lock": "node scripts/m139-dependency-security.mjs --lock-only"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.119.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
@@ -28,4 +29,3 @@
     "node": "24.x"
   }
 }
-

@@ -4,7 +4,8 @@ import {academicConsentConfig,parseAcademicAuthorization,validateAcademicDetails
 const env={VITE_JG_ACADEMIC_AUTH_UI_MODE:'preview',VITE_JG_STAFF_OIDC_UI_MODE:'preview',VITE_JG_STAFF_STUDENT_UI_MODE:'preview',VITE_JG_ACADEMIC_AUTH_PROVIDER:SUPABASE_AUTH_ORIGIN,VITE_JG_ACADEMIC_AUTH_APP_ORIGIN:ACADEMIC_PREVIEW_ORIGIN,VITE_JG_ACADEMIC_AUTH_CLIENT_ID:'fixture-client-id',VITE_JG_ACADEMIC_AUTH_PUBLISHABLE_KEY:'sb_publishable_'+'A'.repeat(24)};
 const config=academicConsentConfig(env,ACADEMIC_PREVIEW_ORIGIN);
 const id='01234567-89ab-cdef-0123-456789abcdef';
-const details={authorization_id:id,client:{id:config.clientId,name:'Synthetic'},redirect_uri:config.callback,scope:'openid'};
+const userId='47000000-0000-4000-8000-000000000001';
+const details={user:{id:userId,email:'admin@example.test'},authorization_id:id,client:{id:config.clientId,name:'Synthetic'},redirect_uri:config.callback,scope:'openid'};
 const url=config.callback+'?code=synthetic-code&state='+'A'.repeat(43);
 const location={origin:config.origin,pathname:CONSENT_PATH,hash:'',search:'?authorization_id='+id};
 test('S2A off by default, exact origin/provider, public key only',()=>{
@@ -21,9 +22,9 @@ test('S2A authorization query admits only exact single authorization_id',()=>{
  for(const change of [{hash:'#token'},{pathname:'/auth/staff-login'},{origin:'https://evil.example'},{search:'?authorization_id=%0A'},{search:''}])assert.throws(()=>parseAcademicAuthorization({...location,...change},config));
 });
 test('S2A exact request/client/scope/redirect; preconsent redirect fails closed',()=>{
- assert.equal(validateAcademicDetails(details,id,config).scope,'openid');
- for(const change of [{client:{id:'foreign-client'}},{scope:'openid email'},{scope:'openid openid'},{redirect_uri:config.callback+'/'},{authorization_id:'other-auth-id-1234'},{redirect_url:url}])assert.throws(()=>validateAcademicDetails({...details,...change},id,config));
- assert.throws(()=>validateAcademicDetails({redirect_url:url},id,config));
+ assert.equal(validateAcademicDetails(details,id,config,userId).scope,'openid');
+ for(const change of [{client:{id:'foreign-client'}},{scope:'openid email'},{scope:'openid openid'},{redirect_uri:config.callback+'/'},{authorization_id:'other-auth-id-1234'},{redirect_url:url},{user:{id:'47000000-0000-4000-8000-000000000002'}}])assert.throws(()=>validateAcademicDetails({...details,...change},id,config,userId));
+ assert.throws(()=>validateAcademicDetails({redirect_url:url},id,config,userId));
 });
 test('S2A exact callback and query allowlist; no redirect or token injection',()=>{
  assert.equal(validateAcademicCallback(url,config,'approve'),url);
@@ -35,7 +36,7 @@ function fixture(overrides={}){
  const calls=[];
  const auth={
   async signInWithPassword(input){calls.push(['login',Object.keys(input)]);return {data:{session:{access_token:'synthetic'}},error:null};},
-  async getUser(){return {data:{user:{id:'synthetic',is_anonymous:false,user_metadata:{role:'academic_admin'}}},error:null};},
+  async getUser(){return {data:{user:{id:userId,is_anonymous:false,user_metadata:{role:'academic_admin'}}},error:null};},
   oauth:{
    async getAuthorizationDetails(value){calls.push(['details',value]);return {data:details,error:null};},
    async approveAuthorization(value,options){calls.push(['approve',value,options]);return {data:{redirect_url:url},error:null};},
@@ -72,4 +73,9 @@ test('S2A concurrent decision only invokes provider once and malicious result re
  await flow.login('admin@example.test','synthetic');
  const results=await Promise.allSettled([flow.decide('approve'),flow.decide('approve')]);
  assert.equal(count,1);assert.ok(results.every(r=>r.status==='rejected'));
+});
+
+test('S2B changed verified provider identity blocks consent before provider decision',async()=>{
+ let reads=0;const x=fixture({auth:{getUser:async()=>({data:{user:{id:++reads===1?userId:'47000000-0000-4000-8000-000000000002',is_anonymous:false}}})}});
+ await x.flow.login('admin@example.test','synthetic');await assert.rejects(()=>x.flow.decide('approve'));assert.equal(x.calls.some(c=>c[0]==='approve'),false);
 });

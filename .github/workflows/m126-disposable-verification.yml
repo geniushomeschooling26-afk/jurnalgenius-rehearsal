@@ -222,6 +222,8 @@ jobs:
         run: |
           node --check server/api/_lib/staffOidcTokenExchange.js
           node --test tests/m144a3s1-supabase-token-exchange.test.mjs tests/staff-identity-verification.test.mjs tests/staff-oidc-authorization-flow.test.mjs tests/staff-oidc-token-exchange.test.mjs tests/staff-individual-session.test.mjs
+      - name: M-144A3-S2B academic consent and pinned SDK transport contracts
+        run: node --test tests/m144a3s2a-academic-consent.test.mjs tests/m144a3s2b-sdk-transport.test.mjs
       - name: Full offline QA (M-143 and prior regressions)
         run: npm run qa:offline
       - name: Build (Vite)
@@ -366,6 +368,14 @@ jobs:
           npx playwright test -c playwright.m143h.config.mjs tests/m143h-browser-disabled.spec.mjs
           VITE_JG_TEACHER_JOURNAL_UI_MODE=preview VITE_JG_CLEAN_REPORT_UI_MODE=preview VITE_JG_STAFF_STUDENT_UI_MODE=preview VITE_JG_STAFF_OIDC_UI_MODE=preview npm run build
           npx playwright test -c playwright.m143h.config.mjs tests/m143h-browser.spec.mjs
+      - name: M-144A3-S2B default-OFF and synthetic actual SDK Chromium
+        shell: bash
+        run: |
+          unset VITE_JG_ACADEMIC_AUTH_UI_MODE
+          npm run build
+          JG_S2_BROWSER_MODE=disabled npx playwright test -c playwright.m144a3s2.config.mjs
+          VITE_JG_ACADEMIC_AUTH_UI_MODE=preview VITE_JG_STAFF_OIDC_UI_MODE=preview VITE_JG_STAFF_STUDENT_UI_MODE=preview VITE_JG_ACADEMIC_AUTH_PROVIDER=https://jbalmcdlclnipljkurpe.supabase.co VITE_JG_ACADEMIC_AUTH_APP_ORIGIN=https://jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app VITE_JG_ACADEMIC_AUTH_CLIENT_ID=m144s2-synthetic-client VITE_JG_ACADEMIC_AUTH_PUBLISHABLE_KEY=sb_publishable_AAAAAAAAAAAAAAAAAAAAAAAA npm run build
+          JG_S2_BROWSER_MODE=enabled npx playwright test -c playwright.m144a3s2.config.mjs
       - name: Upload synthetic-only failed browser traces
         if: failure()
         uses: actions/upload-artifact@v4
@@ -376,6 +386,7 @@ jobs:
             test-results/m131-html/
             test-results/m142-artifacts/
             test-results/m143h-artifacts/
+            test-results/m144a3s2-artifacts/
           if-no-files-found: ignore
           retention-days: 3
 

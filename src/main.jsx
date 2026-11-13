@@ -1,3 +1,4 @@
+import AcademicAuthRoute from './features/admin/auth/AcademicAuthRoute.jsx';
 import TeacherAdminPreview from './features/clean/TeacherAdminPreview.jsx';
 import CleanReportPreview from './features/clean/CleanReportPreview.jsx';
 import TeacherJournalPreview from './features/clean/TeacherJournalPreview.jsx';
@@ -19,7 +20,9 @@ if (!rootElement) {
   createRoot(rootElement).render(
     <React.StrictMode>
       <ErrorBoundary>
-        {window.location.pathname === '/staff-preview/teachers'
+        {window.location.pathname === '/auth/staff-login' || window.location.pathname === '/oauth/consent'
+          ? <AcademicAuthRoute />
+          : window.location.pathname === '/staff-preview/teachers'
           ? <TeacherAdminPreview />
           : window.location.pathname === '/staff-preview/reports'
           ? <CleanReportPreview />

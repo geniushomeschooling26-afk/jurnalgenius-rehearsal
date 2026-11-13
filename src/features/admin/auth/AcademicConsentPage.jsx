@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
+import { createAcademicAuthClient } from './academicAuthSdk.js';
 import { academicConsentConfig, parseAcademicAuthorization, createAcademicConsentFlow, START_PATH } from './supabaseAcademicConsent.js';
 
-// S2A: not mounted until pinned SDK and integration checks are accepted.
-export default function AcademicConsentPage({createClient, env=import.meta.env, location=window.location}){
+// S2B: only mounted by the exact, default-OFF academic auth route.
+export default function AcademicConsentPage({createClient=createAcademicAuthClient, env=import.meta.env, location=window.location}){
   const [flow,setFlow]=useState(null);
   const [email,setEmail]=useState('');
   const [password,setPassword]=useState('');

@@ -5,14 +5,14 @@ import {reviewDependencyLock,requireCleanDependencyAudit} from '../scripts/m139-
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 const plan=JSON.parse(read('./fixtures/m139-dependency-security.json'));
 const empty={auditReportVersion:2,vulnerabilities:{},metadata:{vulnerabilities:{info:0,low:0,moderate:0,high:0,critical:0,total:0}}};
-test('M-139 committed npm lock pins compatible Vite and React plugin; runtime graph is unchanged',()=>{
+test('M-139 committed npm lock pins compatible Vite and React plugin; historical runtime graph plus exact reviewed SDK extension',()=>{
  const r=reviewDependencyLock();assert.equal(r.auditStatus,'LOCK_CONTRACT_PASS');assert.equal(r.productionReady,false);
  assert.equal(r.lock.packages['node_modules/vite'].version,'7.3.8');
  assert.equal(r.lock.packages['node_modules/@vitejs/plugin-react'].version,'4.7.0');
  assert.equal(r.lock.packages['node_modules/react'].version,'18.3.1');
  assert.equal(r.lock.packages['node_modules/react-dom'].version,'18.3.1');
  assert.match(r.lock.packages['node_modules/@vitejs/plugin-react'].peerDependencies.vite,/\^7\.0\.0/);
- assert.equal(r.remediated.length,8);assert.ok(r.changedDevNodes>=8);assert.equal(r.runtimeNodes,5);
+ assert.equal(r.remediated.length,8);assert.ok(r.changedDevNodes>=8);assert.equal(r.runtimeNodes,14);assert.equal(r.lock.packages['node_modules/@supabase/supabase-js'].version,'2.119.0');
 });
 test('M-139 all eight advisory packages have new pinned lock versions; registry and integrity are checked',()=>{
  const r=reviewDependencyLock();const versions=Object.fromEntries(r.remediated.map(x=>[x.name,x.to]));
