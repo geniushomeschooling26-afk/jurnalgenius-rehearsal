@@ -43,13 +43,10 @@ jobs:
           node --check scripts/m144a3s3-live.mjs
           node --test tests/m144a3s3-image-metadata.test.mjs tests/m144a3s3f-consent-binding.test.mjs
           node --check scripts/m144a3s3f-browser.mjs
-      - name: Resolve isolated browser dependency candidate (R1 evidence)
+      - name: Install locked isolated browser dependencies
         working-directory: tests/fixtures/m144a3s3f-playwright
         run: |
-          if [ ! -f package-lock.json ]; then
-            npm install --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org
-            echo 'M144S3F_R1_LOCK_CANDIDATE_ONLY'
-          fi
+          test -f package-lock.json
           npm ci --include=dev --ignore-scripts --registry=https://registry.npmjs.org
           npm audit --audit-level=low --registry=https://registry.npmjs.org
           node --input-type=module -e "await import('@playwright/test'); console.log('PLAYWRIGHT_IMPORT_PASS')"
@@ -64,4 +61,7 @@ jobs:
         working-directory: tests/fixtures/m144a3s3f-playwright
         run: npx --no-install playwright install --with-deps chromium
       - name: Disposable real provider / SDK / M-138 database callback
-        run: bash scripts/m144a3s3-live.sh
+        run: |
+          git diff --exit-code
+          git diff --cached --exit-code
+          bash scripts/m144a3s3-live.sh

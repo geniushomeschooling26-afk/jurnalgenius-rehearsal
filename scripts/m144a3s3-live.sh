@@ -3,9 +3,9 @@
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")/.."
-[[ "${GITHUB_REPOSITORY:-}" == geniushomeschooling26-afk/jurnalgenius-rehearsal ]]
-[[ "${GITHUB_ACTIONS:-}" == true && "$(git branch --show-current)" == feat/counselor-report-foundation ]]
-[[ -z "$(git status --porcelain)" ]]
+[[ "${GITHUB_REPOSITORY:-}" == geniushomeschooling26-afk/jurnalgenius-rehearsal ]] || { echo M144S3_REPOSITORY_GUARD; exit 1; }
+[[ "${GITHUB_ACTIONS:-}" == true && "$(git branch --show-current)" == feat/counselor-report-foundation ]] || { echo M144S3_CI_BRANCH_GUARD; exit 1; }
+[[ -z "$(git status --porcelain)" ]] || { echo M144S3_DIRTY_TREE_GUARD; git status --short; exit 1; }
 for v in SUPABASE_URL SUPABASE_SECRET_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_ACCESS_TOKEN DATABASE_URL PGHOST PGPORT PGUSER PGDATABASE PGPASSWORD PGSERVICE PGSERVICEFILE VERCEL_ENV VERCEL_TOKEN; do
  [[ -z "${!v:-}" ]] || { echo "M144S3_HOSTED_ENV_FORBIDDEN $v"; exit 1; }
 done
