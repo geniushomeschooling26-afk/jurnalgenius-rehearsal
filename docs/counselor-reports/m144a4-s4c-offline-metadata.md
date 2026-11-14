@@ -1,0 +1,9 @@
+# M-144A4-S4C — Offline metadata verification engine
+
+Source-only synthetic validation. Baseline 91ec758bf4282619398c8e2f1d98d621d2801ee1 (S4B-R1 readiness PASS). Reviewer search deferred; S4A-R1 policy unchanged. No hosted access, no actual evidence or authorization. Runtime, migrations, locks and all historical controls unchanged.
+
+The pure comparator reads the pinned S3 source plan and compares normalized synthetic inputs for exact target, OIDC discovery, OAuth discovery, public client registration, public RSA JWKS (RS256, unique kid and RFC 7638 SHA-256 thumbprint; conservative RSA 2048–8192 bits and exponent 65537), and auth-only environment alignment. Uses real Node crypto public key import and existing runtime guard. Output contains only fixed fact identifiers, MATCH/MISMATCH, public synthetic thumbprints on full match, and false release flags. No network client, credential collection, raw environment import, signing-key retrieval, hosted execution, or automatic gate promotion.
+
+The strict input schema is a synthetic normalized contract, not a parser of arbitrary provider responses. Discovery support is not active key proof. The comparator deliberately does not establish actual project identity, isolation, permissions, active signing or secret scope; even matching fixtures cannot replace reviewer or hosted evidence. No actual secrets or real data may be supplied. Extra fields and writer flags fail closed.
+
+CI runs only in rehearsal with absent hosted credentials and exact additions-only delta. It rechecks historical readiness at its exact SHA and runs the comparator tests. Next real hosted step remains BLOCKED pending authorization, independent reviewer, platform bindings and verified isolation/read capability. If reviewer is unavailable, continue unrelated source-only product work; do not mark hosted readiness complete.

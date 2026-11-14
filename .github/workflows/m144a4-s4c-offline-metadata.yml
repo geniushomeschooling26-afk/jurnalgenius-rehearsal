@@ -1,0 +1,41 @@
+name: M-144A4-S4C offline metadata verification
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths:
+      - .github/workflows/m144a4-s4c-offline-metadata.yml
+      - docs/counselor-reports/m144a4-s4c-offline-metadata.md
+      - scripts/m144a4-s4c-offline-metadata.mjs
+      - tests/hosted-auth/m144a4-s4c-offline-metadata.test.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    if: github.repository == 'geniushomeschooling26-afk/jurnalgenius-rehearsal' && github.ref == 'refs/heads/feat/counselor-report-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact rehearsal and absent hosted credentials
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          for v in SUPABASE_URL SUPABASE_SECRET_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD DATABASE_URL VERCEL_TOKEN VERCEL_ENV; do
+            test -z "${!v:-}" || exit 1
+          done
+      - name: Historical readiness exact SHA
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/s4b" 91ec758bf4282619398c8e2f1d98d621d2801ee1
+          (cd "$RUNNER_TEMP/s4b" && node --test tests/hosted-auth/m144a4-s4b-r1-readiness.test.mjs)
+          git worktree remove "$RUNNER_TEMP/s4b"
+      - name: Synthetic metadata contract
+        run: |
+          node --test tests/hosted-auth/m144a4-s4c-offline-metadata.test.mjs
+          echo M144A4_S4C_SYNTHETIC_METADATA_PASS_HOSTED_BLOCKED
