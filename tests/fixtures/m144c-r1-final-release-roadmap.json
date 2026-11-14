@@ -1,0 +1,2256 @@
+{
+  "milestone": "M-144C-R1-FINAL-CLOSURE",
+  "decision": "FINAL_PASS_DISPOSABLE_EVIDENCE_PRODUCTION_BLOCKED",
+  "testedCandidate": "a2fda35eabfa35de6cf664e839fd4788bb90d090",
+  "testedTree": "8aba23e1a1b5202d09f093514c9df1b9b72e7867",
+  "runtimeCandidate": "f47ec589dcbd85106fc1ee706098890271e1cc00",
+  "r0": {
+    "sha": "dbdf51dfa47a3ed146ac969bda78690af6d2fb7d",
+    "tree": "617982f47df5ae3c57c52ef5776fc7e03bf9140d",
+    "run": 43570621133,
+    "job": 132373994720,
+    "tests": 30,
+    "protectedObjects": 83,
+    "conclusion": "success"
+  },
+  "r1": {
+    "run": 43571742292,
+    "job": 132377403309,
+    "attempt": 1,
+    "conclusion": "success",
+    "tests": 14,
+    "historicalTests": 30,
+    "protectedObjects": 88,
+    "markers": [
+      "M144C_R1_AUTHORITATIVE_CHECKPOINT_CREATED",
+      "M144C_R1_STALE_IDENTITY_CREDENTIAL_GRANT_HAZARD_PASS",
+      "M144C_R1_MISSING_STALE_INCONSISTENT_CHECKPOINT_REJECTED",
+      "M144C_R1_ATOMIC_FAILURE_QUARANTINE_PASS",
+      "M144C_R1_OLD_ACCESS_DENIED_FRESH_SCOPE_PASS",
+      "M144C_R1_FINAL_RECONCILIATION_PASS_HOSTED_BLOCKED",
+      "M144C_R1_DISPOSABLE_CLEANUP_PASS"
+    ]
+  },
+  "databaseClosure": "464350578b7777f561eb3a741db601a475f3649b",
+  "protectedObjects": {
+    "server": "93bd7baf00ef9edb105b4d5509598303d53e7f51",
+    "src": "8c29f6525cc3d32873de56159fe55628b818a5dc",
+    "db": "c00fc2cd05538c70b012fefa94d61cfa999a6453",
+    "supabase": "c3681e4a1ed8b477c2538f0bd7d6cb7e0b2ca0d9",
+    "package.json": "24f70d64ea608ad4863e625e2e6d18fdcac583ef",
+    "package-lock.json": "20d599cb8de9b8be55e4a9d395e8a3c66e656d37",
+    "vercel.json": "275405097757ae220f3a3bbed8d2d110cda30883",
+    "scripts/m144a4-s4c-offline-metadata.mjs": "87c3868b32fe1d9e2c64b4340fd3af15128ab02c",
+    "tests/hosted-auth/m144a4-s4c-offline-metadata.test.mjs": "53578afdd546405a40d1d4eb476dee2e7bccf91a",
+    ".github/workflows/m144a4-s4c-offline-metadata.yml": "62bd31282fceaf8d56ac7ecd7fc799c0f127b7c7",
+    "docs/counselor-reports/m144a4-s4c-offline-metadata.md": "654833e60d00e2079a9b849b228f72a07881184f",
+    "scripts/m144a4-s4a-r1-governance-gate.mjs": "abf28ddfc1540f0a337f3788be53c80341be5925",
+    "tests/fixtures/m144a4-s4a-r1-governance-policy.json": "83132cdb31487da0be51de60c7e3b95bc960372e",
+    "tests/fixtures/m144a4-s4a-r1-authorization-request.json": "44a7dc59c5cfd31c09e0a64a3ef50002a297a8c9",
+    "tests/fixtures/m144a4-s3-hosted-acceptance.json": "1d94ca8a86764915e9a1a4a251baedaa98123ee5",
+    "tests/fixtures/m144a4-s3-final-evidence.json": "fabc44b5f2b5df605604406c856d52e8b29d2b04",
+    "tests/fixtures/m144a4-s4b-r1-pending-request.json": "44a7dc59c5cfd31c09e0a64a3ef50002a297a8c9",
+    "tests/fixtures/m144a4-s4b-r1-evidence-collection.json": "00c71a2a3622197fb78c4df60b23913c163c0046",
+    "tests/fixtures/m095-source-writer-cutover-gates.json": "15de7610e26a6cff4f845f16bb4a5c0b9f48abc0",
+    "tests/fixtures/m090-archive-security-release-gates.json": "952c5943f4e4860dc530d15d7a9758bb79d8038f",
+    "tests/fixtures/m144a3s3f-image-lock.json": "f490f6b51538ade5bbe53f878939a469e9d9b8ab",
+    "scripts/m144a4-s4d-adversarial-metadata.mjs": "8b04026702e29af5fd6ae7386e4674c9367a632c",
+    "tests/hosted-auth/m144a4-s4d-adversarial-metadata.test.mjs": "7234cb77af2541badf9201f986022eb7af211934",
+    "docs/counselor-reports/m144a4-s4d-adversarial-metadata.md": "2c27b41ad1df479576c868d1a6699fa4e34577cf",
+    ".github/workflows/m144a4-s4d-adversarial-metadata.yml": "b69523fc2679423775cd6ff2d076b1e8cf2e6fba",
+    "tests/fixtures/m144a4-s4d-offline-contract.json": "18122404dd92a5a92bed8d8de3de15ae8100314c",
+    "scripts/m144a4-s4e-disposable-transport.mjs": "6954ceb7558e50c7e6e1c3c9f3d6531b2b67842c",
+    "tests/hosted-auth/m144a4-s4e-disposable-transport.test.mjs": "19b620b859bccdb38853c9f1cf38650978c10da5",
+    "docs/counselor-reports/m144a4-s4e-disposable-transport.md": "8cccb694fb61383132c6ecd1745ed4e60080c218",
+    ".github/workflows/m144a4-s4e-disposable-transport.yml": "26e486a99feea57e96253e296dd2463f41128bc6",
+    "tests/fixtures/m144a4-s4e-transport-contract.json": "9f8e78424ddfea6e8b1a5b911c11da406e35efcc",
+    "scripts/m144a4-s4f-atomic-transport.mjs": "aba2c83c02fbe3f42130a424a165f0103b9cae5a",
+    "tests/hosted-auth/m144a4-s4f-atomic-transport.test.mjs": "7da2caa5ceeaf73a1ff8312019590c01d2aebd2c",
+    "tests/fixtures/m144a4-s4f-atomic-contract.json": "dde38235f1f1c7c11e55bf4291ad5cba58f2ad20",
+    "docs/counselor-reports/m144a4-s4f-atomic-transport.md": "e3c08c24ff7c27e6c2397cfdfb532d02df59254f",
+    ".github/workflows/m144a4-s4f-atomic-transport.yml": "381ab49ef68285d35a9a3a31c3f1d1df5ecb703b",
+    "db/rehearsal/m144": "78cb75b48f6344c2420db56d15f26251de6dd790",
+    "db/rehearsal/m143": "1655047c109d4ae70af816c7220d4e6c731e241e",
+    "supabase/migrations": "802c965bb3fe159e5a04b644a261389d1cd5b212",
+    "scripts/m144b2-backup-restore.sh": "db4c0f36965eebeefc73689ec8279713e124a2b4",
+    "scripts/m144b2-backup-restore.mjs": "5c064e7b81bfca884977a82b538a4a614449a4ca",
+    "tests/m144b2-backup-catalog.sql": "af6e5970b976f41a0eacc425e4ed5072348412b7",
+    "tests/m144b2-recovery-seed.sql": "c5938c86a8354f9970f1446c1f2449e5fc3b0219",
+    "tests/m144b1-pg17-platform.sql": "3fc1641be60f4e53b2f2b1288d9d326522f49c01",
+    "tests/m144b1-pg17-catalog.sql": "35d502cbdcf5e977b415b842bf5344bd3a714558",
+    "tests/m143s-residual-privilege-catalog.sql": "5b89c45cf989e29b148c742276da98352bb39b48",
+    "tests/m144b2-backup-restore.test.mjs": "7a7001b40360d6be080740d5ba38aba32df051b5",
+    "tests/m144b1-pg17-portability.test.mjs": "9832a54592e379ed467e6639c379b4fe956b2239",
+    "scripts/m143-clean-rehearsal.sh": "fd3278f789eb72eb003d4960bfe4f966e696338b",
+    ".github/workflows/m126-disposable-verification.yml": "95c845e715af6ecaca0e50b0028f81135793a2cb",
+    "tests/fixtures/m144a4-s4f-final-evidence.json": "3425368f01c830aefdc7c8202c42e1d6d6798d6f",
+    "scripts/m144a4-s4f-evidence-closure.mjs": "b3515b60fa25c2ee7efe067d83b71905a83a7144",
+    "scripts/m144b2-r1-candidate-recovery.sh": "312f330b01b9c8812663cbfc678f0410416d5bc6",
+    "scripts/m144b2-r1-dependency-audit.mjs": "9e525681ae550bf6f3f40f21cd834da345ba59ac",
+    "tests/fixtures/m144b2-r1-candidate-recovery.json": "7bb493b986e3aee710489169a0bf1bb2654fe8c8",
+    "tests/m144b2-r1-candidate-state.sql": "2dee02563e31f11333dc61a283d0f2eeb70e3178",
+    "tests/m144b2-r1-restored-lifecycle.sql": "882436557ef6a60bdbd862c66c25d3174ca2b037",
+    "tests/hosted-auth/m144b2-r1-candidate-recovery.test.mjs": "479d841ecad7b00e16b1332044432f9afbf5dc5c",
+    "docs/counselor-reports/m144b2-r1-candidate-recovery.md": "610806fe30e697390244ec6352d9528b829e38eb",
+    ".github/workflows/m144b2-r1-candidate-recovery.yml": "6cafb1b7cb2e78b6fe7a9eba76978943f9321b74",
+    ".github/workflows/m144b3-recovery-safety.yml": "e42d7650d8f67a38fffefc1ea4895de1876bffa6",
+    "docs/counselor-reports/m144b3-recovery-safety.md": "3e5671101d584ac749facc8c61eae3b64efcb8c4",
+    "scripts/m144b3-recovery-audit.mjs": "50b468a639e5d6e66680abea146cbe86c97854b4",
+    "scripts/m144b3-recovery-safety.sh": "a90715f8d44c30e60f4acecf21af8a43bc1e84ed",
+    "tests/fixtures/m144b3-recovery-safety.json": "38b8a330e7d3bc0aeae6ad33b40efef03a47fd7a",
+    "tests/hosted-auth/m144b3-recovery-safety.test.mjs": "67e6b6294b8889df8a88aabb5d917b86918c74c5",
+    "tests/m144b3-recovery-barrier.sql": "ed6e8f23f3a5369114baebc03ec78f0a82ae6c98",
+    "tests/m144b3-recovery-fixture.sql": "e5e1e1a97ab2aef58b6f344423fbf0c0e53db4a9",
+    "tests/m144b3-recovery-probes.sql": "ef1918ca9a112e08c97d3814eaef7467b371cf0d",
+    "tests/fixtures/m144b3-final-database-evidence.json": "b6f49ba811c47ce74e7ce28178da531c64513945",
+    "db/rehearsal/m143/operational-handoff.json": "e5c59e63009b940d62008b0206ad21a44568b213",
+    "db/rehearsal/m144/preflight.json": "d39180c0de31ee3798ab29e9594ec03a6891ea0c",
+    "db/rehearsal/m143/manifest.json": "6ca705beb49d93fc26d6bb6322144cd3bfd33785",
+    "docs/counselor-reports/m143-operational-closure-handoff.md": "0749d98189b8007f925d6e03993ce6951c2ce438",
+    "scripts/m144b3-final-database-evidence.mjs": "e380b21120102c810cea51e1501464a58fba266e",
+    "tests/hosted-auth/m144b3-final-database-evidence.test.mjs": "d6e727c78005e715826e149eb30953cc473e4521",
+    "docs/counselor-reports/m144b3-final-database-evidence.md": "3c6fa8d221fd83563b37ccf4ad053ca332bbe5f3",
+    ".github/workflows/m144b3-final-database-evidence.yml": "e2f2ce3765ea1efb3c7b4a0aa5d208997bb37db6",
+    "docs/counselor-reports/m144a4-s4f-final-evidence.md": "6241759a281fe421fd4471055136e4423e0bcf97",
+    "tests/hosted-auth/m144a4-s4f-evidence-closure.test.mjs": "f8049dc8ad28e3d15b88a826a23c5bbd6a785952",
+    ".github/workflows/m144a4-s4f-evidence-closure.yml": "0368515204d9064d4e8dc2972989acfd492e674d",
+    "vite.config.js": "2d2b794299ad841946a9e44a9209780f249d09dc",
+    "tests/fixtures/m144a3s3f-playwright": "9e86fe0800216b83c84ef4973e085b0d7a22b58e",
+    ".github/workflows/m144c-r0-integrated-release.yml": "17f6dc578b2d230c8795e116dad284f286b85d35",
+    "docs/counselor-reports/m144c-r0-integrated-release.md": "3493a4d9d64ce2ce75da6db0f897794f4c4787f6",
+    "scripts/m144c-r0-release-audit.mjs": "489fafe68b23e2fe3cf20f72daefc3565abf8b09",
+    "tests/fixtures/m144c-r0-integrated-release.json": "038ab128aaa7cfdee5842f113e944256ddfe6838",
+    "tests/hosted-auth/m144c-r0-integrated-release.test.mjs": "e693f8d7d4c081153aa0795fecc2ebbbf91e2c84",
+    ".github/workflows/m144c-r1-reconciliation.yml": "e2f4fdb13b06f5f979e3e35f73b9b902c446df02",
+    "docs/counselor-reports/m144c-r1-reconciliation.md": "9cc58a599fd8c42e0353fe14d481d4792ae0f475",
+    "scripts/m144c-r1-checkpoint.mjs": "44821e8b1a9fb7c77832b6d3932dba644c382815",
+    "scripts/m144c-r1-reconciliation.sh": "763c8a172a3efeff6e83afd010b22d38dab0bd17",
+    "tests/fixtures/m144c-r1-recovery-checkpoint.json": "3812186dfa8d9d1fee5e9a3f62c8645d938a7975",
+    "tests/hosted-auth/m144c-r1-checkpoint.test.mjs": "45e4e4318f38fb111410b0e1379bbcc7bf8fff39",
+    "tests/m144c-r1-authoritative-change.sql": "6989f33d76ecbe84e0d080042550dedb1e2394ce",
+    "tests/m144c-r1-probes.sql": "65297a7fb111e006e290f62683407c6466264d87",
+    "tests/m144c-r1-reconcile.sql": "b57ddc1ff929b8393690e5c0553fd8fdbcf5a4f7",
+    "tests/m144c-r1-seed.sql": "52b131f4536e2d29fc568769acf9ec6fa10fed59"
+  },
+  "gateGroups": {
+    "auth": [
+      {
+        "id": "renewed_metadata_only_authorization",
+        "verified": false,
+        "evidence": null,
+        "phase": "metadata",
+        "reviewer": "owner/security reviewer/operator",
+        "requiredEvidence": "Fresh signed read-only scope, exact project and window",
+        "stopIf": "Expired or missing approval",
+        "number": 1,
+        "scope": "future_metadata_only_after_R1_authorization"
+      },
+      {
+        "id": "target_project_identity_and_isolation",
+        "verified": false,
+        "evidence": null,
+        "phase": "metadata",
+        "reviewer": "staging operator",
+        "requiredEvidence": "Project/org, synthetic-only attestation, no replica or external production coupling",
+        "stopIf": "Wrong ref, real data or coupling",
+        "number": 2,
+        "scope": "future_metadata_only_after_R1_authorization"
+      },
+      {
+        "id": "exact_preview_origin_and_deployment_isolation",
+        "verified": false,
+        "evidence": null,
+        "phase": "metadata",
+        "reviewer": "deployment reviewer",
+        "requiredEvidence": "Exact Preview project/branch/origin, protected ingress, old deployment inventory",
+        "stopIf": "Unverified alias or accessible old deployment",
+        "number": 3,
+        "scope": "future_metadata_only_after_R1_authorization"
+      },
+      {
+        "id": "hosted_oauth_registration_and_settings",
+        "verified": false,
+        "evidence": null,
+        "phase": "metadata",
+        "reviewer": "auth reviewer",
+        "requiredEvidence": "Public client, exact callback, consent path, restricted signup, dynamic registration off",
+        "stopIf": "Wildcard, confidential client or open signup",
+        "number": 4,
+        "scope": "future_metadata_only_after_R1_authorization"
+      },
+      {
+        "id": "discovery_rs256_jwks_and_rotation",
+        "verified": false,
+        "evidence": null,
+        "phase": "metadata",
+        "reviewer": "auth reviewer",
+        "requiredEvidence": "Exact discovery, RS256 public kid/fingerprint, key rotation/cache review",
+        "stopIf": "Foreign issuer, wrong algorithm or private key exposure",
+        "number": 5,
+        "scope": "future_metadata_only_after_R1_authorization"
+      },
+      {
+        "id": "frontend_server_config_alignment",
+        "verified": false,
+        "evidence": null,
+        "phase": "metadata",
+        "reviewer": "deployment reviewer",
+        "requiredEvidence": "Exact env alignment, server runtime VITE public bindings, secret scope/presence only",
+        "stopIf": "Mismatched config or writer flag",
+        "number": 6,
+        "scope": "future_metadata_only_after_R1_authorization"
+      },
+      {
+        "id": "synthetic_admin_provisioning_and_directory_mapping",
+        "verified": false,
+        "evidence": null,
+        "phase": "provisioning",
+        "reviewer": "identity operator",
+        "requiredEvidence": "Approved synthetic admin, immutable issuer/subject mapped to active academic_admin",
+        "stopIf": "Real user or email/claim-based authorization",
+        "number": 7,
+        "scope": "excluded_from_R1_separate_authorization_required"
+      },
+      {
+        "id": "baseline_and_candidate_db_readiness",
+        "verified": false,
+        "evidence": null,
+        "phase": "database",
+        "reviewer": "database operator/reviewer",
+        "requiredEvidence": "14 baseline/13 pack mapping, separately approved M138 installation, backup/recovery",
+        "stopIf": "Missing RPC or unreviewed DDL",
+        "number": 8,
+        "scope": "excluded_from_R1_separate_authorization_required"
+      },
+      {
+        "id": "api_role_acl_rls_and_exposure",
+        "verified": false,
+        "evidence": null,
+        "phase": "database",
+        "reviewer": "database security reviewer",
+        "requiredEvidence": "Exposed schemas, effective ACL/RLS/default grants; no browser direct DML/private exposure",
+        "stopIf": "Unexpected grants/exposure",
+        "number": 9,
+        "scope": "excluded_from_R1_separate_authorization_required"
+      },
+      {
+        "id": "auth_only_landing_and_writer_isolation",
+        "verified": false,
+        "evidence": null,
+        "phase": "auth",
+        "reviewer": "auth operator/reviewer",
+        "requiredEvidence": "Actual landing, all writer holds, admin/student denial, zero academic writes",
+        "stopIf": "Data access or writer enabled",
+        "number": 10,
+        "scope": "excluded_from_R1_separate_authorization_required"
+      },
+      {
+        "id": "hosted_real_login_repeat_and_negative_acceptance",
+        "verified": false,
+        "evidence": null,
+        "phase": "auth",
+        "reviewer": "auth operator/reviewer",
+        "requiredEvidence": "First/repeat/logout, actual M138 issuance/revoke, negative tests",
+        "stopIf": "Unexpected session, replay or failed revoke",
+        "number": 11,
+        "scope": "excluded_from_R1_separate_authorization_required"
+      },
+      {
+        "id": "teacher_counselor_staging_regression",
+        "verified": false,
+        "evidence": null,
+        "phase": "auth",
+        "reviewer": "teacher/counselor reviewer",
+        "requiredEvidence": "Existing no-email independent credentials and scoped sessions; separately isolated phase if flags conflict",
+        "stopIf": "Credential change, scope leak or writer requirement",
+        "number": 12,
+        "scope": "excluded_from_R1_separate_authorization_required"
+      },
+      {
+        "id": "rollback_recovery_and_operator_review",
+        "verified": false,
+        "evidence": null,
+        "phase": "recovery",
+        "reviewer": "owner/security/recovery reviewer",
+        "requiredEvidence": "Deny-first rollback, scoped revoke/expiry and isolation verification, signed review",
+        "stopIf": "Residual access or unconfirmed revoke",
+        "number": 13,
+        "scope": "excluded_from_R1_separate_authorization_required"
+      }
+    ],
+    "operations": [
+      {
+        "id": "owner_security_staging_authorization",
+        "passed": false,
+        "evidence": null
+      },
+      {
+        "id": "target_project_role_default_acl_review",
+        "passed": false,
+        "evidence": null
+      },
+      {
+        "id": "backup_restore_and_history_comparison",
+        "passed": false,
+        "evidence": null
+      },
+      {
+        "id": "real_oidc_and_staff_operator_enrollment",
+        "passed": false,
+        "evidence": null
+      },
+      {
+        "id": "teacher_counselor_credential_delivery_revocation_recovery",
+        "passed": false,
+        "evidence": null
+      },
+      {
+        "id": "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "passed": false,
+        "evidence": null
+      },
+      {
+        "id": "source_writer_legacy_cutover_inventory",
+        "passed": false,
+        "evidence": null
+      },
+      {
+        "id": "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "passed": false,
+        "evidence": null
+      },
+      {
+        "id": "real_receiver_retry_reconciliation_and_capacity",
+        "passed": false,
+        "evidence": null
+      },
+      {
+        "id": "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "passed": false,
+        "evidence": null
+      },
+      {
+        "id": "privacy_retention_rotation_and_disposal_approval",
+        "passed": false,
+        "evidence": null
+      },
+      {
+        "id": "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "passed": false,
+        "evidence": null
+      },
+      {
+        "id": "m095_all_writer_surfaces_live_approved",
+        "passed": false,
+        "evidence": null
+      },
+      {
+        "id": "m090_all_archive_security_live_approved",
+        "passed": false,
+        "evidence": null
+      },
+      {
+        "id": "production_operator_cutover_and_rollback_approval",
+        "passed": false,
+        "evidence": null
+      }
+    ],
+    "writer": [
+      {
+        "id": "student_master",
+        "source": "students",
+        "priority": "P0",
+        "phase": "student_identity_and_preinsert_reservation",
+        "existingApi": "server/api/_lib/adminStudents.js",
+        "existingRoutes": [
+          "server/api/admin/students.js",
+          "server/api/admin/students/[id].js",
+          "server/api/admin/students/[id]/status.js"
+        ],
+        "scope": "student_identity",
+        "coordination": "student_gate_or_preinsert_reservation",
+        "mandatorySafeguards": [
+          "staff_scope",
+          "student_identity_reservation",
+          "same_transaction_audit"
+        ],
+        "surfaceSpecificProofs": [
+          "reservation_for_absent_student",
+          "no_direct_rest_upsert",
+          "staff_scope_and_atomic_audit"
+        ],
+        "noDirectWriteBypassProven": false,
+        "coordinatedOnLiveEndpoints": false,
+        "sameTransactionAuthorizationProvenLive": false,
+        "actorAuditAndRollbackProvenLive": false,
+        "productionApproved": false
+      },
+      {
+        "id": "academic_profile",
+        "source": "student_academic_profiles",
+        "priority": "P0",
+        "phase": "single_student_source_writes",
+        "existingApi": "server/api/_lib/adminAcademicData.js",
+        "existingRoutes": [
+          "server/api/admin/student-profiles/[id].js"
+        ],
+        "scope": "student",
+        "coordination": "student_gate",
+        "mandatorySafeguards": [
+          "staff_scope",
+          "lock_before_missing_row_check",
+          "cas_version",
+          "same_transaction_audit"
+        ],
+        "surfaceSpecificProofs": [
+          "gate_before_missing_row_check",
+          "version_compare_and_swap",
+          "source_writer_transaction_audit"
+        ],
+        "noDirectWriteBypassProven": false,
+        "coordinatedOnLiveEndpoints": false,
+        "sameTransactionAuthorizationProvenLive": false,
+        "actorAuditAndRollbackProvenLive": false,
+        "productionApproved": false
+      },
+      {
+        "id": "monthly_attitudes",
+        "source": "student_monthly_attitudes",
+        "priority": "P0",
+        "phase": "single_student_source_writes",
+        "existingApi": "server/api/_lib/adminAcademicData.js",
+        "existingRoutes": [
+          "server/api/admin/student-attitudes.js"
+        ],
+        "scope": "student_month",
+        "coordination": "student_gate",
+        "mandatorySafeguards": [
+          "staff_scope",
+          "month_alignment",
+          "lock_before_missing_row_check",
+          "cas_version",
+          "same_transaction_audit"
+        ],
+        "surfaceSpecificProofs": [
+          "student_month_gate",
+          "version_compare_and_swap",
+          "source_writer_transaction_audit"
+        ],
+        "noDirectWriteBypassProven": false,
+        "coordinatedOnLiveEndpoints": false,
+        "sameTransactionAuthorizationProvenLive": false,
+        "actorAuditAndRollbackProvenLive": false,
+        "productionApproved": false
+      },
+      {
+        "id": "journal_create",
+        "source": "journals,journal_students",
+        "priority": "P0",
+        "phase": "journal_membership_writes",
+        "existingApi": "server/api/journals.js",
+        "existingRoutes": [
+          "server/api/journals.js"
+        ],
+        "scope": "student_set",
+        "coordination": "journal_identity_and_sorted_student_gates",
+        "mandatorySafeguards": [
+          "staff_scope",
+          "journal_identity_serialization",
+          "sorted_membership_set",
+          "month_alignment",
+          "same_transaction_audit"
+        ],
+        "surfaceSpecificProofs": [
+          "journal_identity_mutex",
+          "sorted_new_membership_student_locks",
+          "phantom_insert_protection"
+        ],
+        "noDirectWriteBypassProven": false,
+        "coordinatedOnLiveEndpoints": false,
+        "sameTransactionAuthorizationProvenLive": false,
+        "actorAuditAndRollbackProvenLive": false,
+        "productionApproved": false
+      },
+      {
+        "id": "journal_replace",
+        "source": "journals,journal_students",
+        "priority": "P0",
+        "phase": "journal_membership_writes",
+        "existingApi": "server/api/journals.js",
+        "existingRoutes": [
+          "server/api/journals.js"
+        ],
+        "scope": "union_old_new_student_sets_and_old_new_months",
+        "coordination": "journal_identity_and_sorted_student_gates",
+        "mandatorySafeguards": [
+          "staff_scope",
+          "journal_identity_serialization",
+          "sorted_membership_set",
+          "removed_students_included",
+          "old_new_months",
+          "recheck_membership",
+          "same_transaction_audit"
+        ],
+        "surfaceSpecificProofs": [
+          "journal_identity_mutex",
+          "sorted_union_of_old_and_new_students",
+          "old_and_new_months",
+          "removed_members_preserved_in_lock_scope",
+          "revalidate_membership_under_lock"
+        ],
+        "noDirectWriteBypassProven": false,
+        "coordinatedOnLiveEndpoints": false,
+        "sameTransactionAuthorizationProvenLive": false,
+        "actorAuditAndRollbackProvenLive": false,
+        "productionApproved": false
+      },
+      {
+        "id": "counselor_draft_submit",
+        "source": "counselor_reports",
+        "priority": "P0",
+        "phase": "counselor_visibility_writes",
+        "existingApi": "server/api/_lib/counselorReports.js",
+        "existingRoutes": [
+          "server/api/counselor/reports.js",
+          "server/api/counselor/reports/[id].js",
+          "server/api/counselor/reports/[id]/submit.js"
+        ],
+        "scope": "student_month",
+        "coordination": "student_gate",
+        "mandatorySafeguards": [
+          "staff_scope",
+          "lock_before_missing_row_check",
+          "submitted_enters_internal_preview",
+          "same_transaction_audit"
+        ],
+        "surfaceSpecificProofs": [
+          "submitted_visible_without_admin_verification",
+          "draft_excluded_from_preview",
+          "version_and_status_transaction"
+        ],
+        "noDirectWriteBypassProven": false,
+        "coordinatedOnLiveEndpoints": false,
+        "sameTransactionAuthorizationProvenLive": false,
+        "actorAuditAndRollbackProvenLive": false,
+        "productionApproved": false
+      },
+      {
+        "id": "counselor_legacy_review",
+        "source": "counselor_reports",
+        "priority": "P0",
+        "phase": "legacy_counselor_route_retirement_or_gate",
+        "existingApi": "server/api/_lib/adminCounselorReports.js",
+        "existingRoutes": [
+          "server/api/admin/counselor-reports/[id]/review.js"
+        ],
+        "scope": "student_month",
+        "coordination": "disable_or_coordinated_student_gate",
+        "mandatorySafeguards": [
+          "staff_scope",
+          "legacy_route_review",
+          "state_transition_guard",
+          "same_transaction_audit"
+        ],
+        "surfaceSpecificProofs": [
+          "route_cannot_bypass_student_scope",
+          "explicit_compatibility_or_retirement_plan",
+          "no_new_mandatory_approval"
+        ],
+        "noDirectWriteBypassProven": false,
+        "coordinatedOnLiveEndpoints": false,
+        "sameTransactionAuthorizationProvenLive": false,
+        "actorAuditAndRollbackProvenLive": false,
+        "productionApproved": false
+      },
+      {
+        "id": "teacher_shared_master",
+        "source": "teachers",
+        "priority": "P1",
+        "phase": "shared_master_epoch_writes",
+        "existingApi": "server/api/_lib/adminTeachers.js",
+        "existingRoutes": [
+          "server/api/admin/teachers.js",
+          "server/api/admin/teachers/[id].js",
+          "server/api/admin/teachers/[id]/status.js"
+        ],
+        "scope": "all_referencing_student_months",
+        "coordination": "shared_master_epoch_writer",
+        "mandatorySafeguards": [
+          "staff_scope",
+          "shared_name_fanout",
+          "epoch_before_mutation",
+          "same_transaction_audit"
+        ],
+        "surfaceSpecificProofs": [
+          "master_epoch_before_change",
+          "all_referencing_students_fanout",
+          "direct_patch_denied"
+        ],
+        "noDirectWriteBypassProven": false,
+        "coordinatedOnLiveEndpoints": false,
+        "sameTransactionAuthorizationProvenLive": false,
+        "actorAuditAndRollbackProvenLive": false,
+        "productionApproved": false
+      },
+      {
+        "id": "subject_shared_master",
+        "source": "subjects",
+        "priority": "P1",
+        "phase": "shared_master_epoch_writes",
+        "existingApi": "server/api/_lib/adminSubjects.js",
+        "existingRoutes": [
+          "server/api/admin/subjects.js",
+          "server/api/admin/subjects/[id].js",
+          "server/api/admin/subjects/[id]/status.js"
+        ],
+        "scope": "all_referencing_student_months",
+        "coordination": "shared_master_epoch_writer",
+        "mandatorySafeguards": [
+          "staff_scope",
+          "shared_name_fanout",
+          "epoch_before_mutation",
+          "same_transaction_audit"
+        ],
+        "surfaceSpecificProofs": [
+          "master_epoch_before_change",
+          "all_referencing_students_fanout",
+          "direct_patch_denied"
+        ],
+        "noDirectWriteBypassProven": false,
+        "coordinatedOnLiveEndpoints": false,
+        "sameTransactionAuthorizationProvenLive": false,
+        "actorAuditAndRollbackProvenLive": false,
+        "productionApproved": false
+      },
+      {
+        "id": "archive_consumer",
+        "source": "student_report_draft_archives",
+        "priority": "P0",
+        "phase": "atomic_snapshot_and_archive_writer",
+        "existingApi": "server/api/_lib/studentReportDraftArchives.js",
+        "existingRoutes": [
+          "server/api/admin/report-draft-archives.js"
+        ],
+        "scope": "student_month",
+        "coordination": "master_epoch_reader_then_student_gate",
+        "mandatorySafeguards": [
+          "staff_scope",
+          "epoch_before_student_lock",
+          "atomic_source_reads",
+          "source_membership_check",
+          "server_canonical_sha256",
+          "immutable_insert",
+          "same_transaction_audit"
+        ],
+        "surfaceSpecificProofs": [
+          "session_and_student_scope_locked_in_transaction",
+          "no_global_share_table_locks",
+          "source_derived_snapshot_and_metadata",
+          "canonical_hash_byte_agreement",
+          "archive_and_actor_audit_atomic"
+        ],
+        "noDirectWriteBypassProven": false,
+        "coordinatedOnLiveEndpoints": false,
+        "sameTransactionAuthorizationProvenLive": false,
+        "actorAuditAndRollbackProvenLive": false,
+        "productionApproved": false
+      }
+    ],
+    "archive": {
+      "individualStaffIdentity": false,
+      "liveRevocableStaffSession": false,
+      "routeLevelStaffAuthorization": false,
+      "atomicStudentObjectAuthorization": false,
+      "authorizationBoundToSameArchiveTransaction": false,
+      "immutableAuditWithRealActor": false,
+      "narrowlyOwnedDefinerWithReviewedRLS": false,
+      "removeServiceRoleDirectInsertAndRawRPCInLiveDatabase": false,
+      "removeGlobalShareSourceTableLock": false,
+      "coordinateEveryActiveSourceWriter": false,
+      "sourceDerivedSnapshotAndMetadata": false,
+      "canonicalDigestAgreementAcrossRuntimes": false,
+      "fullConcurrencyAndRollbackProof": false,
+      "explicitProductionApproval": false
+    },
+    "preflight": [
+      {
+        "id": "target_project_identity_and_organization",
+        "verified": false,
+        "evidence": null
+      },
+      {
+        "id": "staging_not_production_or_replica",
+        "verified": false,
+        "evidence": null
+      },
+      {
+        "id": "synthetic_only_inventory_attestation",
+        "verified": false,
+        "evidence": null
+      },
+      {
+        "id": "baseline_history_and_schema_checksum_mapping",
+        "verified": false,
+        "evidence": null
+      },
+      {
+        "id": "effective_role_acl_default_privileges_and_exposed_schemas",
+        "verified": false,
+        "evidence": null
+      },
+      {
+        "id": "preview_ingress_and_old_deployment_isolation",
+        "verified": false,
+        "evidence": null
+      },
+      {
+        "id": "server_only_secret_binding_and_oidc_registration",
+        "verified": false,
+        "evidence": null
+      },
+      {
+        "id": "approved_read_only_scope_and_window",
+        "verified": false,
+        "evidence": null
+      }
+    ],
+    "authNegatives": [
+      {
+        "id": "default_off",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "foreign_issuer",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "cross_project_provider",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "wrong_authorization_endpoint",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "wrong_token_endpoint",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "wrong_origin",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "callback_substitution",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "client_id_mismatch",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "wildcard_redirect",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "invalid_expired_state",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "wrong_pkce",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "wrong_nonce",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "wrong_audience",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "wrong_rs256_signature_or_kid",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "algorithm_downgrade",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "foreign_authorization_id",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "missing_binding_ticket",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "explicit_denial",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "unknown_inactive_auditor_staff",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "session_replay",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "wrong_logout_csrf",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "legacy_proof_mismatch",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "student_admin_data_denial",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "writer_flag_conflict",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "hosted_fixture_bypass",
+        "hostedVerified": false,
+        "evidence": null
+      },
+      {
+        "id": "revocation_false_unavailable",
+        "hostedVerified": false,
+        "evidence": null
+      }
+    ]
+  },
+  "flagMatrix": [
+    {
+      "name": "JG_STAFF_MASTER_CUTOVER",
+      "requiredState": "UNSET",
+      "group": "master_student",
+      "modulePrerequisites": [
+        "master_student"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "JG_STAFF_STUDENT_CUTOVER",
+      "requiredState": "UNSET",
+      "group": "master_student",
+      "modulePrerequisites": [
+        "master_student"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "JG_STAFF_STUDENT_MUTATION_MODE",
+      "requiredState": "UNSET",
+      "group": "master_student",
+      "modulePrerequisites": [
+        "master_student"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "JG_STAFF_STUDENT_UI_BOOTSTRAP_MODE",
+      "requiredState": "UNSET",
+      "group": "master_student",
+      "modulePrerequisites": [
+        "master_student"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "JG_STAFF_STUDENT_READ_MODE",
+      "requiredState": "UNSET",
+      "group": "master_student",
+      "modulePrerequisites": [
+        "master_student"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "JG_STAFF_STUDENT_LIST_MODE",
+      "requiredState": "UNSET",
+      "group": "master_student",
+      "modulePrerequisites": [
+        "master_student"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "JG_STAFF_DB_CONTRACT",
+      "requiredState": "UNSET",
+      "group": "master_student",
+      "modulePrerequisites": [
+        "master_student"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "JG_TEACHER_JOURNAL_MODE",
+      "requiredState": "UNSET",
+      "group": "teacher",
+      "modulePrerequisites": [
+        "teacher_journal",
+        "teacher_administration"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "JG_STAFF_REPORT_MODE",
+      "requiredState": "UNSET",
+      "group": "academic",
+      "modulePrerequisites": [
+        "academic_journal",
+        "archive_report"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "JG_TEACHER_ADMIN_MODE",
+      "requiredState": "UNSET",
+      "group": "teacher",
+      "modulePrerequisites": [
+        "teacher_journal",
+        "teacher_administration"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "JG_LEGACY_CLOSURE_MODE",
+      "requiredState": "UNSET",
+      "group": "legacy",
+      "modulePrerequisites": [
+        "legacy_read_closure",
+        "audit_read_closure"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "JG_COUNSELOR_WRITE_MODE",
+      "requiredState": "UNSET",
+      "group": "counselor",
+      "modulePrerequisites": [
+        "counselor_sessions_writer_admin"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "JG_COUNSELOR_ADMIN_MODE",
+      "requiredState": "UNSET",
+      "group": "counselor",
+      "modulePrerequisites": [
+        "counselor_sessions_writer_admin"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "JG_STAFF_STUDENT_WRITE_BARRIER",
+      "requiredState": "UNSET",
+      "group": "master_student",
+      "modulePrerequisites": [
+        "master_student"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "JG_OPERATOR_HEALTH_MODE",
+      "requiredState": "UNSET",
+      "group": "operator",
+      "modulePrerequisites": [
+        "sheet_operator_health",
+        "operator_facade_scheduler"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "VITE_JG_STAFF_STUDENT_UI_MODE",
+      "requiredState": "UNSET",
+      "group": "master_student",
+      "modulePrerequisites": [
+        "master_student"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "VITE_JG_TEACHER_ADMIN_UI_MODE",
+      "requiredState": "UNSET",
+      "group": "teacher",
+      "modulePrerequisites": [
+        "teacher_journal",
+        "teacher_administration"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "VITE_JG_CLEAN_REPORT_UI_MODE",
+      "requiredState": "UNSET",
+      "group": "academic",
+      "modulePrerequisites": [
+        "academic_journal",
+        "archive_report"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "VITE_JG_TEACHER_JOURNAL_UI_MODE",
+      "requiredState": "UNSET",
+      "group": "teacher",
+      "modulePrerequisites": [
+        "teacher_journal",
+        "teacher_administration"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "VITE_JG_COUNSELOR_ADMIN_UI_MODE",
+      "requiredState": "UNSET",
+      "group": "counselor",
+      "modulePrerequisites": [
+        "counselor_sessions_writer_admin"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "VITE_JG_COUNSELOR_UI_MODE",
+      "requiredState": "UNSET",
+      "group": "counselor",
+      "modulePrerequisites": [
+        "counselor_sessions_writer_admin"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "JG_COUNSELOR_SESSION_MODE",
+      "requiredState": "UNSET",
+      "group": "counselor",
+      "modulePrerequisites": [
+        "counselor_sessions_writer_admin"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "JG_SHEET_SYNC_WORKER_MODE",
+      "requiredState": "UNSET",
+      "group": "sheet",
+      "modulePrerequisites": [
+        "sheet_outbox",
+        "sheet_destination",
+        "operator_facade_scheduler"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    },
+    {
+      "name": "JG_SHEET_SYNC_SCHEDULER_MODE",
+      "requiredState": "UNSET",
+      "group": "sheet",
+      "modulePrerequisites": [
+        "sheet_outbox",
+        "sheet_destination",
+        "operator_facade_scheduler"
+      ],
+      "requiredAuthGates": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment",
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "requiredOperationalGates": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review",
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory",
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval",
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "productionApprovalRequired": true,
+      "activationAuthorized": false
+    }
+  ],
+  "phases": [
+    {
+      "id": "P1",
+      "title": "Independent authorization and metadata-only staging preflight",
+      "requires": [],
+      "auth": [
+        "renewed_metadata_only_authorization",
+        "target_project_identity_and_isolation",
+        "exact_preview_origin_and_deployment_isolation",
+        "hosted_oauth_registration_and_settings",
+        "discovery_rs256_jwks_and_rotation",
+        "frontend_server_config_alignment"
+      ],
+      "operations": [
+        "owner_security_staging_authorization",
+        "target_project_role_default_acl_review"
+      ],
+      "preflight": [
+        "target_project_identity_and_organization",
+        "staging_not_production_or_replica",
+        "synthetic_only_inventory_attestation",
+        "preview_ingress_and_old_deployment_isolation",
+        "server_only_secret_binding_and_oidc_registration",
+        "approved_read_only_scope_and_window"
+      ],
+      "actions": [
+        "Obtain independent external reviewer and owner/operator signed exact scope, verified authority/read capability, fresh revocation check; no hosted access until valid.",
+        "Only then execute exact 11 R1 review/GET operations in approved window; verify synthetic isolated target, preview origin and old deployment isolation, OAuth/RS256/JWKS and environment alignment."
+      ],
+      "go": "All six metadata gates and applicable preflight evidence independently accepted; only request separate P2 scope.",
+      "noGo": "Missing or expired approval, mismatch/unavailable metadata, real data/production coupling, unexpected access. Stop; no SQL, login, provisioning or deployment under metadata-only scope.",
+      "authorized": false,
+      "status": "BLOCKED"
+    },
+    {
+      "id": "P2",
+      "title": "Actual hosted database and application acceptance",
+      "requires": [
+        "P1"
+      ],
+      "auth": [
+        "synthetic_admin_provisioning_and_directory_mapping",
+        "baseline_and_candidate_db_readiness",
+        "api_role_acl_rls_and_exposure",
+        "auth_only_landing_and_writer_isolation",
+        "hosted_real_login_repeat_and_negative_acceptance",
+        "teacher_counselor_staging_regression",
+        "rollback_recovery_and_operator_review"
+      ],
+      "operations": [
+        "backup_restore_and_history_comparison",
+        "real_oidc_and_staff_operator_enrollment",
+        "teacher_counselor_credential_delivery_revocation_recovery",
+        "real_hosted_p0_endpoint_scope_csrf_rate_audit",
+        "source_writer_legacy_cutover_inventory"
+      ],
+      "preflight": [
+        "baseline_history_and_schema_checksum_mapping",
+        "effective_role_acl_default_privileges_and_exposed_schemas"
+      ],
+      "authNegatives": [
+        "default_off",
+        "foreign_issuer",
+        "cross_project_provider",
+        "wrong_authorization_endpoint",
+        "wrong_token_endpoint",
+        "wrong_origin",
+        "callback_substitution",
+        "client_id_mismatch",
+        "wildcard_redirect",
+        "invalid_expired_state",
+        "wrong_pkce",
+        "wrong_nonce",
+        "wrong_audience",
+        "wrong_rs256_signature_or_kid",
+        "algorithm_downgrade",
+        "foreign_authorization_id",
+        "missing_binding_ticket",
+        "explicit_denial",
+        "unknown_inactive_auditor_staff",
+        "session_replay",
+        "wrong_logout_csrf",
+        "legacy_proof_mismatch",
+        "student_admin_data_denial",
+        "writer_flag_conflict",
+        "hosted_fixture_bypass",
+        "revocation_false_unavailable"
+      ],
+      "actions": [
+        "Obtain separate explicitly approved staging DB/provisioning/deployment/test/recovery scope; metadata approval cannot authorize it.",
+        "Isolate ingress; verify backup/history/ACL and approved 14 baseline/13 pack mapping; execute separately reviewed migration only on synthetic staging; verify effective exposure and rollback.",
+        "Enroll synthetic staff and no-email teacher/counselor; auth-only first/repeat/logout and 26 negatives; keep all writer holds; separate scoped P0 testing approval before any writer test; verify CSRF/rate/audit and legacy inventory.",
+        "Reconcile actual authoritative identities, credentials, grants, teacher/legacy/provider sessions and external cookie keys; verify recovery and actual ingress isolation."
+      ],
+      "go": "All seven remaining auth gates, five operational gates, two remaining preflight checks and 26 negatives independently accepted; no production authorization.",
+      "noGo": "Unconfirmed revocation, scope leak, unknown migration/ACL, recovery mismatch, writer outside explicit approved scope. Quarantine, deny first, stop.",
+      "authorized": false,
+      "status": "BLOCKED"
+    },
+    {
+      "id": "P3",
+      "title": "Google Sheets and operational integration",
+      "requires": [
+        "P2"
+      ],
+      "auth": [],
+      "operations": [
+        "actual_google_sandbox_oauth_exclusive_editors_and_grid",
+        "real_receiver_retry_reconciliation_and_capacity",
+        "host_scheduler_trigger_deadline_heartbeat_alerts",
+        "privacy_retention_rotation_and_disposal_approval"
+      ],
+      "actions": [
+        "Obtain isolated Google sandbox and scheduler approval; prove OAuth, exclusive editors, exact grid and receiver readback.",
+        "Prove lease/retry/reconciliation, ambiguous remote write recovery, capacity, hosted scheduler deadlines/heartbeat/alerts and secret lifecycle; approve privacy, retention, disposal and rotation."
+      ],
+      "go": "All four integration gates accepted; no raw school payload in evidence; no automatic backfill/slot reuse.",
+      "noGo": "Partial/conflicting readback, unknown outcome, capacity full, unapproved retention or external production coupling. Stop admission; preserve source; no manual ACK.",
+      "authorized": false,
+      "status": "BLOCKED"
+    },
+    {
+      "id": "P4",
+      "title": "Final feature and security release acceptance",
+      "requires": [
+        "P2",
+        "P3"
+      ],
+      "auth": [],
+      "operations": [
+        "legacy_bulk_html_dashboard_backfill_reprojection_decision",
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "writerSurfaces": [
+        "student_master",
+        "academic_profile",
+        "monthly_attitudes",
+        "journal_create",
+        "journal_replace",
+        "counselor_draft_submit",
+        "counselor_legacy_review",
+        "teacher_shared_master",
+        "subject_shared_master",
+        "archive_consumer"
+      ],
+      "archiveTechnical": [
+        "individualStaffIdentity",
+        "liveRevocableStaffSession",
+        "routeLevelStaffAuthorization",
+        "atomicStudentObjectAuthorization",
+        "authorizationBoundToSameArchiveTransaction",
+        "immutableAuditWithRealActor",
+        "narrowlyOwnedDefinerWithReviewedRLS",
+        "removeServiceRoleDirectInsertAndRawRPCInLiveDatabase",
+        "removeGlobalShareSourceTableLock",
+        "coordinateEveryActiveSourceWriter",
+        "sourceDerivedSnapshotAndMetadata",
+        "canonicalDigestAgreementAcrossRuntimes",
+        "fullConcurrencyAndRollbackProof"
+      ],
+      "actions": [
+        "Resolve legacy bulk/HTML/dashboard parity, backfill/reprojection decisions; prove all ten live writer surfaces and thirteen technical archive gates.",
+        "Obtain independent feature-specific go/no-go and staged rollout review. M090 explicitProductionApproval remains P5; do not claim its aggregate gate passed yet."
+      ],
+      "go": "Technical acceptance complete; operational M090/M095 aggregate approvals remain conditional on explicit production approval where their contracts require it. Request P5 approval; no production change.",
+      "noGo": "Any unreviewed writer bypass, archive integrity drift, missing feature parity decision or missing approval. No legacy fallback.",
+      "authorized": false,
+      "status": "BLOCKED"
+    },
+    {
+      "id": "P5",
+      "title": "Production approval and controlled phased cutover",
+      "requires": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "auth": [],
+      "operations": [
+        "production_operator_cutover_and_rollback_approval"
+      ],
+      "archiveApproval": [
+        "explicitProductionApproval"
+      ],
+      "finalOperationalApprovals": [
+        "m095_all_writer_surfaces_live_approved",
+        "m090_all_archive_security_live_approved"
+      ],
+      "actions": [
+        "Obtain distinct production operator/owner/security approval, exact scope, production backup/restore and rollback plan; independently verify all earlier gates including final aggregate M095/M090 approvals before cutover.",
+        "Only under separately authorized production scope: controlled migration/deployment, smoke tests and monitoring, deny-first rollback. Stage feature activation: auth/read-only; then master/academic/teacher; then counselor/archive; then Sheets/scheduler. Each has separate go/no-go and approved scope; keep others off.",
+        "If deferring Sheets or another feature, require a separate reviewed release scope and explicit dependency/hold contract; existing full-release prerequisites are not waived by this roadmap."
+      ],
+      "go": "All required gates and explicit production approval independently accepted; each phase separately authorized, monitored and reversible.",
+      "noGo": "Any missing approval, unknown state, failed smoke or rollback, unexpected writer/session, data integrity or privacy concern. Stop, isolate and use reviewed rollback; no automatic promotion.",
+      "authorized": false,
+      "status": "BLOCKED"
+    }
+  ],
+  "governance": {
+    "approvalRoles": [
+      "ownerOperator",
+      "externalReviewer"
+    ],
+    "maxWindowMinutes": 30,
+    "maxApprovalAgeHours": 24,
+    "maxRevocationCheckAgeSeconds": 120,
+    "allowedOperations": [
+      {
+        "id": "approval_record",
+        "gate": 1,
+        "method": "REVIEW",
+        "source": "external_signed_approval",
+        "resource": "approved_request_record",
+        "facts": [
+          "scope_bound",
+          "owner_operator_authority_verified",
+          "external_reviewer_independent",
+          "window_current",
+          "revocation_checked",
+          "read_only_capability",
+          "explicit_production_exclusion",
+          "synthetic_only_attested"
+        ]
+      },
+      {
+        "id": "project_identity",
+        "gate": 2,
+        "method": "REVIEW",
+        "source": "redacted_control_plane_summary",
+        "resource": "exact_staging_project_identity",
+        "facts": [
+          "project_ref_match",
+          "organization_id_match",
+          "not_production",
+          "project_status_reviewed"
+        ]
+      },
+      {
+        "id": "project_isolation",
+        "gate": 2,
+        "method": "REVIEW",
+        "source": "redacted_control_plane_summary",
+        "resource": "staging_isolation_attestation",
+        "facts": [
+          "synthetic_only_attested",
+          "no_replica",
+          "no_production_connections",
+          "no_external_production_integrations"
+        ]
+      },
+      {
+        "id": "preview_identity",
+        "gate": 3,
+        "method": "REVIEW",
+        "source": "redacted_control_plane_summary",
+        "resource": "exact_preview_deployment_identity",
+        "facts": [
+          "team_id_match",
+          "project_id_match",
+          "origin_exact",
+          "branch_match",
+          "candidate_sha_match",
+          "preview_not_production"
+        ]
+      },
+      {
+        "id": "preview_isolation",
+        "gate": 3,
+        "method": "REVIEW",
+        "source": "redacted_control_plane_summary",
+        "resource": "preview_ingress_and_history",
+        "facts": [
+          "access_protected",
+          "no_production_alias",
+          "old_deployments_isolated",
+          "no_unapproved_ingress"
+        ]
+      },
+      {
+        "id": "oauth_settings",
+        "gate": 4,
+        "method": "REVIEW",
+        "source": "redacted_control_plane_summary",
+        "resource": "oauth_registration_summary",
+        "facts": [
+          "oauth_enabled_reviewed",
+          "public_client",
+          "token_auth_none",
+          "exact_single_callback",
+          "consent_path_match",
+          "scope_openid",
+          "restricted_signup",
+          "dynamic_registration_off"
+        ]
+      },
+      {
+        "id": "oidc_discovery",
+        "gate": 5,
+        "method": "GET",
+        "source": "public_exact_provider_metadata",
+        "resource": "https://jbalmcdlclnipljkurpe.supabase.co/auth/v1/.well-known/openid-configuration",
+        "facts": [
+          "issuer_exact",
+          "authorization_endpoint_exact",
+          "token_endpoint_exact",
+          "jwks_uri_exact",
+          "rs256_supported"
+        ]
+      },
+      {
+        "id": "oauth_discovery",
+        "gate": 5,
+        "method": "GET",
+        "source": "public_exact_provider_metadata",
+        "resource": "https://jbalmcdlclnipljkurpe.supabase.co/.well-known/oauth-authorization-server/auth/v1",
+        "facts": [
+          "issuer_exact",
+          "authorization_endpoint_exact",
+          "token_endpoint_exact",
+          "public_client_supported",
+          "pkce_s256_supported"
+        ]
+      },
+      {
+        "id": "public_jwks",
+        "gate": 5,
+        "method": "GET",
+        "source": "public_exact_provider_metadata",
+        "resource": "https://jbalmcdlclnipljkurpe.supabase.co/auth/v1/.well-known/jwks.json",
+        "facts": [
+          "public_keys_only",
+          "rs256_key_available",
+          "kid_unique",
+          "public_fingerprints_reviewed"
+        ]
+      },
+      {
+        "id": "signing_rotation",
+        "gate": 5,
+        "method": "REVIEW",
+        "source": "redacted_control_plane_summary",
+        "resource": "active_signing_and_rotation",
+        "facts": [
+          "active_rs256",
+          "active_kid_match",
+          "pin_overlap_reviewed",
+          "cache_rotation_reviewed"
+        ]
+      },
+      {
+        "id": "environment_alignment",
+        "gate": 6,
+        "method": "REVIEW",
+        "source": "redacted_control_plane_summary",
+        "resource": "preview_environment_alignment",
+        "facts": [
+          "provider_origin_match",
+          "app_origin_match",
+          "issuer_endpoints_match",
+          "client_id_match",
+          "public_browser_bindings_match",
+          "runtime_vite_bindings_present",
+          "secrets_server_only",
+          "secrets_staging_bound",
+          "secret_presence_reviewed",
+          "browser_secret_absent",
+          "writer_flags_unset",
+          "current_flags_reviewed_no_changes"
+        ]
+      }
+    ],
+    "excludedGates": [
+      "synthetic_admin_provisioning_and_directory_mapping",
+      "baseline_and_candidate_db_readiness",
+      "api_role_acl_rls_and_exposure",
+      "auth_only_landing_and_writer_isolation",
+      "hosted_real_login_repeat_and_negative_acceptance",
+      "teacher_counselor_staging_regression",
+      "rollback_recovery_and_operator_review"
+    ],
+    "actualAuthorityVerified": false,
+    "independentReviewerVerified": false,
+    "readCapabilityVerified": false
+  },
+  "limitations": [
+    "R1 synthetic fixed-scope checkpoint and CI-local HMAC do not establish authoritative production completeness",
+    "Changed credential accounts disabled; actual credential delivery and reprovisioning unverified",
+    "Teacher session invalidation proven only for synthetic DB fixtures",
+    "Provider tokens, legacy sessions, in-flight callbacks and external cookie keys unverified",
+    "Actual hosted ingress, PITR/RPO/RTO, and external Sheet reconciliation unverified",
+    "Independent reviewer and actual authority/read capability unverified"
+  ],
+  "hostedChecksVerified": 0,
+  "hostedChecksTotal": 13,
+  "hostedOperationsExecuted": 0,
+  "hostedAccessAuthorized": false,
+  "hostedEvidenceEligible": false,
+  "gatePromotionAllowed": false,
+  "flags": {
+    "stagingReady": false,
+    "productionReady": false,
+    "activateWriters": false,
+    "approvedHostedDeployment": false,
+    "hostedConfigurationChanged": false
+  }
+}

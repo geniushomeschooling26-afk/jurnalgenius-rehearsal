@@ -1,0 +1,41 @@
+name: M-144C-R1 final evidence and production roadmap
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths:
+      - .github/workflows/m144c-r1-final-release-roadmap.yml
+      - docs/counselor-reports/m144c-r1-production-release-roadmap.md
+      - scripts/m144c-r1-final-release-roadmap.mjs
+      - tests/fixtures/m144c-r1-final-release-roadmap.json
+      - tests/hosted-auth/m144c-r1-final-release-roadmap.test.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  closure:
+    if: github.repository == 'geniushomeschooling26-afk/jurnalgenius-rehearsal' && github.ref == 'refs/heads/feat/counselor-report-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Source-only closure and production denial
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          for v in SUPABASE_URL SUPABASE_SECRET_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD DATABASE_URL VERCEL_TOKEN VERCEL_ENV; do
+            test -z "${!v:-}" || exit 1
+          done
+          node --test tests/hosted-auth/m144c-r1-final-release-roadmap.test.mjs
+          node scripts/m144c-r1-final-release-roadmap.mjs
+          set +e
+          node scripts/m144c-r1-final-release-roadmap.mjs --require-authorized
+          code=$?
+          set -e
+          test "$code" = 2
+          test -z "$(git status --porcelain)"
+          echo M144C_R1_FINAL_EVIDENCE_ROADMAP_PASS_HOSTED_BLOCKED
