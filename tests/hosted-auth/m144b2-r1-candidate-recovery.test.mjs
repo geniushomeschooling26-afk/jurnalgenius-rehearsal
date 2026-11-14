@@ -56,3 +56,5 @@ test('extension owner mismatch remains substantive',()=>{
  assert.ok(s.includes('M144B2_R1_EXTENSION_OWNER_RESTORE_PASS'));
  assert.ok(s.includes('--use-list=/tmp/jg-restore.toc'));
 });
+
+test('recovery runner has exactly one complete execution and no trailing generated fragment',()=>{const s=read('scripts/m144b2-r1-candidate-recovery.sh');for(const marker of ['echo M144B2_R1_EXTENSION_OWNER_RESTORE_PASS','echo M144B2_R1_CANDIDATE_RESTORE_EXACT_STATE_PASS','echo M144B2_R1_RESTORE_CONFLICT_ATOMIC_ROLLBACK_PASS','echo M144B2_R1_FINAL_CANDIDATE_RECOVERY_PASS_HOSTED_BLOCKED'])assert.equal(s.split(marker).length,2,marker);assert.ok(s.endsWith('echo M144B2_R1_FINAL_CANDIDATE_RECOVERY_PASS_HOSTED_BLOCKED\n'));});
