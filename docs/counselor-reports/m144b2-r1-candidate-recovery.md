@@ -21,3 +21,6 @@ Run 43563950117/job 132353563315 passed 9/9 contracts and all schema, roles and 
 Run 43564258553/job 132354514037 caught a shell generation quoting/truncation defect in the exact TOC entry selection before any disposable database execution. Repair literal shell lines; retain the syntax test and all restore acceptance checks.
 
 Run 43564349114/job 132354788283 caught duplicate generated tail at line 109 after the final marker. Remove the entire duplicate tail, assert exactly one complete execution and final marker at EOF. No runner quota or timeout error occurred.
+
+## Native process crash correction
+Run 43564979719/job 132356726729 passed 12/12 source contracts, dependency/replay rollback and actual extension ownership restore. A Node process aborted with double free or corruption and exit 134 while reading schema dump from a pipeline; downstream abort caused broken pipe in sed/pg_dump. Exact native root cause not established. Avoid live pipe reads for both normalizers: finish dump and catalog output in private temporary files, then read complete regular files. Preserve every comparison and fail on any command error; no retry or skipped acceptance. Add CLI file-boundary regression. Use Node 22 LTS for this dedicated workflow to avoid relying on the Node 24 native execution path; historical contracts remain unchanged and tested on this compatible version.

@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '22'
       - name: Historical S4F closure exact SHA
         run: |
           git worktree add --detach "$RUNNER_TEMP/s4f-closure" f0222ce9df668818ca93b56d93f6f74eb5886f60

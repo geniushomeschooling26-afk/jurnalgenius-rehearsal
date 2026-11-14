@@ -58,3 +58,12 @@ test('extension owner mismatch remains substantive',()=>{
 });
 
 test('recovery runner has exactly one complete execution and no trailing generated fragment',()=>{const s=read('scripts/m144b2-r1-candidate-recovery.sh');for(const marker of ['echo M144B2_R1_EXTENSION_OWNER_RESTORE_PASS','echo M144B2_R1_CANDIDATE_RESTORE_EXACT_STATE_PASS','echo M144B2_R1_RESTORE_CONFLICT_ATOMIC_ROLLBACK_PASS','echo M144B2_R1_FINAL_CANDIDATE_RECOVERY_PASS_HOSTED_BLOCKED'])assert.equal(s.split(marker).length,2,marker);assert.ok(s.endsWith('echo M144B2_R1_FINAL_CANDIDATE_RECOVERY_PASS_HOSTED_BLOCKED\n'));});
+
+test('normalization CLI uses completed regular files, not live pipe stdin',()=>{
+ const s=read('scripts/m144b2-r1-candidate-recovery.sh');
+ assert.ok(s.includes('--normalize-schema "$tmp/schema.input"'));
+ assert.ok(s.includes('--normalize-catalog "$tmp/catalog.input"'));
+ assert.doesNotMatch(s,/\|\s*node scripts\/m144b2-r1-dependency-audit\.mjs --normalize/);
+ const actual=execFileSync(process.execPath,['scripts/m144b2-r1-dependency-audit.mjs','--normalize-schema','tests/m144b2-r1-restored-lifecycle.sql'],{encoding:'utf8'});
+ assert.equal(actual,normalizeSchemaDump(read('tests/m144b2-r1-restored-lifecycle.sql')));
+});
