@@ -1,0 +1,44 @@
+name: M-144A4-S4F final disposable evidence closure
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths:
+      - .github/workflows/m144a4-s4f-evidence-closure.yml
+      - docs/counselor-reports/m144a4-s4f-final-evidence.md
+      - scripts/m144a4-s4f-evidence-closure.mjs
+      - tests/fixtures/m144a4-s4f-final-evidence.json
+      - tests/hosted-auth/m144a4-s4f-evidence-closure.test.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  closure:
+    if: github.repository == 'geniushomeschooling26-afk/jurnalgenius-rehearsal' && github.ref == 'refs/heads/feat/counselor-report-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact source scope and absent hosted credentials
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          for v in SUPABASE_URL SUPABASE_SECRET_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_ACCESS_TOKEN DATABASE_URL VERCEL_TOKEN VERCEL_ENV; do
+            test -z "${!v:-}" || exit 1
+          done
+      - name: Immutable closure and negative contracts
+        run: |
+          node --test tests/hosted-auth/m144a4-s4f-evidence-closure.test.mjs
+          node scripts/m144a4-s4f-evidence-closure.mjs
+          set +e
+          node scripts/m144a4-s4f-evidence-closure.mjs --require-authorized
+          code=$?
+          set -e
+          test "$code" = 2
+          test -z "$(git status --porcelain)"
+          echo M144A4_S4F_FINAL_DISPOSABLE_EVIDENCE_CLOSURE_PASS_HOSTED_BLOCKED

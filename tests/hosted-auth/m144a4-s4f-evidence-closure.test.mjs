@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {validateEvidence,verifySource} from '../../scripts/m144a4-s4f-evidence-closure.mjs';
+const fixture=()=>JSON.parse(readFileSync(new URL('../../tests/fixtures/m144a4-s4f-final-evidence.json',import.meta.url),'utf8'));
+test('exact final closure and 36 protected objects',()=>{const r=verifySource();assert.equal(r.runs,4);assert.equal(r.protectedObjects,36);assert.equal(r.hostedChecksVerified,0);assert.equal(r.hostedChecksTotal,13);assert.equal(r.hostedAccessAuthorized,false);assert.equal(r.productionReady,false);assert.equal(r.activateWriters,false);});
+test('verified immutable run counts and SHA bindings',()=>{const v=fixture();assert.deepEqual(v.runs.map(r=>[r.tests,r.historicalTests]),[[28,5],[78,28],[54,78],[66,54]]);assert.equal(validateEvidence(v).gatePromotionAllowed,false);});
+for(const [name,mutate] of [['wrong run',v=>v.runs[3].run=1],['wrong job',v=>v.runs[3].job=1],['failed run',v=>v.runs[3].conclusion='failure'],['wrong tested tree',v=>v.runs[0].tree='0'.repeat(40)],['wrong count',v=>v.runs[3].tests=65],['rerun substitution',v=>v.runs[3].attempt=2],['missing marker',v=>delete v.runs[3].marker],['missing historical run',v=>v.runs.shift()],['hosted gate promotion',v=>v.hostedChecksVerified=1],['authorization',v=>v.hostedAccessAuthorized=true],['writer',v=>v.flags.activateWriters=true],['production',v=>v.flags.productionReady=true],['protected object change',v=>v.protectedObjects.server='0'.repeat(40)]])test('reject '+name,()=>{const v=fixture();mutate(v);assert.throws(()=>validateEvidence(v),/M144A4_S4F_CLOSURE_/);});
