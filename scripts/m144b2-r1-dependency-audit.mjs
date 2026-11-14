@@ -46,11 +46,21 @@ export function normalizeSchemaDump(input){
   return types.size===1?lines.sort().join('\n')+'\n':block;
  });
 }
+// PostgreSQL ACL arrays are unordered sets of grantor/grantee/privilege tuples.
+// Keep every item, including duplicate items and grant options. Unrecognized syntax remains byte-exact.
+function canonicalAcl(value){
+ if(typeof value!=='string'||!/^\{(?:[a-z_0-9]*=[a-zA-Z*]+\/[a-z_0-9]+)(?:,[a-z_0-9]*=[a-zA-Z*]+\/[a-z_0-9]+)*\}$/.test(value))return value;
+ return '{'+value.slice(1,-1).split(',').sort().join(',')+'}';
+}
 export function normalizeCatalog(input){
  const v=JSON.parse(input);
- for(const x of v.default_acl??[]){
-  if(x.owner==='supabase_admin'&&x.schema==='public'&&['r','f','S'].includes(x.type)&&typeof x.acl==='string'&&/^\{(?:[a-z_]+=[a-zA-Z*]+\/supabase_admin)(?:,[a-z_]+=[a-zA-Z*]+\/supabase_admin)*\}$/.test(x.acl)){
-   x.acl='{'+x.acl.slice(1,-1).split(',').sort().join(',')+'}';
+ for(const group of ['tables','functions','default_acl'])for(const x of v[group]??[])x.acl=canonicalAcl(x.acl);
+ for(const x of v.constraints??[]){
+  for(const [name,col,max,pattern] of checks){
+   if(x.name!==name||!['staff_identities','m045_oidc_attempts'].includes(x.table))continue;
+   const a="(length("+col+") >= 12)",b="(length("+col+") <= "+max+")",z="("+col+" ~ '"+pattern+"'::text)";
+   const nested="CHECK ((("+a+" AND "+b+") AND "+z+"))",flat="CHECK (("+a+" AND "+b+" AND "+z+"))";
+   if(x.definition===nested)x.definition=flat;
   }
  }
  return JSON.stringify(v)+'\n';

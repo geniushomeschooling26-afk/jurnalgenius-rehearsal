@@ -23,3 +23,18 @@ test('default ACL order only, never grant removal or privilege drift',()=>{
  y.default_acl[0].acl='{anon=r/supabase_admin,postgres=arwdDxt/supabase_admin}';
  assert.notEqual(normalizeCatalog(JSON.stringify(x)),normalizeCatalog(JSON.stringify(y)));
 });
+
+test('catalog canonicalization preserves grantor, grant option, PUBLIC and duplicate entries',()=>{
+ const a={tables:[{table:'t',acl:'{=r/postgres,service_role=r*/postgres,anon=r/postgres}'}],functions:[],default_acl:[]};
+ const b=structuredClone(a);b.tables[0].acl='{anon=r/postgres,=r/postgres,service_role=r*/postgres}';
+ assert.equal(normalizeCatalog(JSON.stringify(a)),normalizeCatalog(JSON.stringify(b)));
+ for(const acl of ['{anon=r/postgres,=r/postgres,service_role=r/postgres}','{anon=r/postgres,=r/postgres,service_role=r*/anon}','{anon=r/postgres,service_role=r*/postgres}','{anon=r/postgres,anon=r/postgres,=r/postgres,service_role=r*/postgres}']){
+  b.tables[0].acl=acl;assert.notEqual(normalizeCatalog(JSON.stringify(a)),normalizeCatalog(JSON.stringify(b)));
+ }
+});
+test('public constraint catalog normalizes only exact equivalent CHECK expression',()=>{
+ const a={constraints:[{table:'m045_oidc_attempts',name:'m045_oidc_attempts_issuer_check',definition:"CHECK ((((length(issuer) >= 12) AND (length(issuer) <= 512)) AND (issuer ~ '^https://'::text)))",validated:true}]};
+ const b=structuredClone(a);b.constraints[0].definition="CHECK (((length(issuer) >= 12) AND (length(issuer) <= 512) AND (issuer ~ '^https://'::text)))";
+ assert.equal(normalizeCatalog(JSON.stringify(a)),normalizeCatalog(JSON.stringify(b)));
+ b.constraints[0].validated=false;assert.notEqual(normalizeCatalog(JSON.stringify(a)),normalizeCatalog(JSON.stringify(b)));
+});
