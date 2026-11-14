@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {validateEvidence,validatePlan,verifySource} from '../../scripts/m144a4-s3-evidence-closure.mjs';
 const load=p=>JSON.parse(readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
 const e=()=>load('tests/fixtures/m144a4-s3-final-evidence.json'),p=()=>load('tests/fixtures/m144a4-s3-hosted-acceptance.json');
-test('exact evidence, immutable objects, additions-only and blocked hosted plan',()=>{assert.equal(validateEvidence(e()),true);assert.equal(validatePlan(p()),true);const r=verifySource();assert.equal(r.hostedChecksVerified,0);assert.equal(r.jobs,9);assert.equal(r.productionReady,false);assert.equal(r.activateWriters,false);});
+test('exact evidence, immutable objects, reviewed historical workflow routing and blocked hosted plan',()=>{assert.equal(validateEvidence(e()),true);assert.equal(validatePlan(p()),true);const r=verifySource();assert.equal(r.hostedChecksVerified,0);assert.equal(r.jobs,9);assert.equal(r.historicalWorkflowRoutingChanges,1);assert.equal(r.productionReady,false);assert.equal(r.activateWriters,false);});
 for(const [name,mutate] of [
  ['wrong SHA',x=>x.testedCommit='0'.repeat(40)],['wrong run SHA',x=>x.runs[0].sha='0'.repeat(40)],['failed job',x=>x.runs[0].jobs[0].conclusion='failure'],['wrong attempt',x=>x.runs[0].attempt=2],['missing job',x=>x.runs[3].jobs.pop()],['duplicate job',x=>x.runs[1].jobs[0].id=x.runs[0].jobs[0].id],['missing marker',x=>x.markers.realAuth.pop()],['changed protected blob',x=>x.s2SuccessorBlob='0'.repeat(40)],['release approval',x=>x.flags.productionReady=true]
 ])test('reject evidence: '+name,()=>{const x=e();mutate(x);assert.throws(()=>validateEvidence(x),/M144A4_S3_/);});

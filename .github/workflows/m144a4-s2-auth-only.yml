@@ -1,31 +1,9 @@
-name: M-144A4-S2 auth-only successor contracts
+name: M-144A4-S2 historical auth-only successor contracts
 on:
   push:
     branches: [feat/counselor-report-foundation]
     paths:
       - .github/workflows/m144a4-s2-auth-only.yml
-      - scripts/m144a4-s2-successor.mjs
-      - tests/m144a4-s2-auth-only.test.mjs
-      - .github/workflows/m144a4-hosted-auth-readiness.yml
-      - server/**
-      - src/**
-      - db/**
-      - supabase/**
-      - package.json
-      - package-lock.json
-      - vercel.json
-      - scripts/m144a*
-      - scripts/m139-dependency-security.mjs
-      - tests/fixtures/m144a*
-      - tests/fixtures/m138-auth-test-controls.sql
-      - tests/m117*
-      - tests/m118*
-      - tests/m119*
-      - tests/m120*
-      - tests/m131*
-      - tests/m133*
-      - tests/m138*
-      - tests/m144a3*
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: f47ec589dcbd85106fc1ee706098890271e1cc00
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -44,7 +23,7 @@ jobs:
           node-version: '24'
       - name: Confirm exact source and no hosted credentials
         run: |
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "f47ec589dcbd85106fc1ee706098890271e1cc00"
           test -z "$(git status --porcelain)"
           for v in SUPABASE_URL SUPABASE_SECRET_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_ACCESS_TOKEN DATABASE_URL VERCEL_TOKEN VERCEL_ENV; do
             test -z "${!v:-}" || exit 1
