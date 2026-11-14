@@ -1,0 +1,41 @@
+name: M-144B3 final database evidence closure
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths:
+      - .github/workflows/m144b3-final-database-evidence.yml
+      - docs/counselor-reports/m144b3-final-database-evidence.md
+      - scripts/m144b3-final-database-evidence.mjs
+      - tests/fixtures/m144b3-final-database-evidence.json
+      - tests/hosted-auth/m144b3-final-database-evidence.test.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  closure:
+    if: github.repository == 'geniushomeschooling26-afk/jurnalgenius-rehearsal' && github.ref == 'refs/heads/feat/counselor-report-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Immutable database evidence and denial
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          for v in SUPABASE_URL SUPABASE_SECRET_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_ACCESS_TOKEN DATABASE_URL VERCEL_TOKEN VERCEL_ENV; do
+            test -z "${!v:-}" || exit 1
+          done
+          node --test tests/hosted-auth/m144b3-final-database-evidence.test.mjs
+          node scripts/m144b3-final-database-evidence.mjs
+          set +e
+          node scripts/m144b3-final-database-evidence.mjs --require-authorized
+          code=$?
+          set -e
+          test "$code" = 2
+          test -z "$(git status --porcelain)"
+          echo M144B3_FINAL_DATABASE_EVIDENCE_CLOSURE_PASS_HOSTED_BLOCKED

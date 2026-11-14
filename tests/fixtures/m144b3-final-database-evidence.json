@@ -1,0 +1,205 @@
+{
+  "milestone": "M-144B3-DATABASE-EVIDENCE-CLOSURE",
+  "decision": "FINAL_PASS_DISPOSABLE_ONLY_HOSTED_BLOCKED",
+  "testedCandidate": "e3daf48fb90b45ed3d5f92afd9d11562104fd6a7",
+  "testedTree": "c2843bc8a6b9682aeda35e2fc61ccdec7cbd5ece",
+  "runtimeCandidate": "f47ec589dcbd85106fc1ee706098890271e1cc00",
+  "metadataClosure": "f0222ce9df668818ca93b56d93f6f74eb5886f60",
+  "runs": [
+    {
+      "milestone": "M-144B1",
+      "sha": "f47ec589dcbd85106fc1ee706098890271e1cc00",
+      "tree": "c9394da3010a8acd72daceeccef06f92052b673c",
+      "run": 43552320143,
+      "jobs": [
+        {
+          "id": 132317333030,
+          "markers": [
+            "M-144B1 PG17 catalog PASS",
+            "M-143D1 actual clean PostgREST and renderer transport PASS",
+            "M-143A/B/C1/C2 PASS: fresh baseline, populated upgrade, real late rollback, guarded lifecycle and history preservation; PARTIAL PACK ONLY"
+          ],
+          "name": "M-143/M-144B1 Clean PostgreSQL/PostgREST + browser + concurrency (pg17)",
+          "conclusion": "success"
+        },
+        {
+          "id": 132317333036,
+          "markers": [
+            "M-143E3C4A catalog PASS",
+            "M-143D1 actual clean PostgREST and renderer transport PASS",
+            "M-143A/B/C1/C2 PASS: fresh baseline, populated upgrade, real late rollback, guarded lifecycle and history preservation; PARTIAL PACK ONLY"
+          ],
+          "name": "M-143/M-144B1 Clean PostgreSQL/PostgREST + browser + concurrency (pg16)",
+          "conclusion": "success"
+        }
+      ],
+      "conclusion": "success",
+      "attempt": 1
+    },
+    {
+      "milestone": "M-144B2",
+      "sha": "f47ec589dcbd85106fc1ee706098890271e1cc00",
+      "tree": "c9394da3010a8acd72daceeccef06f92052b673c",
+      "run": 43552320143,
+      "jobs": [
+        {
+          "id": 132317332952,
+          "markers": [
+            "M-144B2 custom backup archive SHA-256 and TOC PASS",
+            "M-144B2 corrupted backup rejected before restore PASS",
+            "M-144B2 recover exact schema, role/ACL/RLS, constraints/functions, 12-table row checksum PASS",
+            "M-144B2 FINAL PASS DISPOSABLE: baseline backup, independent restore, committed-candidate recovery, exact history/schema/ACL/data, source preserved"
+          ],
+          "name": "M-144B2 PG17 synthetic backup/restore and post-commit recovery",
+          "conclusion": "success"
+        }
+      ],
+      "conclusion": "success",
+      "attempt": 1
+    },
+    {
+      "milestone": "M-144B2-R1",
+      "sha": "7ffb6321f0d4f5a4bacad663bd2c61f40c86832d",
+      "tree": "198ba966b5e32bf6479430cf9e8b3d00c48bed3a",
+      "run": 43565185429,
+      "tests": 13,
+      "historicalTests": 15,
+      "jobs": [
+        {
+          "id": 132357355771,
+          "markers": [
+            "M144B2_R1_MISSING_DEPENDENCY_ROLLBACK_PASS",
+            "M144B2_R1_NONIDEMPOTENT_REPLAY_ROLLBACK_PASS",
+            "M144B2_R1_EXTENSION_OWNER_RESTORE_PASS",
+            "M144B2_R1_RESTORED_SESSION_GRANT_WRITER_ACL_PASS",
+            "M144B2_R1_CANDIDATE_RESTORE_EXACT_STATE_PASS",
+            "M144B2_R1_RESTORE_CONFLICT_ATOMIC_ROLLBACK_PASS",
+            "M144B2_R1_FINAL_CANDIDATE_RECOVERY_PASS_HOSTED_BLOCKED",
+            "M144B2_R1_DISPOSABLE_CLEANUP_PASS"
+          ],
+          "name": "candidate-recovery",
+          "conclusion": "success"
+        }
+      ],
+      "conclusion": "success",
+      "attempt": 1
+    },
+    {
+      "milestone": "M-144B3",
+      "sha": "e3daf48fb90b45ed3d5f92afd9d11562104fd6a7",
+      "tree": "c2843bc8a6b9682aeda35e2fc61ccdec7cbd5ece",
+      "run": 43568306629,
+      "tests": 11,
+      "historicalTests": 13,
+      "jobs": [
+        {
+          "id": 132366907833,
+          "markers": [
+            "M144B3_POST_BACKUP_REVOCATION_PASS",
+            "M144B3_RESTORED_STALE_STATE_HAZARD_REPRODUCED_ISOLATED",
+            "M144B3_BARRIER_FAILURE_ROLLBACK_QUARANTINE_PASS",
+            "M144B3_OLD_DENIED_FRESH_CONTRACTS_PASS",
+            "M144B3_FINAL_RECOVERY_SAFETY_PASS_HOSTED_BLOCKED",
+            "M144B3_DISPOSABLE_CLEANUP_PASS"
+          ],
+          "name": "recovery-safety",
+          "conclusion": "success"
+        }
+      ],
+      "conclusion": "success",
+      "attempt": 1
+    }
+  ],
+  "protectedObjects": {
+    "server": "93bd7baf00ef9edb105b4d5509598303d53e7f51",
+    "src": "8c29f6525cc3d32873de56159fe55628b818a5dc",
+    "db": "c00fc2cd05538c70b012fefa94d61cfa999a6453",
+    "supabase": "c3681e4a1ed8b477c2538f0bd7d6cb7e0b2ca0d9",
+    "package.json": "24f70d64ea608ad4863e625e2e6d18fdcac583ef",
+    "package-lock.json": "20d599cb8de9b8be55e4a9d395e8a3c66e656d37",
+    "vercel.json": "275405097757ae220f3a3bbed8d2d110cda30883",
+    "scripts/m144a4-s4c-offline-metadata.mjs": "87c3868b32fe1d9e2c64b4340fd3af15128ab02c",
+    "tests/hosted-auth/m144a4-s4c-offline-metadata.test.mjs": "53578afdd546405a40d1d4eb476dee2e7bccf91a",
+    ".github/workflows/m144a4-s4c-offline-metadata.yml": "62bd31282fceaf8d56ac7ecd7fc799c0f127b7c7",
+    "docs/counselor-reports/m144a4-s4c-offline-metadata.md": "654833e60d00e2079a9b849b228f72a07881184f",
+    "scripts/m144a4-s4a-r1-governance-gate.mjs": "abf28ddfc1540f0a337f3788be53c80341be5925",
+    "tests/fixtures/m144a4-s4a-r1-governance-policy.json": "83132cdb31487da0be51de60c7e3b95bc960372e",
+    "tests/fixtures/m144a4-s4a-r1-authorization-request.json": "44a7dc59c5cfd31c09e0a64a3ef50002a297a8c9",
+    "tests/fixtures/m144a4-s3-hosted-acceptance.json": "1d94ca8a86764915e9a1a4a251baedaa98123ee5",
+    "tests/fixtures/m144a4-s3-final-evidence.json": "fabc44b5f2b5df605604406c856d52e8b29d2b04",
+    "tests/fixtures/m144a4-s4b-r1-pending-request.json": "44a7dc59c5cfd31c09e0a64a3ef50002a297a8c9",
+    "tests/fixtures/m144a4-s4b-r1-evidence-collection.json": "00c71a2a3622197fb78c4df60b23913c163c0046",
+    "tests/fixtures/m095-source-writer-cutover-gates.json": "15de7610e26a6cff4f845f16bb4a5c0b9f48abc0",
+    "tests/fixtures/m090-archive-security-release-gates.json": "952c5943f4e4860dc530d15d7a9758bb79d8038f",
+    "tests/fixtures/m144a3s3f-image-lock.json": "f490f6b51538ade5bbe53f878939a469e9d9b8ab",
+    "scripts/m144a4-s4d-adversarial-metadata.mjs": "8b04026702e29af5fd6ae7386e4674c9367a632c",
+    "tests/hosted-auth/m144a4-s4d-adversarial-metadata.test.mjs": "7234cb77af2541badf9201f986022eb7af211934",
+    "docs/counselor-reports/m144a4-s4d-adversarial-metadata.md": "2c27b41ad1df479576c868d1a6699fa4e34577cf",
+    ".github/workflows/m144a4-s4d-adversarial-metadata.yml": "b69523fc2679423775cd6ff2d076b1e8cf2e6fba",
+    "tests/fixtures/m144a4-s4d-offline-contract.json": "18122404dd92a5a92bed8d8de3de15ae8100314c",
+    "scripts/m144a4-s4e-disposable-transport.mjs": "6954ceb7558e50c7e6e1c3c9f3d6531b2b67842c",
+    "tests/hosted-auth/m144a4-s4e-disposable-transport.test.mjs": "19b620b859bccdb38853c9f1cf38650978c10da5",
+    "docs/counselor-reports/m144a4-s4e-disposable-transport.md": "8cccb694fb61383132c6ecd1745ed4e60080c218",
+    ".github/workflows/m144a4-s4e-disposable-transport.yml": "26e486a99feea57e96253e296dd2463f41128bc6",
+    "tests/fixtures/m144a4-s4e-transport-contract.json": "9f8e78424ddfea6e8b1a5b911c11da406e35efcc",
+    "scripts/m144a4-s4f-atomic-transport.mjs": "aba2c83c02fbe3f42130a424a165f0103b9cae5a",
+    "tests/hosted-auth/m144a4-s4f-atomic-transport.test.mjs": "7da2caa5ceeaf73a1ff8312019590c01d2aebd2c",
+    "tests/fixtures/m144a4-s4f-atomic-contract.json": "dde38235f1f1c7c11e55bf4291ad5cba58f2ad20",
+    "docs/counselor-reports/m144a4-s4f-atomic-transport.md": "e3c08c24ff7c27e6c2397cfdfb532d02df59254f",
+    ".github/workflows/m144a4-s4f-atomic-transport.yml": "381ab49ef68285d35a9a3a31c3f1d1df5ecb703b",
+    "db/rehearsal/m144": "78cb75b48f6344c2420db56d15f26251de6dd790",
+    "db/rehearsal/m143": "1655047c109d4ae70af816c7220d4e6c731e241e",
+    "supabase/migrations": "802c965bb3fe159e5a04b644a261389d1cd5b212",
+    "scripts/m144b2-backup-restore.sh": "db4c0f36965eebeefc73689ec8279713e124a2b4",
+    "scripts/m144b2-backup-restore.mjs": "5c064e7b81bfca884977a82b538a4a614449a4ca",
+    "tests/m144b2-backup-catalog.sql": "af6e5970b976f41a0eacc425e4ed5072348412b7",
+    "tests/m144b2-recovery-seed.sql": "c5938c86a8354f9970f1446c1f2449e5fc3b0219",
+    "tests/m144b1-pg17-platform.sql": "3fc1641be60f4e53b2f2b1288d9d326522f49c01",
+    "tests/m144b1-pg17-catalog.sql": "35d502cbdcf5e977b415b842bf5344bd3a714558",
+    "tests/m143s-residual-privilege-catalog.sql": "5b89c45cf989e29b148c742276da98352bb39b48",
+    "tests/m144b2-backup-restore.test.mjs": "7a7001b40360d6be080740d5ba38aba32df051b5",
+    "tests/m144b1-pg17-portability.test.mjs": "9832a54592e379ed467e6639c379b4fe956b2239",
+    "scripts/m143-clean-rehearsal.sh": "fd3278f789eb72eb003d4960bfe4f966e696338b",
+    ".github/workflows/m126-disposable-verification.yml": "95c845e715af6ecaca0e50b0028f81135793a2cb",
+    "tests/fixtures/m144a4-s4f-final-evidence.json": "3425368f01c830aefdc7c8202c42e1d6d6798d6f",
+    "scripts/m144a4-s4f-evidence-closure.mjs": "b3515b60fa25c2ee7efe067d83b71905a83a7144",
+    "scripts/m144b2-r1-candidate-recovery.sh": "312f330b01b9c8812663cbfc678f0410416d5bc6",
+    "scripts/m144b2-r1-dependency-audit.mjs": "9e525681ae550bf6f3f40f21cd834da345ba59ac",
+    "tests/fixtures/m144b2-r1-candidate-recovery.json": "7bb493b986e3aee710489169a0bf1bb2654fe8c8",
+    "tests/m144b2-r1-candidate-state.sql": "2dee02563e31f11333dc61a283d0f2eeb70e3178",
+    "tests/m144b2-r1-restored-lifecycle.sql": "882436557ef6a60bdbd862c66c25d3174ca2b037",
+    "tests/hosted-auth/m144b2-r1-candidate-recovery.test.mjs": "479d841ecad7b00e16b1332044432f9afbf5dc5c",
+    "docs/counselor-reports/m144b2-r1-candidate-recovery.md": "610806fe30e697390244ec6352d9528b829e38eb",
+    ".github/workflows/m144b2-r1-candidate-recovery.yml": "6cafb1b7cb2e78b6fe7a9eba76978943f9321b74",
+    ".github/workflows/m144b3-recovery-safety.yml": "e42d7650d8f67a38fffefc1ea4895de1876bffa6",
+    "docs/counselor-reports/m144b3-recovery-safety.md": "3e5671101d584ac749facc8c61eae3b64efcb8c4",
+    "scripts/m144b3-recovery-audit.mjs": "50b468a639e5d6e66680abea146cbe86c97854b4",
+    "scripts/m144b3-recovery-safety.sh": "a90715f8d44c30e60f4acecf21af8a43bc1e84ed",
+    "tests/fixtures/m144b3-recovery-safety.json": "38b8a330e7d3bc0aeae6ad33b40efef03a47fd7a",
+    "tests/hosted-auth/m144b3-recovery-safety.test.mjs": "67e6b6294b8889df8a88aabb5d917b86918c74c5",
+    "tests/m144b3-recovery-barrier.sql": "ed6e8f23f3a5369114baebc03ec78f0a82ae6c98",
+    "tests/m144b3-recovery-fixture.sql": "e5e1e1a97ab2aef58b6f344423fbf0c0e53db4a9",
+    "tests/m144b3-recovery-probes.sql": "ef1918ca9a112e08c97d3814eaef7467b371cf0d"
+  },
+  "hostedChecksVerified": 0,
+  "hostedChecksTotal": 13,
+  "hostedOperationsExecuted": 0,
+  "hostedAccessAuthorized": false,
+  "hostedEvidenceEligible": false,
+  "gatePromotionAllowed": false,
+  "flags": {
+    "stagingReady": false,
+    "productionReady": false,
+    "activateWriters": false,
+    "approvedHostedDeployment": false,
+    "hostedConfigurationChanged": false
+  },
+  "limitations": [
+    "post_backup_identity_password_grant_reconciliation_not_proven",
+    "provider_tokens_refresh_grants_and_inflight_callbacks_not_covered",
+    "external_cookie_keys_not_covered",
+    "legacy_sessions_not_covered",
+    "hosted_pitr_rpo_rto_not_verified",
+    "external_ingress_isolation_and_authorization_required"
+  ]
+}
