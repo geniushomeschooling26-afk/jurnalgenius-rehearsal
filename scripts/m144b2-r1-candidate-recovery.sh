@@ -82,7 +82,13 @@ extension_state(){ root "$1" -c "select e.extname||'|'||e.extversion||'|'||n.nsp
 db "$restored" --single-transaction -c "create schema extensions authorization postgres; create extension pgcrypto with schema extensions version '1.3';"
 [[ "$(extension_state "$restored")" == "$(extension_state "$source")" ]]
 # Exactly one precreated schema entry skipped; all ACLs and other archive entries retained.
-[[ "$(grep -Ec '^[0-9]+; [0-9]+ [0-9]+ SCHEMA - extensions postgres
+[[ "$(grep -Ec '^[0-9]+; [0-9]+ [0-9]+ SCHEMA - extensions postgres$' "$tmp/toc")" == 1 ]]
+sed -E '/^[0-9]+; [0-9]+ [0-9]+ SCHEMA - extensions postgres$/s/^/;/' "$tmp/toc" > "$tmp/restore.toc"
+guard "$restored";docker exec -i "$restored" sh -c 'umask 077; cat > /tmp/jg-restore.toc' < "$tmp/restore.toc"
+(cd "$tmp" && sha256sum --check --status candidate.sha256)
+guard "$restored";docker exec -i "$restored" pg_restore -U m144_fixture_root -d postgres --no-password --exit-on-error --single-transaction --use-list=/tmp/jg-restore.toc < "$tmp/candidate.dump"
+[[ "$(extension_state "$restored")" == "$(extension_state "$source")" ]]
+echo M144B2_R1_EXTENSION_OWNER_RESTORE_PASS
 observe "$restored" restored;compare candidate restored
 catalog "$restored";history "$restored"
 db "$restored" -f - < tests/m144b2-r1-restored-lifecycle.sql
