@@ -6,3 +6,5 @@ for(const [name,change] of [['stale',{now:1120000}],['future',{now:999999}],['fo
 test('wrong trust key',()=>assert.throws(()=>verify(fresh(),ctx,Buffer.alloc(32,8)),/M144C_R1_/));
 test('issuer refuses unexpected scope',()=>assert.throws(()=>issue({...input,sourceState:{...c.policy,staffDisabled:[]}},key),/M144C_R1_/));
 test('shell and transaction boundaries',()=>{execFileSync('bash',['-n','scripts/m144c-r1-reconciliation.sh']);const s=readFileSync('scripts/m144c-r1-reconciliation.sh','utf8');assert.ok(s.includes('--network none'));assert.ok(s.includes('compare restored fault'));assert.ok(s.includes('compare reconciled repeated'));assert.ok(s.includes('M144C_R1_FINAL_RECONCILIATION_PASS_HOSTED_BLOCKED'));});
+
+test('master fixture precedes guarded migration; never open master barrier',()=>{const s=readFileSync('scripts/m144c-r1-reconciliation.sh','utf8'),q=readFileSync('tests/m144c-r1-seed.sql','utf8');assert.ok(s.indexOf('insert into public.teachers')<s.indexOf('cat db/rehearsal/m144/pg17-migration-preamble.sql'));assert.doesNotMatch(q,/insert into public\.teachers/i);assert.doesNotMatch(s,/disable trigger|session_replication_role|writes_open\s*=\s*true/i);});

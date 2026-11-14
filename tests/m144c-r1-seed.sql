@@ -1,6 +1,5 @@
 -- Synthetic credential verifier fixtures only; no real passwords.
 begin;
-insert into public.teachers(id,code,name) values('10000000-0000-4000-8000-000000000191','m144c-r1-t','Synthetic independent teacher');
 insert into m143_teacher_private.accounts(login,teacher_id,password_hash,enabled) values
  ('m144c.changed','10000000-0000-4000-8000-000000000143','scrypt-v1:16384:8:1:'||repeat('A',22)||':'||repeat('B',86),true),
  ('m144c.scope','10000000-0000-4000-8000-000000000191','scrypt-v1:16384:8:1:'||repeat('C',22)||':'||repeat('D',86),true);

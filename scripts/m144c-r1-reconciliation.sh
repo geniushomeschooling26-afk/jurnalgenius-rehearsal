@@ -42,6 +42,8 @@ root "$source" -f - < tests/m144b1-pg17-platform.sql
 ctx "$source";db "$source" -c 'create schema extensions;'
 for p in "${baseline[@]}";do db "$source" -f - < "$p";done
 db "$source" -f - < tests/m143-upgrade-seed.sql
+# Additional synthetic master must exist before candidate master barrier is installed.
+db "$source" -c "insert into public.teachers(id,code,name) values('10000000-0000-4000-8000-000000000191','m144c-r1-t','Synthetic independent teacher');"
 db "$source" -f - < tests/m144b2-recovery-seed.sql
 node scripts/m144b2-backup-restore.mjs --emit-history | db "$source" -f -
 observe "$source" baseline
