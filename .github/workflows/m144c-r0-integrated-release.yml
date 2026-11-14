@@ -1,0 +1,51 @@
+name: M-144C-R0 integrated source-only release readiness
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths:
+      - .github/workflows/m144c-r0-integrated-release.yml
+      - docs/counselor-reports/m144c-r0-integrated-release.md
+      - scripts/m144c-r0-release-audit.mjs
+      - tests/fixtures/m144c-r0-integrated-release.json
+      - tests/hosted-auth/m144c-r0-integrated-release.test.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrated:
+    if: github.repository == 'geniushomeschooling26-afk/jurnalgenius-rehearsal' && github.ref == 'refs/heads/feat/counselor-report-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact scope and absent hosted credentials
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          for v in SUPABASE_URL SUPABASE_SECRET_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD DATABASE_URL VERCEL_TOKEN VERCEL_ENV; do
+            test -z "${!v:-}" || exit 1
+          done
+      - name: Historical closures exact detached source only
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/a" f0222ce9df668818ca93b56d93f6f74eb5886f60
+          (cd "$RUNNER_TEMP/a" && node --test tests/hosted-auth/m144a4-s4f-evidence-closure.test.mjs)
+          git worktree remove "$RUNNER_TEMP/a"
+          git worktree add --detach "$RUNNER_TEMP/b" 464350578b7777f561eb3a741db601a475f3649b
+          (cd "$RUNNER_TEMP/b" && node --test tests/hosted-auth/m144b3-final-database-evidence.test.mjs)
+          git worktree remove "$RUNNER_TEMP/b"
+      - name: Consolidated release evidence and denial
+        run: |
+          node --test tests/hosted-auth/m144c-r0-integrated-release.test.mjs
+          node scripts/m144c-r0-release-audit.mjs
+          set +e
+          node scripts/m144c-r0-release-audit.mjs --require-authorized
+          code=$?
+          set -e
+          test "$code" = 2
+          test -z "$(git status --porcelain)"
+          echo M144C_R0_INTEGRATED_RELEASE_EVIDENCE_PASS_HOSTED_BLOCKED
