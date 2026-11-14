@@ -1,0 +1,360 @@
+{
+  "milestone": "M-144A4-S4A",
+  "scope": "source_only_authorization_package",
+  "decision": "PENDING_EXPLICIT_AUTHORIZATION",
+  "repository": "geniushomeschooling26-afk/jurnalgenius-rehearsal",
+  "branch": "feat/counselor-report-foundation",
+  "runtimeCandidate": "f47ec589dcbd85106fc1ee706098890271e1cc00",
+  "evidenceClosure": "7377acd9d666d401aad1fdec96f7fe2b6ee7433a",
+  "closureTree": "2136cb0605335be2d1934b47bc330deae15ef3eb",
+  "closureRuns": [
+    {
+      "id": 43554235266,
+      "job": 132323344671,
+      "conclusion": "success",
+      "scope": "source_only_closure"
+    },
+    {
+      "id": 43554235299,
+      "job": 132323344999,
+      "conclusion": "success",
+      "scope": "historical_s2"
+    }
+  ],
+  "target": {
+    "stagingRef": "jbalmcdlclnipljkurpe",
+    "productionExcludedRef": "qsrkbfxhlhmwsekwcxkx",
+    "providerOrigin": "https://jbalmcdlclnipljkurpe.supabase.co",
+    "previewOrigin": "https://jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app"
+  },
+  "requiredBindingFields": [
+    "supabaseOrganizationId",
+    "vercelTeamId",
+    "vercelProjectId"
+  ],
+  "approvalRoles": [
+    "owner",
+    "securityReviewer",
+    "stagingOperator"
+  ],
+  "maxWindowMinutes": 60,
+  "maxApprovalAgeHours": 24,
+  "maxRevocationCheckAgeSeconds": 300,
+  "allowedGates": [
+    {
+      "number": 1,
+      "id": "renewed_metadata_only_authorization",
+      "phase": "metadata_only",
+      "verified": false,
+      "evidence": null,
+      "reviewer": "owner/security reviewer/operator",
+      "requiredEvidence": "Fresh signed read-only scope, exact project and window",
+      "stopIf": "Expired or missing approval"
+    },
+    {
+      "number": 2,
+      "id": "target_project_identity_and_isolation",
+      "phase": "metadata_only",
+      "verified": false,
+      "evidence": null,
+      "reviewer": "staging operator",
+      "requiredEvidence": "Project/org, synthetic-only attestation, no replica or external production coupling",
+      "stopIf": "Wrong ref, real data or coupling"
+    },
+    {
+      "number": 3,
+      "id": "exact_preview_origin_and_deployment_isolation",
+      "phase": "metadata_only",
+      "verified": false,
+      "evidence": null,
+      "reviewer": "deployment reviewer",
+      "requiredEvidence": "Exact Preview project/branch/origin, protected ingress, old deployment inventory",
+      "stopIf": "Unverified alias or accessible old deployment"
+    },
+    {
+      "number": 4,
+      "id": "hosted_oauth_registration_and_settings",
+      "phase": "metadata_only",
+      "verified": false,
+      "evidence": null,
+      "reviewer": "auth reviewer",
+      "requiredEvidence": "Public client, exact callback, consent path, restricted signup, dynamic registration off",
+      "stopIf": "Wildcard, confidential client or open signup"
+    },
+    {
+      "number": 5,
+      "id": "discovery_rs256_jwks_and_rotation",
+      "phase": "metadata_only",
+      "verified": false,
+      "evidence": null,
+      "reviewer": "auth reviewer",
+      "requiredEvidence": "Exact discovery, RS256 public kid/fingerprint, key rotation/cache review",
+      "stopIf": "Foreign issuer, wrong algorithm or private key exposure"
+    },
+    {
+      "number": 6,
+      "id": "frontend_server_config_alignment",
+      "phase": "metadata_only",
+      "verified": false,
+      "evidence": null,
+      "reviewer": "deployment reviewer",
+      "requiredEvidence": "Exact env alignment, server runtime VITE public bindings, secret scope/presence only",
+      "stopIf": "Mismatched config or writer flag"
+    }
+  ],
+  "operations": [
+    {
+      "id": "approval_record",
+      "gate": 1,
+      "method": "REVIEW",
+      "source": "external_signed_approval",
+      "resource": "approved_request_record",
+      "facts": [
+        "scope_bound",
+        "named_independent_approvals",
+        "window_current",
+        "revocation_checked",
+        "read_only_capability"
+      ]
+    },
+    {
+      "id": "project_identity",
+      "gate": 2,
+      "method": "REVIEW",
+      "source": "redacted_control_plane_summary",
+      "resource": "exact_staging_project_identity",
+      "facts": [
+        "project_ref_match",
+        "organization_id_match",
+        "not_production",
+        "project_status_reviewed"
+      ]
+    },
+    {
+      "id": "project_isolation",
+      "gate": 2,
+      "method": "REVIEW",
+      "source": "redacted_control_plane_summary",
+      "resource": "staging_isolation_attestation",
+      "facts": [
+        "synthetic_only_attested",
+        "no_replica",
+        "no_production_connections",
+        "no_external_production_integrations"
+      ]
+    },
+    {
+      "id": "preview_identity",
+      "gate": 3,
+      "method": "REVIEW",
+      "source": "redacted_control_plane_summary",
+      "resource": "exact_preview_deployment_identity",
+      "facts": [
+        "team_id_match",
+        "project_id_match",
+        "origin_exact",
+        "branch_match",
+        "candidate_sha_match",
+        "preview_not_production"
+      ]
+    },
+    {
+      "id": "preview_isolation",
+      "gate": 3,
+      "method": "REVIEW",
+      "source": "redacted_control_plane_summary",
+      "resource": "preview_ingress_and_history",
+      "facts": [
+        "access_protected",
+        "no_production_alias",
+        "old_deployments_isolated",
+        "no_unapproved_ingress"
+      ]
+    },
+    {
+      "id": "oauth_settings",
+      "gate": 4,
+      "method": "REVIEW",
+      "source": "redacted_control_plane_summary",
+      "resource": "oauth_registration_summary",
+      "facts": [
+        "oauth_enabled_reviewed",
+        "public_client",
+        "token_auth_none",
+        "exact_single_callback",
+        "consent_path_match",
+        "scope_openid",
+        "restricted_signup",
+        "dynamic_registration_off"
+      ]
+    },
+    {
+      "id": "oidc_discovery",
+      "gate": 5,
+      "method": "GET",
+      "source": "public_exact_provider_metadata",
+      "resource": "https://jbalmcdlclnipljkurpe.supabase.co/auth/v1/.well-known/openid-configuration",
+      "facts": [
+        "issuer_exact",
+        "authorization_endpoint_exact",
+        "token_endpoint_exact",
+        "jwks_uri_exact",
+        "rs256_supported"
+      ]
+    },
+    {
+      "id": "oauth_discovery",
+      "gate": 5,
+      "method": "GET",
+      "source": "public_exact_provider_metadata",
+      "resource": "https://jbalmcdlclnipljkurpe.supabase.co/.well-known/oauth-authorization-server/auth/v1",
+      "facts": [
+        "issuer_exact",
+        "authorization_endpoint_exact",
+        "token_endpoint_exact",
+        "public_client_supported",
+        "pkce_s256_supported"
+      ]
+    },
+    {
+      "id": "public_jwks",
+      "gate": 5,
+      "method": "GET",
+      "source": "public_exact_provider_metadata",
+      "resource": "https://jbalmcdlclnipljkurpe.supabase.co/auth/v1/.well-known/jwks.json",
+      "facts": [
+        "public_keys_only",
+        "rs256_key_available",
+        "kid_unique",
+        "public_fingerprints_reviewed"
+      ]
+    },
+    {
+      "id": "signing_rotation",
+      "gate": 5,
+      "method": "REVIEW",
+      "source": "redacted_control_plane_summary",
+      "resource": "active_signing_and_rotation",
+      "facts": [
+        "active_rs256",
+        "active_kid_match",
+        "pin_overlap_reviewed",
+        "cache_rotation_reviewed"
+      ]
+    },
+    {
+      "id": "environment_alignment",
+      "gate": 6,
+      "method": "REVIEW",
+      "source": "redacted_control_plane_summary",
+      "resource": "preview_environment_alignment",
+      "facts": [
+        "provider_origin_match",
+        "app_origin_match",
+        "issuer_endpoints_match",
+        "client_id_match",
+        "public_browser_bindings_match",
+        "runtime_vite_bindings_present",
+        "secrets_server_only",
+        "secrets_staging_bound",
+        "secret_presence_reviewed",
+        "browser_secret_absent",
+        "writer_flags_unset",
+        "current_flags_reviewed_no_changes"
+      ]
+    }
+  ],
+  "excludedGates": [
+    "synthetic_admin_provisioning_and_directory_mapping",
+    "baseline_and_candidate_db_readiness",
+    "api_role_acl_rls_and_exposure",
+    "auth_only_landing_and_writer_isolation",
+    "hosted_real_login_repeat_and_negative_acceptance",
+    "teacher_counselor_staging_regression",
+    "rollback_recovery_and_operator_review"
+  ],
+  "readOnly": {
+    "networkEnabled": false,
+    "controlPlaneMode": "review_redacted_summary_only",
+    "publicMetadataMode": "future_exact_GET_only_no_redirect_no_query_no_credentials",
+    "independentApprovalVerificationRequired": true,
+    "actualReadCapabilityVerified": false,
+    "forbidden": [
+      "production_access_even_read_only",
+      "organization_wide_enumeration",
+      "secret_or_api_key_values",
+      "raw_environment_exports",
+      "raw_control_plane_responses",
+      "school_data_or_user_rows",
+      "login_or_token_exchange",
+      "user_or_oauth_client_creation",
+      "auth_settings_or_key_rotation",
+      "database_sql_or_rpc",
+      "migration_or_schema_change",
+      "deployment_or_environment_change",
+      "writer_activation",
+      "method_override_or_redirect",
+      "credentialed_public_metadata_request"
+    ]
+  },
+  "redactedEvidence": {
+    "schemaVersion": 1,
+    "allowedStatuses": [
+      "MATCH",
+      "MISMATCH",
+      "UNAVAILABLE"
+    ],
+    "externalArtifactRef": "opaque_uuid_only",
+    "publicFingerprintFormat": "sha256_lowercase_hex",
+    "rawMetadataAllowed": false,
+    "gatePromotionAllowed": false,
+    "reviewRequired": true
+  },
+  "stopConditions": [
+    "missing_or_expired_approval",
+    "revoked_or_unverifiable_approval",
+    "wrong_project_org_team_or_origin",
+    "production_or_replica_binding",
+    "real_data_or_personal_identity",
+    "unknown_operation_or_method",
+    "read_only_capability_unproven",
+    "redirect_or_unapproved_endpoint",
+    "secret_or_raw_sensitive_response",
+    "metadata_mismatch_or_unavailable",
+    "unexpected_write_or_session",
+    "writer_flag_or_access_detected",
+    "authorization_window_closed"
+  ],
+  "protectedObjects": {
+    "server": "93bd7baf00ef9edb105b4d5509598303d53e7f51",
+    "src": "8c29f6525cc3d32873de56159fe55628b818a5dc",
+    "db": "c00fc2cd05538c70b012fefa94d61cfa999a6453",
+    "supabase": "c3681e4a1ed8b477c2538f0bd7d6cb7e0b2ca0d9",
+    "package.json": "24f70d64ea608ad4863e625e2e6d18fdcac583ef",
+    "package-lock.json": "20d599cb8de9b8be55e4a9d395e8a3c66e656d37",
+    "vercel.json": "275405097757ae220f3a3bbed8d2d110cda30883",
+    "vite.config.js": "2d2b794299ad841946a9e44a9209780f249d09dc",
+    "scripts/m144a4-s3-evidence-closure.mjs": "2cd582c41b706acf7dc72970a700fdec83073ad9",
+    "tests/fixtures/m144a4-s3-final-evidence.json": "fabc44b5f2b5df605604406c856d52e8b29d2b04",
+    "tests/fixtures/m144a4-s3-hosted-acceptance.json": "1d94ca8a86764915e9a1a4a251baedaa98123ee5",
+    "docs/counselor-reports/m144a4-s3-hosted-acceptance.md": "e721d1a5335a7b842d7ec3589f80d53554ac9857",
+    "tests/hosted-auth/m144a4-s3-evidence.test.mjs": "73aa14250a59161cc43dd9125a654cfb49daa279",
+    ".github/workflows/m144a4-s3-evidence-closure.yml": "588f14529880573bade60c385613726b6699e133",
+    ".github/workflows/m144a4-s2-auth-only.yml": "ae4f85af0fd6d0fcdbf1f773c1ddea2a605a22f3",
+    "tests/fixtures/m144a3s3f-image-lock.json": "f490f6b51538ade5bbe53f878939a469e9d9b8ab",
+    "tests/fixtures/m144a3s3f-playwright": "9e86fe0800216b83c84ef4973e085b0d7a22b58e",
+    "tests/fixtures/m095-source-writer-cutover-gates.json": "15de7610e26a6cff4f845f16bb4a5c0b9f48abc0",
+    "tests/fixtures/m090-archive-security-release-gates.json": "952c5943f4e4860dc530d15d7a9758bb79d8038f",
+    "scripts/m144a-staging-preflight.mjs": "fa60b4da3bb0cc872b1641d6000a979f85758a47"
+  },
+  "flags": {
+    "stagingReady": false,
+    "productionReady": false,
+    "activateWriters": false,
+    "approvedHostedDeployment": false,
+    "hostedConfigurationChanged": false
+  },
+  "hostedChecksVerified": 0,
+  "hostedChecksTotal": 13,
+  "hostedAccessAuthorized": false
+}

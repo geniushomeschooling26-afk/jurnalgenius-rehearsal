@@ -1,0 +1,53 @@
+name: M-144A4-S4A source-only metadata authorization package
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths:
+      - .github/workflows/m144a4-s4a-metadata-authorization.yml
+      - docs/counselor-reports/m144a4-s4a-metadata-authorization.md
+      - scripts/m144a4-s4a-authorization-gate.mjs
+      - tests/fixtures/m144a4-s4a-authorization-policy.json
+      - tests/fixtures/m144a4-s4a-authorization-request.json
+      - tests/hosted-auth/m144a4-s4a-authorization.test.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  authorization-package:
+    if: github.repository == 'geniushomeschooling26-afk/jurnalgenius-rehearsal' && github.ref == 'refs/heads/feat/counselor-report-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact rehearsal scope and no hosted credentials
+        run: |
+          test "$GITHUB_REPOSITORY" = "geniushomeschooling26-afk/jurnalgenius-rehearsal"
+          test "$GITHUB_REF" = "refs/heads/feat/counselor-report-foundation"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          for v in SUPABASE_URL SUPABASE_SECRET_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD DATABASE_URL VERCEL_TOKEN VERCEL_ENV; do
+            test -z "${!v:-}" || exit 1
+          done
+      - name: Historical S3 evidence at exact closure SHA
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/a4-s3" 7377acd9d666d401aad1fdec96f7fe2b6ee7433a
+          (cd "$RUNNER_TEMP/a4-s3" && node scripts/m144a4-s3-evidence-closure.mjs && node --test tests/hosted-auth/m144a4-s3-evidence.test.mjs)
+          git worktree remove "$RUNNER_TEMP/a4-s3"
+      - name: Authorization boundary and redacted evidence contracts
+        run: |
+          node --check scripts/m144a4-s4a-authorization-gate.mjs
+          node --test tests/hosted-auth/m144a4-s4a-authorization.test.mjs
+          node scripts/m144a4-s4a-authorization-gate.mjs
+          set +e
+          node scripts/m144a4-s4a-authorization-gate.mjs --require-authorized
+          code=$?
+          set -e
+          test "$code" = 2
+          test -z "$(git status --porcelain)"
+          echo M144A4_S4A_SOURCE_ONLY_AUTHORIZATION_PASS_HOSTED_BLOCKED
