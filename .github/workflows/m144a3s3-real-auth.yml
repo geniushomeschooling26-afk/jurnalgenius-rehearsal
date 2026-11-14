@@ -5,6 +5,12 @@ on:
     branches: [feat/counselor-report-foundation]
     paths:
       - .github/workflows/m144a3s3-real-auth.yml
+      - .github/workflows/m144a3s2a-sdk-candidate.yml
+      - .github/workflows/m126-disposable-verification.yml
+      - package.json
+      - package-lock.json
+      - scripts/m139-dependency-security.mjs
+      - tests/fixtures/m139-dependency-security.json
       - scripts/m144a3s3-live.sh
       - scripts/m144a3s3-live.mjs
       - scripts/m144a3s3-image-metadata.mjs

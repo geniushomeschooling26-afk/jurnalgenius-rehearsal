@@ -8,6 +8,14 @@ on:
       - src/features/admin/auth/supabaseAcademicConsent.js
       - src/features/admin/auth/AcademicConsentPage.jsx
       - tests/m144a3s2a-academic-consent.test.mjs
+      - package.json
+      - package-lock.json
+      - scripts/m144a3s3f-browser.mjs
+      - scripts/m144a3s3-live.sh
+      - tests/fixtures/m144a3s3f-playwright/**
+      - tests/m144a3s3f-consent-binding.test.mjs
+      - server/api/_lib/staffOidcConsentBinding.js
+      - server/api/_lib/staffOidcPreviewRoutes.js
   workflow_dispatch:
 permissions:
   contents: read

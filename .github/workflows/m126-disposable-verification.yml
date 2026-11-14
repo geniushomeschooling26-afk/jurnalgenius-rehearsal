@@ -8,6 +8,9 @@ on:
       - feat/counselor-report-foundation
     paths:
       - .github/workflows/m126-disposable-verification.yml
+      - scripts/m144a3s3f-browser.mjs
+      - scripts/m144a3s3-live.sh
+      - tests/fixtures/m144a3s3f-playwright/**
       - server/api/_lib/staffStudentMutationM127.js
       - server/api/_lib/staffStudentReadM128.js
       - server/api/_lib/staffStudentListM129.js
