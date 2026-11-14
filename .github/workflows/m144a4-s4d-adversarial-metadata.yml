@@ -1,0 +1,44 @@
+name: M-144A4-S4D offline adversarial metadata and evidence
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths:
+      - .github/workflows/m144a4-s4d-adversarial-metadata.yml
+      - docs/counselor-reports/m144a4-s4d-adversarial-metadata.md
+      - scripts/m144a4-s4d-adversarial-metadata.mjs
+      - tests/fixtures/m144a4-s4d-offline-contract.json
+      - tests/hosted-auth/m144a4-s4d-adversarial-metadata.test.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-adversarial:
+    if: github.repository == 'geniushomeschooling26-afk/jurnalgenius-rehearsal' && github.ref == 'refs/heads/feat/counselor-report-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact rehearsal and absent hosted credentials
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          for v in SUPABASE_URL SUPABASE_SECRET_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD DATABASE_URL VERCEL_TOKEN VERCEL_ENV; do
+            test -z "${!v:-}" || exit 1
+          done
+      - name: Historical S4C exact SHA
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/s4c" 41b2523b39c9e6f89319dd4613bd9fda6ad99269
+          (cd "$RUNNER_TEMP/s4c" && node --test tests/hosted-auth/m144a4-s4c-offline-metadata.test.mjs)
+          git worktree remove "$RUNNER_TEMP/s4c"
+      - name: Strict parser RSA rotation and evidence boundary
+        run: |
+          node --check scripts/m144a4-s4d-adversarial-metadata.mjs
+          node --test tests/hosted-auth/m144a4-s4d-adversarial-metadata.test.mjs
+          test -z "$(git status --porcelain)"
+          echo M144A4_S4D_ADVERSARIAL_METADATA_PASS_HOSTED_BLOCKED
