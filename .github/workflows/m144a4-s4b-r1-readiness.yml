@@ -1,0 +1,42 @@
+name: M-144A4-S4B-R1 source-only authorization readiness
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths:
+      - .github/workflows/m144a4-s4b-r1-readiness.yml
+      - docs/counselor-reports/m144a4-s4b-r1-authorization-readiness.md
+      - tests/fixtures/m144a4-s4b-r1-evidence-collection.json
+      - tests/fixtures/m144a4-s4b-r1-pending-request.json
+      - tests/hosted-auth/m144a4-s4b-r1-readiness.test.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readiness:
+    if: github.repository == 'geniushomeschooling26-afk/jurnalgenius-rehearsal' && github.ref == 'refs/heads/feat/counselor-report-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact rehearsal and absent hosted credentials
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          for v in SUPABASE_URL SUPABASE_SECRET_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD DATABASE_URL VERCEL_TOKEN VERCEL_ENV; do
+            test -z "${!v:-}" || exit 1
+          done
+      - name: Historical R1 exact SHA
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/s4a-r1" 33a06873f8b4fbf233a23e28ba91dfd271f0755d
+          (cd "$RUNNER_TEMP/s4a-r1" && node scripts/m144a4-s4a-r1-governance-gate.mjs && node --test tests/hosted-auth/m144a4-s4a-r1-governance.test.mjs)
+          git worktree remove "$RUNNER_TEMP/s4a-r1"
+      - name: Pending draft and evidence worksheet checks
+        run: |
+          node --test tests/hosted-auth/m144a4-s4b-r1-readiness.test.mjs
+          echo M144A4_S4B_R1_READINESS_PACKAGE_PASS_HOSTED_BLOCKED

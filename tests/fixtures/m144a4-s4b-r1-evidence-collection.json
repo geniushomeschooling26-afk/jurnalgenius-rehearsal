@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "kind": "PREPARATION_WORKSHEET_NOT_AUTHORIZATION",
+  "decision": "PENDING",
+  "governanceCandidate": "33a06873f8b4fbf233a23e28ba91dfd271f0755d",
+  "governanceRun": 43556138595,
+  "governanceJob": 132329297808,
+  "runtimeCandidate": "f47ec589dcbd85106fc1ee706098890271e1cc00",
+  "evidenceClosure": "7377acd9d666d401aad1fdec96f7fe2b6ee7433a",
+  "target": {
+    "stagingRef": "jbalmcdlclnipljkurpe",
+    "productionExcludedRef": "qsrkbfxhlhmwsekwcxkx",
+    "providerOrigin": "https://jbalmcdlclnipljkurpe.supabase.co",
+    "previewOrigin": "https://jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app"
+  },
+  "platformBinding": {
+    "supabaseOrganizationId": {
+      "proposedValue": null,
+      "verified": false,
+      "externalArtifactRef": null
+    },
+    "vercelTeamId": {
+      "proposedValue": null,
+      "verified": false,
+      "externalArtifactRef": null
+    },
+    "vercelProjectId": {
+      "proposedValue": null,
+      "verified": false,
+      "externalArtifactRef": null
+    }
+  },
+  "principals": {
+    "ownerOperator": {
+      "displayName": null,
+      "principalId": null,
+      "authorityVerified": false,
+      "externalArtifactRef": null
+    },
+    "externalReviewer": {
+      "displayName": null,
+      "principalId": null,
+      "authorityVerified": false,
+      "externalArtifactRef": null
+    }
+  },
+  "proofs": [
+    {
+      "field": "readOnlyCapabilityEvidenceRef",
+      "externalArtifactRef": null,
+      "verified": false
+    },
+    {
+      "field": "externalAuthorizationRecordRef",
+      "externalArtifactRef": null,
+      "verified": false
+    },
+    {
+      "field": "environmentBindingEvidenceRef",
+      "externalArtifactRef": null,
+      "verified": false
+    },
+    {
+      "field": "syntheticIsolationEvidenceRef",
+      "externalArtifactRef": null,
+      "verified": false
+    },
+    {
+      "field": "externalReviewerIndependenceEvidenceRef",
+      "externalArtifactRef": null,
+      "verified": false
+    }
+  ],
+  "attestations": {
+    "explicitProductionExclusion": {
+      "value": null,
+      "verified": false
+    },
+    "syntheticOnly": {
+      "value": null,
+      "verified": false
+    },
+    "readOnlyCapability": {
+      "value": null,
+      "verified": false
+    },
+    "noProductionCoupling": {
+      "value": null,
+      "verified": false
+    },
+    "noWriterActivation": {
+      "value": null,
+      "verified": false
+    }
+  },
+  "window": {
+    "startUtc": null,
+    "endUtc": null,
+    "approved": false
+  },
+  "operations": [
+    {
+      "operationId": "approval_record",
+      "gate": 1,
+      "method": "REVIEW",
+      "source": "external_signed_approval",
+      "resource": "approved_request_record",
+      "status": "NOT_COLLECTED",
+      "observedAtUtc": null,
+      "externalArtifactRef": null,
+      "reviewerPrincipalId": null,
+      "facts": [
+        {
+          "id": "scope_bound",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "owner_operator_authority_verified",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "external_reviewer_independent",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "window_current",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "revocation_checked",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "read_only_capability",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "explicit_production_exclusion",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "synthetic_only_attested",
+          "status": "NOT_COLLECTED"
+        }
+      ],
+      "publicKeyFingerprints": []
+    },
+    {
+      "operationId": "project_identity",
+      "gate": 2,
+      "method": "REVIEW",
+      "source": "redacted_control_plane_summary",
+      "resource": "exact_staging_project_identity",
+      "status": "NOT_COLLECTED",
+      "observedAtUtc": null,
+      "externalArtifactRef": null,
+      "reviewerPrincipalId": null,
+      "facts": [
+        {
+          "id": "project_ref_match",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "organization_id_match",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "not_production",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "project_status_reviewed",
+          "status": "NOT_COLLECTED"
+        }
+      ],
+      "publicKeyFingerprints": []
+    },
+    {
+      "operationId": "project_isolation",
+      "gate": 2,
+      "method": "REVIEW",
+      "source": "redacted_control_plane_summary",
+      "resource": "staging_isolation_attestation",
+      "status": "NOT_COLLECTED",
+      "observedAtUtc": null,
+      "externalArtifactRef": null,
+      "reviewerPrincipalId": null,
+      "facts": [
+        {
+          "id": "synthetic_only_attested",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "no_replica",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "no_production_connections",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "no_external_production_integrations",
+          "status": "NOT_COLLECTED"
+        }
+      ],
+      "publicKeyFingerprints": []
+    },
+    {
+      "operationId": "preview_identity",
+      "gate": 3,
+      "method": "REVIEW",
+      "source": "redacted_control_plane_summary",
+      "resource": "exact_preview_deployment_identity",
+      "status": "NOT_COLLECTED",
+      "observedAtUtc": null,
+      "externalArtifactRef": null,
+      "reviewerPrincipalId": null,
+      "facts": [
+        {
+          "id": "team_id_match",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "project_id_match",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "origin_exact",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "branch_match",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "candidate_sha_match",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "preview_not_production",
+          "status": "NOT_COLLECTED"
+        }
+      ],
+      "publicKeyFingerprints": []
+    },
+    {
+      "operationId": "preview_isolation",
+      "gate": 3,
+      "method": "REVIEW",
+      "source": "redacted_control_plane_summary",
+      "resource": "preview_ingress_and_history",
+      "status": "NOT_COLLECTED",
+      "observedAtUtc": null,
+      "externalArtifactRef": null,
+      "reviewerPrincipalId": null,
+      "facts": [
+        {
+          "id": "access_protected",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "no_production_alias",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "old_deployments_isolated",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "no_unapproved_ingress",
+          "status": "NOT_COLLECTED"
+        }
+      ],
+      "publicKeyFingerprints": []
+    },
+    {
+      "operationId": "oauth_settings",
+      "gate": 4,
+      "method": "REVIEW",
+      "source": "redacted_control_plane_summary",
+      "resource": "oauth_registration_summary",
+      "status": "NOT_COLLECTED",
+      "observedAtUtc": null,
+      "externalArtifactRef": null,
+      "reviewerPrincipalId": null,
+      "facts": [
+        {
+          "id": "oauth_enabled_reviewed",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "public_client",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "token_auth_none",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "exact_single_callback",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "consent_path_match",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "scope_openid",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "restricted_signup",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "dynamic_registration_off",
+          "status": "NOT_COLLECTED"
+        }
+      ],
+      "publicKeyFingerprints": []
+    },
+    {
+      "operationId": "oidc_discovery",
+      "gate": 5,
+      "method": "GET",
+      "source": "public_exact_provider_metadata",
+      "resource": "https://jbalmcdlclnipljkurpe.supabase.co/auth/v1/.well-known/openid-configuration",
+      "status": "NOT_COLLECTED",
+      "observedAtUtc": null,
+      "externalArtifactRef": null,
+      "reviewerPrincipalId": null,
+      "facts": [
+        {
+          "id": "issuer_exact",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "authorization_endpoint_exact",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "token_endpoint_exact",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "jwks_uri_exact",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "rs256_supported",
+          "status": "NOT_COLLECTED"
+        }
+      ],
+      "publicKeyFingerprints": []
+    },
+    {
+      "operationId": "oauth_discovery",
+      "gate": 5,
+      "method": "GET",
+      "source": "public_exact_provider_metadata",
+      "resource": "https://jbalmcdlclnipljkurpe.supabase.co/.well-known/oauth-authorization-server/auth/v1",
+      "status": "NOT_COLLECTED",
+      "observedAtUtc": null,
+      "externalArtifactRef": null,
+      "reviewerPrincipalId": null,
+      "facts": [
+        {
+          "id": "issuer_exact",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "authorization_endpoint_exact",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "token_endpoint_exact",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "public_client_supported",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "pkce_s256_supported",
+          "status": "NOT_COLLECTED"
+        }
+      ],
+      "publicKeyFingerprints": []
+    },
+    {
+      "operationId": "public_jwks",
+      "gate": 5,
+      "method": "GET",
+      "source": "public_exact_provider_metadata",
+      "resource": "https://jbalmcdlclnipljkurpe.supabase.co/auth/v1/.well-known/jwks.json",
+      "status": "NOT_COLLECTED",
+      "observedAtUtc": null,
+      "externalArtifactRef": null,
+      "reviewerPrincipalId": null,
+      "facts": [
+        {
+          "id": "public_keys_only",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "rs256_key_available",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "kid_unique",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "public_fingerprints_reviewed",
+          "status": "NOT_COLLECTED"
+        }
+      ],
+      "publicKeyFingerprints": []
+    },
+    {
+      "operationId": "signing_rotation",
+      "gate": 5,
+      "method": "REVIEW",
+      "source": "redacted_control_plane_summary",
+      "resource": "active_signing_and_rotation",
+      "status": "NOT_COLLECTED",
+      "observedAtUtc": null,
+      "externalArtifactRef": null,
+      "reviewerPrincipalId": null,
+      "facts": [
+        {
+          "id": "active_rs256",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "active_kid_match",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "pin_overlap_reviewed",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "cache_rotation_reviewed",
+          "status": "NOT_COLLECTED"
+        }
+      ],
+      "publicKeyFingerprints": []
+    },
+    {
+      "operationId": "environment_alignment",
+      "gate": 6,
+      "method": "REVIEW",
+      "source": "redacted_control_plane_summary",
+      "resource": "preview_environment_alignment",
+      "status": "NOT_COLLECTED",
+      "observedAtUtc": null,
+      "externalArtifactRef": null,
+      "reviewerPrincipalId": null,
+      "facts": [
+        {
+          "id": "provider_origin_match",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "app_origin_match",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "issuer_endpoints_match",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "client_id_match",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "public_browser_bindings_match",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "runtime_vite_bindings_present",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "secrets_server_only",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "secrets_staging_bound",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "secret_presence_reviewed",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "browser_secret_absent",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "writer_flags_unset",
+          "status": "NOT_COLLECTED"
+        },
+        {
+          "id": "current_flags_reviewed_no_changes",
+          "status": "NOT_COLLECTED"
+        }
+      ],
+      "publicKeyFingerprints": []
+    }
+  ],
+  "hostedChecksVerified": 0,
+  "hostedChecksTotal": 13,
+  "hostedOperationsExecuted": 0,
+  "hostedAccessAuthorized": false,
+  "flags": {
+    "stagingReady": false,
+    "productionReady": false,
+    "activateWriters": false,
+    "approvedHostedDeployment": false,
+    "hostedConfigurationChanged": false
+  }
+}
