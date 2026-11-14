@@ -1,0 +1,42 @@
+name: M-144B3 disposable recovery session safety
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths:
+      - .github/workflows/m144b3-recovery-safety.yml
+      - docs/counselor-reports/m144b3-recovery-safety.md
+      - scripts/m144b3-recovery-audit.mjs
+      - scripts/m144b3-recovery-safety.sh
+      - tests/fixtures/m144b3-recovery-safety.json
+      - tests/hosted-auth/m144b3-recovery-safety.test.mjs
+      - tests/m144b3-recovery-barrier.sql
+      - tests/m144b3-recovery-fixture.sql
+      - tests/m144b3-recovery-probes.sql
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recovery-safety:
+    if: github.repository == 'geniushomeschooling26-afk/jurnalgenius-rehearsal' && github.ref == 'refs/heads/feat/counselor-report-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Historical R1 source exact SHA
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/r1" 7ffb6321f0d4f5a4bacad663bd2c61f40c86832d
+          (cd "$RUNNER_TEMP/r1" && node --test tests/hosted-auth/m144b2-r1-candidate-recovery.test.mjs)
+          git worktree remove "$RUNNER_TEMP/r1"
+      - name: Recovery barrier and actual PostgreSQL proof
+        env:
+          JG_M144B3: synthetic-only
+        run: |
+          node --test tests/hosted-auth/m144b3-recovery-safety.test.mjs
+          bash scripts/m144b3-recovery-safety.sh
+          test -z "$(git status --porcelain)"
