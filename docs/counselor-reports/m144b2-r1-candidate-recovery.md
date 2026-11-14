@@ -8,3 +8,6 @@ Pinned PG17.6 image digest + image ID, network none, no ports, CI only, isolated
 
 ## Initial candidate diagnostic
 Run 43563002440/job 132350622558: historical closure 15/15 and new contracts 5/5 passed, actual missing-dependency and replay rollback passed, candidate restore completed but normalized schema differed. Fail closed; no candidate acceptance. Add bounded synthetic schema/role diff diagnostics without relaxing comparison. No data rows or credentials printed.
+
+## Restore comparison correction
+Diagnostic run 43563097878/job 132350911540 failed on exactly three associative AND CHECK renderings and ordering of the four grants in three synthetic supabase_admin default ACL blocks. Normalize only those exact known CHECK expressions and sort only contiguous exact same-type fixture default-GRANT statements; retain all rights, grantors and duplicates. Normalize only the corresponding simple default ACL array ordering in semantic catalog; no other ACL or constraint changes ignored. Negative unit tests prove altered bound/operator/name, missing grant and changed rights remain unequal. Actual recovery and lifecycle acceptance still required.

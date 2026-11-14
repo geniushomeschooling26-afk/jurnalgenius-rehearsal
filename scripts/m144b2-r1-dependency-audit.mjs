@@ -23,4 +23,37 @@ export function auditSource(){
  check(git('status','--porcelain')==='','CLEAN');
  return {decision:'DISPOSABLE_SOURCE_PASS_HOSTED_BLOCKED',baseline:BASE,protectedObjects:Object.keys(c.protectedObjects).length,baselineMigrations:14,packs:13,hostedChecksVerified:0,hostedAccessAuthorized:false,...c.flags};
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const mode=process.argv[2];if(mode==='--pack-paths'){auditSource();console.log(c.packs.map(x=>x.path).join('\n'));}else if(mode==='--baseline-paths'){auditSource();console.log(c.baselineMigrations.map(x=>x.path).join('\n'));}else if(mode==='--check'){console.log(JSON.stringify(auditSource(),null,2));}else throw Error('M144B2_R1_ARGS');}
+
+// Only three observed CHECK renderings: PostgreSQL flattens associative AND on restore.
+// No generic parenthesis stripping, SQL rewriting, or constraint omission.
+const checks=[
+ ["staff_identities_provider_subject_check","provider_subject",160,"^[a-zA-Z0-9:._-]+$"],
+ ["m045_oidc_attempts_issuer_check","issuer",512,"^https://"],
+ ["m045_oidc_attempts_redirect_uri_check","redirect_uri",512,"^https://"]
+];
+export function normalizeSchemaDump(input){
+ let out=input;
+ for(const [name,col,max,pattern] of checks){
+  const a="(length("+col+") >= 12)",b="(length("+col+") <= "+max+")",z="("+col+" ~ '"+pattern+"'::text)";
+  const nested="    CONSTRAINT "+name+" CHECK ((("+a+" AND "+b+") AND "+z+")),";
+  const flat="    CONSTRAINT "+name+" CHECK (("+a+" AND "+b+" AND "+z+")),";
+  out=out.split('\n').map(line=>line===nested?flat:line).join('\n');
+ }
+ // Only contiguous exact fixture GRANT lines, for same default ACL owner/schema/type.
+ // Sorting retains duplicates, grantors, rights, and every other line.
+ return out.replace(/(?:^ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT ALL ON (?:SEQUENCES|FUNCTIONS|TABLES) TO (?:postgres|anon|authenticated|service_role);\n)+/gm,block=>{
+  const lines=block.trimEnd().split('\n'),types=new Set(lines.map(x=>x.match(/ ON (SEQUENCES|FUNCTIONS|TABLES) TO /)[1]));
+  return types.size===1?lines.sort().join('\n')+'\n':block;
+ });
+}
+export function normalizeCatalog(input){
+ const v=JSON.parse(input);
+ for(const x of v.default_acl??[]){
+  if(x.owner==='supabase_admin'&&x.schema==='public'&&['r','f','S'].includes(x.type)&&typeof x.acl==='string'&&/^\{(?:[a-z_]+=[a-zA-Z*]+\/supabase_admin)(?:,[a-z_]+=[a-zA-Z*]+\/supabase_admin)*\}$/.test(x.acl)){
+   x.acl='{'+x.acl.slice(1,-1).split(',').sort().join(',')+'}';
+  }
+ }
+ return JSON.stringify(v)+'\n';
+}
+
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const mode=process.argv[2];if(mode==='--normalize-schema'){process.stdout.write(normalizeSchemaDump(readFileSync(0,'utf8')));}else if(mode==='--normalize-catalog'){process.stdout.write(normalizeCatalog(readFileSync(0,'utf8')));}else if(mode==='--pack-paths'){auditSource();console.log(c.packs.map(x=>x.path).join('\n'));}else if(mode==='--baseline-paths'){auditSource();console.log(c.baselineMigrations.map(x=>x.path).join('\n'));}else if(mode==='--check'){console.log(JSON.stringify(auditSource(),null,2));}else throw Error('M144B2_R1_ARGS');}

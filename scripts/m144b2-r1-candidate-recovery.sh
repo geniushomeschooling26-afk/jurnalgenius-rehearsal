@@ -22,7 +22,7 @@ db(){ local c="$1";shift;guard "$c";docker exec -i "$c" psql -X -qAt -U postgres
 start(){ local kind="$1" c ready=0;c="jg-m144b2r1-$kind-$(openssl rand -hex 5)";containers+=("$c");docker run -d --rm --network none --platform linux/amd64 --name "$c" -e POSTGRES_USER=m144_fixture_root -e POSTGRES_DB=postgres -e POSTGRES_PASSWORD="local-$(openssl rand -hex 24)" "$image" >/dev/null;guard "$c";for i in $(seq 1 90);do if [[ "$(docker exec "$c" cat /proc/1/comm 2>/dev/null || true)" == postgres ]] && [[ "$(root "$c" -c 'select 1' 2>/dev/null || true)" == 1 ]];then ready=1;break;fi;sleep .5;done;[[ "$ready" == 1 ]];started="$c"; }
 ctx(){ [[ "$(db "$1" -c "select current_user='postgres' and session_user='postgres' and not rolsuper and rolcreaterole and rolcreatedb and rolbypassrls and current_setting('server_version_num')::int/10000=17 and current_setting('createrole_self_grant')='' from pg_roles where rolname=current_user")" == t ]]; }
 normalize(){ sed -E '/^\\(un)?restrict /d'; }
-schema(){ guard "$1";docker exec "$1" pg_dump -U m144_fixture_root -d postgres --schema-only --no-password | normalize; }
+schema(){ guard "$1";docker exec "$1" pg_dump -U m144_fixture_root -d postgres --schema-only --no-password | normalize | node scripts/m144b2-r1-dependency-audit.mjs --normalize-schema; }
 globals(){ guard "$1";docker exec "$1" pg_dumpall -U m144_fixture_root --roles-only --no-role-passwords --no-password | normalize; }
 data(){ root "$1" <<'SQL'
 select format('select %L||''|''||count(*)||''|''||encode(sha256(convert_to(coalesce(jsonb_agg(to_jsonb(r) order by to_jsonb(r)::text),''[]''::jsonb)::text,''UTF8'')),''hex'') from %I.%I r',n.nspname||'.'||c.relname,n.nspname,c.relname)
@@ -30,7 +30,7 @@ from pg_class c join pg_namespace n on n.oid=c.relnamespace where c.relkind in (
 \gexec
 SQL
 }
-observe(){ local c="$1" prefix="$2";schema "$c" > "$tmp/$prefix.schema";globals "$c" > "$tmp/$prefix.roles";data "$c" > "$tmp/$prefix.data";db "$c" -f - < tests/m144b2-backup-catalog.sql > "$tmp/$prefix.catalog"; }
+observe(){ local c="$1" prefix="$2";schema "$c" > "$tmp/$prefix.schema";globals "$c" > "$tmp/$prefix.roles";data "$c" > "$tmp/$prefix.data";db "$c" -f - < tests/m144b2-backup-catalog.sql | node scripts/m144b2-r1-dependency-audit.mjs --normalize-catalog > "$tmp/$prefix.catalog"; }
 compare(){ local a="$1" b="$2";for k in schema roles data catalog;do if ! cmp "$tmp/$a.$k" "$tmp/$b.$k"; then echo "M144B2_R1_COMPARE_MISMATCH $k"; if [[ "$k" == schema || "$k" == roles ]]; then diff -u "$tmp/$a.$k" "$tmp/$b.$k" | head -n 80 || true; fi; return 1; fi; done; }
 history(){ db "$1" -c "select jsonb_agg(jsonb_build_object('version',version,'name',name,'sha256',encode(sha256(convert_to(array_to_string(statements,E'\\n'),'UTF8')),'hex'),'statement_count',cardinality(statements)) order by version) from supabase_migrations.schema_migrations" | node scripts/m144b2-backup-restore.mjs --verify-history; }
 catalog(){ ctx "$1";db "$1" -f - < tests/m144b1-pg17-catalog.sql;db "$1" -f - < tests/m143s-residual-privilege-catalog.sql; }
