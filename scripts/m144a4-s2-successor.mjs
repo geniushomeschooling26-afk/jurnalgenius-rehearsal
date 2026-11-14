@@ -5,11 +5,12 @@ import {reviewM144A} from './m144a-staging-preflight.mjs';
 const base='f236e0f0e9dd4ba0dfcbf05aefae58c27a99cba7';
 const approved=Object.freeze({
   ".github/workflows/m126-disposable-verification.yml": "95c845e715af6ecaca0e50b0028f81135793a2cb",
-  ".github/workflows/m144a3s2a-sdk-candidate.yml": "86efd1c0069e6f9fcd2022f0e047a5aa2edb4446",
+  ".github/workflows/m144a3s2a-sdk-candidate.yml": "f1f308c07ac52daff5208774faee8d60fa6c98f4",
   ".github/workflows/m144a3s3-real-auth.yml": "0d0a0ae8e07e211347a2aa1afdbb65a069aaa38f",
   ".github/workflows/m144a4-hosted-auth-readiness.yml": "e769e48c337a797fda8581eb22fd7bd60a305cfc",
   ".github/workflows/m144a4-s2-auth-only.yml": "3aa70566780b143627aef3fac1dc857cc6b11dba",
-  "docs/counselor-reports/m144a4-s2-auth-only.md": "58573a0a3c76b0927cf8e1d066280954ac793cca",
+  "docs/counselor-reports/m144a4-s2-auth-only.md": "70c01cdf971b6009a21f797505aaffd77bba899e",
+  "scripts/m132-staging-readiness.mjs": "6905cc7ebc56575055c39997d57cc3927daa082a",
   "scripts/m144a3s3-live.mjs": "709009e97a41948ef38201be66b44b28b4d6c634",
   "scripts/m144a3s3f-browser.mjs": "5c3d84d6d405cb05e102d8fce7d41d055da31b7c",
   "server/api/_lib/staffOidcAuthOnlyM144A4.js": "4c60c7862894d81621ecdfd3cb0d7baa2579ca1e",
@@ -29,6 +30,7 @@ const approved=Object.freeze({
   "tests/m119-staff-oidc-negative-http.test.mjs": "7c3bffadf54d7243be5835005b8bc708ac7b6ccb",
   "tests/m120-oidc-to-master-session-integration.test.mjs": "20294e8fab391588378de9a8ddf4fcc189d7e78a",
   "tests/m131-browser-fixture-server.mjs": "7f73f77298fd2b94af69ba40c21624a44737d6db",
+  "tests/m132-staging-readiness.test.mjs": "e93e36e045376d727d7ed67c03603a394ffb062c",
   "tests/m133-staff-oidc-router.test.mjs": "8d15885b917206920214682706aa76e583962f00",
   "tests/m138-private-auth-postgrest.test.mjs": "d04e07c8af8d1d5d01cac3da3cc6395373d84690",
   "tests/m144a3s3f-consent-binding.test.mjs": "40954f0f26582b91f22d74f941abd59a4935ace4",

@@ -75,3 +75,16 @@ test('M-132 audit and runbook preserve full previous regressions and blocked hos
   assert.match(doc,/submitted.*parent.*draft/i);
   assert.match(doc,/deny-first/i);
 });
+
+
+test('M-132 successor requires both fixed landings and the mode-bound auth-only contract',()=>{
+  const r=reviewStaging();
+  const oidc=read('../server/api/_lib/staffOidcPreviewRoutes.js');
+  const ui=read('../src/main.jsx');
+  assert.ok(oidc.includes('trusted.appOrigin+(authOnlyRequested(env)?AUTH_ONLY_LANDING:STAFF_LANDING)'));
+  assert.ok(oidc.includes('!exactStaffOidcTarget(env,fixture)'));
+  assert.ok(oidc.includes('!authOnlyRequestMatches(req,env)'));
+  assert.ok(ui.includes('<AcademicSessionPage />')&&ui.includes('<StaffStudentPreviewPage />'));
+  assert.equal(r.decision,'BLOCKED');
+  assert.equal(r.activateWriters,false);
+});

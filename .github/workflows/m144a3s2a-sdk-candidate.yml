@@ -8,6 +8,8 @@ on:
       - src/features/admin/auth/**
       - server/api/_lib/staffOidcAuthOnlyM144A4.js
       - tests/m144a4-s2-auth-only.test.mjs
+      - scripts/m132-staging-readiness.mjs
+      - tests/m132-staging-readiness.test.mjs
       - src/features/admin/auth/AcademicConsentPage.jsx
       - tests/m144a3s2a-academic-consent.test.mjs
       - package.json

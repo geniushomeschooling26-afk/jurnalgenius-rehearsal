@@ -17,3 +17,7 @@ Status: CI candidate; hosted staging BLOCKED. Baseline S1 f236e0f0e9dd4ba0dfcbf0
 ## CI acceptance
 
 Require S2 successor source contracts, S2A SDK, real Auth/Chromium, full regression on identical SHA. Historical S1 workflow deliberately tests S1, not S2. Record run IDs and actual markers only after success. Do not claim hosted staging readiness.
+
+## S2-R1 regression reconciliation
+
+Initial candidate 682637dad878a1a97c9565ff375903f347e6d18e: source successor run 43551908543 PASS; SDK run 43551908566 PASS; historical S1 recheck 43551908574 PASS (S1 checkout). Full regression run 43551908546 job 132316083286 failed at M-132 HANDOFF because its historical literal required an unconditional student landing. R1 replaces only that obsolete literal with the exact conditional two-landing expression, requires exact provider and mode-bound proof checks, and retains every existing M-132 gate, old manifest and blocker state. Adds a focused regression assertion. The S1 evidence remains immutable; the S2 successor records exact changed paths and blob IDs. Re-run all current-candidate workflows; no hosted approval follows.

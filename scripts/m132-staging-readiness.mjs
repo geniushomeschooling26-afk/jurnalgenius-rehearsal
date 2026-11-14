@@ -50,7 +50,13 @@ export function reviewStaging(root=ROOT){
   const oidc=read('server/api/_lib/staffOidcPreviewRoutes.js');
   const ui=read('src/main.jsx');
   check(oidc.includes("const STAFF_LANDING='/staff-preview/students'")
-    &&oidc.includes('trusted.appOrigin+STAFF_LANDING')
+    &&oidc.includes('trusted.appOrigin+(authOnlyRequested(env)?AUTH_ONLY_LANDING:STAFF_LANDING)')
+    &&oidc.includes('!exactStaffOidcTarget(env,fixture)')
+    &&oidc.includes('!authOnlyRequestMatches(req,env)')
+    &&read('server/api/_lib/staffOidcAuthOnlyM144A4.js').includes("export const AUTH_ONLY_LANDING='/staff-preview/session'")
+    &&ui.includes("'/staff-preview/session'")&&ui.includes('<AcademicSessionPage />')
+    &&read('src/features/admin/auth/AcademicSessionPage.jsx').includes('logoutAuthOnlySession({env,location})')
+    &&read('src/features/admin/auth/academicAuthOnlyApi.js').includes("'X-JG-Staff-Auth-Only':'preview'")
     &&oidc.includes('makeStaffLogoutCsrfToken')
     &&oidc.includes('JG_STAFF_MASTER_CSRF_SECRET')
     &&plan.blockers.slice(0,2).every(x=>x.state==='source_remediated_hosted_pending')
