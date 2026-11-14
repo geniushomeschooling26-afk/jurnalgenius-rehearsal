@@ -5,7 +5,9 @@ on:
     branches: [feat/counselor-report-foundation]
     paths:
       - .github/workflows/m144a3s2a-sdk-candidate.yml
-      - src/features/admin/auth/supabaseAcademicConsent.js
+      - src/features/admin/auth/**
+      - server/api/_lib/staffOidcAuthOnlyM144A4.js
+      - tests/m144a4-s2-auth-only.test.mjs
       - src/features/admin/auth/AcademicConsentPage.jsx
       - tests/m144a3s2a-academic-consent.test.mjs
       - package.json

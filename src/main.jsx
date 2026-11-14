@@ -1,4 +1,5 @@
 import AcademicAuthRoute from './features/admin/auth/AcademicAuthRoute.jsx';
+import AcademicSessionPage from './features/admin/auth/AcademicSessionPage.jsx';
 import TeacherAdminPreview from './features/clean/TeacherAdminPreview.jsx';
 import CleanReportPreview from './features/clean/CleanReportPreview.jsx';
 import TeacherJournalPreview from './features/clean/TeacherJournalPreview.jsx';
@@ -22,6 +23,8 @@ if (!rootElement) {
       <ErrorBoundary>
         {window.location.pathname === '/auth/staff-login' || window.location.pathname === '/oauth/consent'
           ? <AcademicAuthRoute />
+          : window.location.pathname === '/staff-preview/session'
+          ? <AcademicSessionPage />
           : window.location.pathname === '/staff-preview/teachers'
           ? <TeacherAdminPreview />
           : window.location.pathname === '/staff-preview/reports'

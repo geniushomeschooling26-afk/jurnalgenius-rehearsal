@@ -4,6 +4,7 @@ export const SUPABASE_AUTH_ORIGIN = 'https://jbalmcdlclnipljkurpe.supabase.co';
 export const ACADEMIC_PREVIEW_ORIGIN = 'https://jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app';
 export const CONSENT_PATH = '/oauth/consent';
 export const LOGIN_PATH = '/auth/staff-login';
+export const AUTH_ONLY_PATH = '/staff-preview/session';
 export const START_PATH = '/api/admin/staff-oidc/start';
 export const CONSENT_BINDING_PATH = '/api/admin/staff-oidc/consent-binding';
 export const CALLBACK_PATH = '/api/admin/staff-oidc/callback';
@@ -15,9 +16,11 @@ const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const AUTHORIZATION_ID = /^[A-Za-z0-9_-]{16,256}$/;
 function reject(){throw new Error('ACADEMIC_CONSENT_REJECTED');}
 export function academicConsentConfig(env={}, locationOrigin=''){
-  if(env.VITE_JG_ACADEMIC_AUTH_UI_MODE!=='preview' ||
+  const authOnly=env.VITE_JG_ACADEMIC_AUTH_ONLY_MODE==='preview';
+  if((env.VITE_JG_ACADEMIC_AUTH_ONLY_MODE&&!authOnly)||
+     (authOnly&&(env.VITE_JG_STAFF_STUDENT_UI_MODE||env.VITE_JG_ACADEMIC_REPEAT_CONSENT_MODE!=='preview'||['VITE_JG_TEACHER_ADMIN_UI_MODE','VITE_JG_CLEAN_REPORT_UI_MODE','VITE_JG_TEACHER_JOURNAL_UI_MODE','VITE_JG_COUNSELOR_ADMIN_UI_MODE','VITE_JG_COUNSELOR_UI_MODE'].some(k=>env[k])))||env.VITE_JG_ACADEMIC_AUTH_UI_MODE!=='preview' ||
      env.VITE_JG_STAFF_OIDC_UI_MODE!=='preview' ||
-     env.VITE_JG_STAFF_STUDENT_UI_MODE!=='preview' ||
+     (!authOnly&&env.VITE_JG_STAFF_STUDENT_UI_MODE!=='preview') ||
      env.VITE_JG_ACADEMIC_AUTH_PROVIDER!==SUPABASE_AUTH_ORIGIN ||
      env.VITE_JG_ACADEMIC_AUTH_APP_ORIGIN!==ACADEMIC_PREVIEW_ORIGIN ||
      locationOrigin!==ACADEMIC_PREVIEW_ORIGIN ||
@@ -29,6 +32,7 @@ export function academicConsentConfig(env={}, locationOrigin=''){
     clientId:env.VITE_JG_ACADEMIC_AUTH_CLIENT_ID,
     publishableKey:env.VITE_JG_ACADEMIC_AUTH_PUBLISHABLE_KEY,
     callback:ACADEMIC_PREVIEW_ORIGIN+CALLBACK_PATH,
+    ...(authOnly?{authOnly:true}:{}),
     ...(env.VITE_JG_ACADEMIC_REPEAT_CONSENT_MODE==='preview'?{repeatConsent:true}:{})});
 }
 export function parseAcademicAuthorization(location,config){

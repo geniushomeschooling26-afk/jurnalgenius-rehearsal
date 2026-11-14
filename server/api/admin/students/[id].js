@@ -1,3 +1,4 @@
+import {denyAuthOnlyStudent} from '../../_lib/staffOidcAuthOnlyM144A4.js';
 import {staffStudentPreviewCutoverRequested,executePreviewStaffStudentMutation}
   from '../../_lib/staffStudentPreviewCutover.js';
 import {staffStudentMutationCandidateRequested,executePreviewStaffStudentM127Mutation}
@@ -14,7 +15,8 @@ function methodDenied(res){
   res.setHeader('Allow','PATCH');
   return res.status(405).json({success:false,message:'Method not allowed.',error:{code:'METHOD_NOT_ALLOWED'}});
 }
-export default async function handler(req,res){
+export default async function handler(req,res,{env=process.env}={}){
+  if(denyAuthOnlyStudent(res,env))return;
   beginRequest(req,res);
   res.setHeader('Cache-Control','no-store');
   if (req.method === 'GET' && (studentWriteBarrierRequested() ||

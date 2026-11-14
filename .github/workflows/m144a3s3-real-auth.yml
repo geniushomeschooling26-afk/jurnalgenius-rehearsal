@@ -23,6 +23,13 @@ on:
       - tests/m144a3s3f-consent-binding.test.mjs
       - server/api/_lib/staffOidcConsentBinding.js
       - server/api/_lib/staffOidcPreviewRoutes.js
+      - server/api/_lib/staffOidcAuthOnlyM144A4.js
+      - server/api/admin/students.js
+      - server/api/admin/students/**
+      - server/api/admin/staff-student-bootstrap.js
+      - server/api/router.js
+      - src/main.jsx
+      - tests/m144a4-s2-auth-only.test.mjs
       - src/features/admin/auth/**
   workflow_dispatch:
 permissions:
@@ -47,7 +54,7 @@ jobs:
         run: |
           bash -n scripts/m144a3s3-live.sh
           node --check scripts/m144a3s3-live.mjs
-          node --test tests/m144a3s3-image-metadata.test.mjs tests/m144a3s3f-consent-binding.test.mjs
+          node --test tests/m144a3s3-image-metadata.test.mjs tests/m144a3s3f-consent-binding.test.mjs tests/m144a4-s2-auth-only.test.mjs
           node --check scripts/m144a3s3f-browser.mjs
       - name: Install locked isolated browser dependencies
         working-directory: tests/fixtures/m144a3s3f-playwright

@@ -227,6 +227,8 @@ jobs:
           node --test tests/m144a3s1-supabase-token-exchange.test.mjs tests/staff-identity-verification.test.mjs tests/staff-oidc-authorization-flow.test.mjs tests/staff-oidc-token-exchange.test.mjs tests/staff-individual-session.test.mjs
       - name: M-144A3-S2B academic consent and pinned SDK transport contracts
         run: node --test tests/m144a3s2a-academic-consent.test.mjs tests/m144a3s2b-sdk-transport.test.mjs
+      - name: M-144A4-S2 exact issuer and auth-only source contracts
+        run: node --test tests/m144a4-s2-auth-only.test.mjs
       - name: Full offline QA (M-143 and prior regressions)
         run: npm run qa:offline
       - name: Build (Vite)

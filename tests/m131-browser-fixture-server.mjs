@@ -272,7 +272,7 @@ const server=https.createServer({
       const body=(method==='GET')?undefined:await bodyOf(req);
       const expressLike={method,url:req.url,query,body,headers:req.headers};
       return await handler(expressLike,responseBridge(res),{
-        env,rest:rpc,limiter:async()=>true,
+        env,rest:rpc,limiter:async()=>true,fixture:'m131',
         attemptStore:{async createIfAbsent(){return true;}},
         sessionStore:{
           async resolve(digest){

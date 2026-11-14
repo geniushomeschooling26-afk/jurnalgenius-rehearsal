@@ -1,0 +1,63 @@
+name: M-144A4-S2 auth-only successor contracts
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths:
+      - .github/workflows/m144a4-s2-auth-only.yml
+      - scripts/m144a4-s2-successor.mjs
+      - tests/m144a4-s2-auth-only.test.mjs
+      - .github/workflows/m144a4-hosted-auth-readiness.yml
+      - server/**
+      - src/**
+      - db/**
+      - supabase/**
+      - package.json
+      - package-lock.json
+      - vercel.json
+      - scripts/m144a*
+      - scripts/m139-dependency-security.mjs
+      - tests/fixtures/m144a*
+      - tests/fixtures/m138-auth-test-controls.sql
+      - tests/m117*
+      - tests/m118*
+      - tests/m119*
+      - tests/m120*
+      - tests/m131*
+      - tests/m133*
+      - tests/m138*
+      - tests/m144a3*
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-successor:
+    if: github.repository == 'geniushomeschooling26-afk/jurnalgenius-rehearsal' && github.ref == 'refs/heads/feat/counselor-report-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Confirm exact source and no hosted credentials
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          for v in SUPABASE_URL SUPABASE_SECRET_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_ACCESS_TOKEN DATABASE_URL VERCEL_TOKEN VERCEL_ENV; do
+            test -z "${!v:-}" || exit 1
+          done
+      - name: Controlled delta and immutable S1 evidence
+        run: node scripts/m144a4-s2-successor.mjs
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --include=dev --ignore-scripts --registry=https://registry.npmjs.org
+      - name: Focused and original OIDC security contracts
+        run: |
+          node --test tests/m144a4-s2-auth-only.test.mjs tests/m117-staff-oidc-preview-routes.test.mjs tests/m118-staff-oidc-rate-failclosed.test.mjs tests/m119-staff-oidc-negative-http.test.mjs tests/m120-oidc-to-master-session-integration.test.mjs tests/m133-staff-oidc-router.test.mjs tests/m144a3s3f-consent-binding.test.mjs tests/m144a3s2a-academic-consent.test.mjs tests/staff-identity-verification.test.mjs tests/staff-oidc-authorization-flow.test.mjs tests/staff-oidc-token-exchange.test.mjs tests/staff-individual-session.test.mjs
+          node scripts/function-budget-smoke.mjs
+          node scripts/m139-dependency-security.mjs --lock-only
+          git diff --exit-code
+          git diff --cached --exit-code
+          echo M144A4_S2_SOURCE_CONTRACTS_PASS_HOSTED_BLOCKED

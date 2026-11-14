@@ -1,3 +1,4 @@
+import {denyAuthOnlyStudent} from '../_lib/staffOidcAuthOnlyM144A4.js';
 import {blockLegacyM143} from '../_lib/legacyClosureM143.js';
 import { requireAdminSession } from '../_lib/adminAuth.js';
 import {staffStudentPreviewCutoverRequested,executePreviewStaffStudentMutation}
@@ -17,7 +18,8 @@ function sendError(res, status, code, message) {
   return res.status(status).json({ success: false, message, error: { code } });
 }
 
-export default async function handler(req, res) {
+export default async function handler(req,res,{env=process.env}={}){
+  if(denyAuthOnlyStudent(res,env))return;
   const context = beginRequest(req, res);
   res.setHeader('Cache-Control', 'no-store');
 

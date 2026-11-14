@@ -145,7 +145,7 @@ async function run(){
    return {env:{VERCEL_ENV:'preview',SUPABASE_URL:'https://jbalmcdlclnipljkurpe.supabase.co',SUPABASE_SECRET_KEY:'sb_secret_'+'S'.repeat(40),
     JG_STAFF_OIDC_MODE:'preview',JG_STAFF_OIDC_APP_ORIGIN:app,JG_STAFF_OIDC_ISSUER:issuer,JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT:d.authorization_endpoint,
     JG_STAFF_OIDC_TOKEN_ENDPOINT:d.token_endpoint,JG_STAFF_OIDC_CLIENT_ID:client,JG_STAFF_OIDC_PINNED_JWKS_JSON:JSON.stringify(jwks),
-    JG_STAFF_MASTER_CSRF_SECRET:'M144S3-synthetic-logout-secret-'.repeat(2)},rest,limiter};
+    JG_STAFF_MASTER_CSRF_SECRET:'M144S3-synthetic-logout-secret-'.repeat(2)},rest,limiter,fixture:'s3'};
   }
   async function invoke(handler,req,deps){const res=response();await handler(req,res,deps);return res;}
   async function begin(client,wrongNonce=false){

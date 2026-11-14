@@ -1,5 +1,5 @@
 # M-144A4-S1: source-only readiness. No hosted access, secrets, installs or deployment.
-name: M-144A4 hosted authentication source readiness
+name: M-144A4-S1 historical source readiness
 on:
   push:
     branches: [feat/counselor-report-foundation]
@@ -9,18 +9,6 @@ on:
       - tests/hosted-auth/m144a4-readiness.test.mjs
       - tests/fixtures/m144a4-hosted-auth-readiness.json
       - docs/counselor-reports/m144a4-hosted-auth-readiness.md
-      - server/**
-      - src/**
-      - db/**
-      - supabase/**
-      - package.json
-      - package-lock.json
-      - vercel.json
-      - vite.config.js
-      - scripts/m144a-staging-preflight.mjs
-      - scripts/m144a3s3*
-      - tests/fixtures/m144a3s3f-playwright/**
-      - tests/fixtures/m144a3s3f-image-lock.json
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,6 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: f236e0f0e9dd4ba0dfcbf05aefae58c27a99cba7
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -41,7 +30,7 @@ jobs:
         run: |
           test "$GITHUB_REPOSITORY" = "geniushomeschooling26-afk/jurnalgenius-rehearsal"
           test "$GITHUB_REF" = "refs/heads/feat/counselor-report-foundation"
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "f236e0f0e9dd4ba0dfcbf05aefae58c27a99cba7"
           test -z "$(git status --porcelain)"
           for v in SUPABASE_URL SUPABASE_SECRET_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_ACCESS_TOKEN DATABASE_URL VERCEL_TOKEN VERCEL_ENV; do
             test -z "${!v:-}" || { echo "HOSTED_ENV_FORBIDDEN $v"; exit 1; }

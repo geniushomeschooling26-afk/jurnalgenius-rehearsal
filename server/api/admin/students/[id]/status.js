@@ -1,8 +1,10 @@
+import {denyAuthOnlyStudent} from '../../../_lib/staffOidcAuthOnlyM144A4.js';
 import {executePreviewStaffStudentM127Mutation} from '../../../_lib/staffStudentMutationM127.js';
 import {studentWriteBarrierAllows,denyStudentWrite} from '../../../_lib/studentWriteBarrierM136.js';
 import {beginRequest} from '../../../_lib/requestContext.js';
 
-export default async function handler(req,res){
+export default async function handler(req,res,{env=process.env}={}){
+  if(denyAuthOnlyStudent(res,env))return;
   beginRequest(req,res);
   res.setHeader('Cache-Control','no-store');
   if (req.method !== 'PATCH') {

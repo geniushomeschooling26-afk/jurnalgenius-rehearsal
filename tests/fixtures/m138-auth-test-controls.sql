@@ -4,7 +4,7 @@ begin;
 -- Existing historical admin scopes are intentionally left unchanged.
 insert into m042_audit_prototype.staff_identities(id,provider_subject,role,active)
 values('47000000-0000-4000-8000-000000000138','oidc:'||
- encode(extensions.digest(convert_to('https://m138-idp.example','UTF8')||decode('00','hex')||convert_to('m138-scoped-admin','UTF8'),'sha256'),'hex'),
+ encode(extensions.digest(convert_to('https://jbalmcdlclnipljkurpe.supabase.co/auth/v1','UTF8')||decode('00','hex')||convert_to('m138-scoped-admin','UTF8'),'sha256'),'hex'),
  'academic_admin',true);
 insert into public.m049_staff_student_scopes(staff_id,student_id,grant_kind)
 values('47000000-0000-4000-8000-000000000138','20000000-0000-4000-8000-000000000071','manage');
@@ -19,7 +19,7 @@ begin
   role=case when p_kind='auditor' then 'academic_auditor' else 'academic_admin' end,
   active=p_kind<>'inactive',
   provider_subject=case when p_kind='rebind' then 'oidc:'||repeat('f',64)
-   else 'oidc:'||encode(extensions.digest(convert_to('https://m138-idp.example','UTF8')||decode('00','hex')||convert_to('m138-scoped-admin','UTF8'),'sha256'),'hex') end
+   else 'oidc:'||encode(extensions.digest(convert_to('https://jbalmcdlclnipljkurpe.supabase.co/auth/v1','UTF8')||decode('00','hex')||convert_to('m138-scoped-admin','UTF8'),'sha256'),'hex') end
  where id='47000000-0000-4000-8000-000000000138';
  return found;
 end;

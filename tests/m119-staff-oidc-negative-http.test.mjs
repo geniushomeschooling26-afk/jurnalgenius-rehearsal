@@ -10,8 +10,8 @@ import {
 
 const read=path=>readFileSync(new URL(path,import.meta.url),'utf8');
 const now=Date.parse('2026-11-08T03:00:00Z');
-const origin='https://staff.jurnal.example';
-const issuer='https://identity.example.test';
+const origin='https://jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app';
+const issuer='https://jbalmcdlclnipljkurpe.supabase.co/auth/v1';
 const staffId='47000000-0000-4000-8000-000000000001';
 const subject='staff-m119';
 const clientId='jurnalgenius-staff-m119';
@@ -24,8 +24,8 @@ const env={
   SUPABASE_SECRET_KEY:'sb_secret_'+'z'.repeat(40),
   JG_STAFF_OIDC_MODE:'preview',JG_STAFF_OIDC_APP_ORIGIN:origin,
   JG_STAFF_OIDC_ISSUER:issuer,
-  JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT:issuer+'/authorize',
-  JG_STAFF_OIDC_TOKEN_ENDPOINT:issuer+'/token',
+  JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT:issuer+'/oauth/authorize',
+  JG_STAFF_OIDC_TOKEN_ENDPOINT:issuer+'/oauth/token',
   JG_STAFF_OIDC_CLIENT_ID:clientId,
   JG_STAFF_OIDC_PINNED_JWKS_JSON:JSON.stringify({keys:[
     {kty:'RSA',kid:'m119-key',alg:'RS256',n:jwk.n,e:jwk.e},
@@ -45,7 +45,7 @@ function response(){
 }
 function request(route,extra={}){
   return {method:'GET',url:route,headers:{
-    host:'staff.jurnal.example','sec-fetch-site':'cross-site',...extra,
+    host:'jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app','sec-fetch-site':'cross-site',...extra,
   }};
 }
 function dependencies({role='academic_admin',active=true,

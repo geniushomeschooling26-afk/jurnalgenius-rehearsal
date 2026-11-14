@@ -1,3 +1,4 @@
+import {denyAuthOnlyAdmin} from './_lib/staffOidcAuthOnlyM144A4.js';
 import operatorHealth from './admin/operator-health.js';
 import teacherAdministration from './admin/teacher-administration.js';
 import teacherJournal from './teacher/journal.js';
@@ -181,9 +182,10 @@ function exactStaffRoute(req,route){
   return Object.entries(req.query||{}).every(([key,value])=>
     key==='route'||(typeof value==='string'&&pairs.get(key)===value));
 }
-export default async function handler(req, res) {
+export default async function handler(req, res, {env=process.env}={}) {
   const route=normalizeRoute(req.query?.route);
   if(!exactStaffRoute(req,route))return sendNotFound(res);
+  if(denyAuthOnlyAdmin(route,res,env))return;
   let resolved;
   try{resolved=resolveApiRoute(req.query?.route);}
   catch{return sendNotFound(res);}

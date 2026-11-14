@@ -8,7 +8,7 @@ import {bootstrapPreviewStaffLogout,logoutPreviewStaffOidc} from '../server/api/
 import {makeStaffSessionCsrfToken,makeStaffLogoutCsrfToken,staffSessionDigestFromRequest} from '../server/api/_lib/staffIndividualSession.js';
 import {logoutStaffPreview,staffOidcUiEnabled,STAFF_LOGIN_PATH} from '../src/features/admin/students/staffOidcPreviewUiApi.js';
 
-const origin='https://staff.example.test',issuer='https://idp.example.test';
+const origin='https://jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app',issuer='https://jbalmcdlclnipljkurpe.supabase.co/auth/v1';
 const actor='47000000-0000-4000-8000-000000000001';
 const secret='M133-synthetic-only-logout-secret-'.repeat(2);
 const {privateKey,publicKey}=crypto.generateKeyPairSync('rsa',{modulusLength:2048});
@@ -16,8 +16,8 @@ const jwk=publicKey.export({format:'jwk'});
 const env={VERCEL_ENV:'preview',SUPABASE_URL:'https://jbalmcdlclnipljkurpe.supabase.co',
   SUPABASE_SECRET_KEY:'sb_secret_'+'Q'.repeat(40),
   JG_STAFF_OIDC_MODE:'preview',JG_STAFF_OIDC_APP_ORIGIN:origin,
-  JG_STAFF_OIDC_ISSUER:issuer,JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT:issuer+'/authorize',
-  JG_STAFF_OIDC_TOKEN_ENDPOINT:issuer+'/token',JG_STAFF_OIDC_CLIENT_ID:'m133-staff-synthetic',
+  JG_STAFF_OIDC_ISSUER:issuer,JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT:issuer+'/oauth/authorize',
+  JG_STAFF_OIDC_TOKEN_ENDPOINT:issuer+'/oauth/token',JG_STAFF_OIDC_CLIENT_ID:'m133-staff-synthetic',
   JG_STAFF_OIDC_PINNED_JWKS_JSON:JSON.stringify({keys:[{...jwk,kid:'m133-key',alg:'RS256'}]}),
   JG_STAFF_MASTER_CSRF_SECRET:secret,
 };
@@ -33,7 +33,7 @@ function response(){
     end(){this.headersSent=true;this.writableEnded=true;return this;}};
 }
 function req(route,{method='GET',url='/api/'+route,cookie,headers={},query={}}={}){
-  return {method,url,query:{route,...query},headers:{host:'staff.example.test',
+  return {method,url,query:{route,...query},headers:{host:'jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app',
     'sec-fetch-site':'same-origin',...(cookie?{cookie}:{}),...headers}};
 }
 async function dispatch(route,opts={}){
@@ -84,7 +84,7 @@ test('M-133 real consolidated handler synthetic signed OIDC start/callback/logou
     const json=v=>new Response(JSON.stringify(v),{status:200,headers:{'content-type':'application/json'}});
     globalThis.fetch=async(url,opts)=>{
       const path=new URL(url);
-      if(path.href===issuer+'/token'){
+      if(path.href===issuer+'/oauth/token'){
         tokenExchanges++;
         const form=new URLSearchParams(opts.body);assert.equal(form.get('code_verifier'),attempt.codeVerifier);
         const now=Math.floor(Date.now()/1000);
@@ -115,7 +115,7 @@ test('M-133 real consolidated handler synthetic signed OIDC start/callback/logou
     const start=await dispatch('admin/staff-oidc/start');
     assert.equal(start.statusCode,302,JSON.stringify(start.body));
     const loc=new URL(start.getHeader('Location'));
-    assert.equal(loc.origin,issuer);assert.equal(loc.searchParams.get('code_challenge_method'),'S256');
+    assert.equal(loc.origin,new URL(issuer).origin);assert.equal(loc.searchParams.get('code_challenge_method'),'S256');
     const binding=start.getHeader('Set-Cookie').split(';')[0];
     const callbackRoute='admin/staff-oidc/callback';
     const callbackUrl='/api/'+callbackRoute+'?state='+loc.searchParams.get('state')+'&code=synthetic-code&iss='+encodeURIComponent(issuer);
@@ -143,7 +143,7 @@ test('M-133 logout bootstrap authenticates active session without global grants 
   let resolves=0;
   const store={async resolve(digest){resolves++;return {staffId:actor,role:'academic_auditor'};}};
   const run=async(headers={},extra={},deps={})=>{
-    const r=response();await bootstrapPreviewStaffLogout({method:'GET',url,query:{},headers:{host:'staff.example.test',
+    const r=response();await bootstrapPreviewStaffLogout({method:'GET',url,query:{},headers:{host:'jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app',
       'sec-fetch-site':'same-origin','x-jg-staff-auth':'preview',cookie,...headers},...extra},r,
       {env,rest:async()=>{throw Error('unexpected DB');},limiter:async()=>true,sessionStore:store,...deps});return r;
   };
@@ -157,7 +157,7 @@ test('M-133 logout bootstrap authenticates active session without global grants 
   assert.equal((await run({}, {},{sessionStore:{resolve:async()=>{throw Error('down');}}})).statusCode,503);
   assert.equal((await run({}, {},{limiter:async()=>false})).statusCode,503);
   const out=response();await logoutPreviewStaffOidc({method:'POST',url:'/api/admin/staff-oidc/logout',
-    headers:{host:'staff.example.test','sec-fetch-site':'same-origin',cookie,
+    headers:{host:'jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app','sec-fetch-site':'same-origin',cookie,
       'x-jg-staff-csrf':makeStaffSessionCsrfToken({headers:{cookie}},{secret})}},out,
     {env,limiter:async()=>true,sessionStore:{revoke:async()=>{throw Error('must not revoke');}}});
   assert.equal(out.statusCode,403);

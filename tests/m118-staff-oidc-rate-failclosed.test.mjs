@@ -12,16 +12,16 @@ import {
 } from '../server/api/_lib/staffIndividualSession.js';
 
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
-const origin='https://staff.jurnal.example';
-const issuer='https://identity.example.test';
+const origin='https://jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app';
+const issuer='https://jbalmcdlclnipljkurpe.supabase.co/auth/v1';
 const secret='C'.repeat(48);
 const env={
   VERCEL_ENV:'preview',SUPABASE_URL:'https://jbalmcdlclnipljkurpe.supabase.co',
   SUPABASE_SECRET_KEY:'sb_secret_'+'z'.repeat(40),
   JG_STAFF_OIDC_MODE:'preview',JG_STAFF_OIDC_APP_ORIGIN:origin,
   JG_STAFF_OIDC_ISSUER:issuer,
-  JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT:issuer+'/authorize',
-  JG_STAFF_OIDC_TOKEN_ENDPOINT:issuer+'/token',
+  JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT:issuer+'/oauth/authorize',
+  JG_STAFF_OIDC_TOKEN_ENDPOINT:issuer+'/oauth/token',
   JG_STAFF_OIDC_CLIENT_ID:'jurnalgenius-staff-m118',
   // Nonempty pinned JWK structure is sufficient here because the rate
   // limiter must deny before any token verification/network exchange.
@@ -41,7 +41,7 @@ function response(){
 }
 function request(method,url,extra={}){
   return {method,url,headers:{
-    host:'staff.jurnal.example','sec-fetch-site':'same-origin',
+    host:'jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app','sec-fetch-site':'same-origin',
     origin,...extra,
   }};
 }

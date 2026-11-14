@@ -4,7 +4,7 @@ import {bindProviderAuthorization,verifyConsentBinding,parseConsentBindingCookie
 import {startPreviewStaffOidc,readPreviewConsentBinding,callbackPreviewStaffOidc} from '../server/api/_lib/staffOidcPreviewRoutes.js';
 import {createAcademicConsentFlow,readAcademicConsentBinding} from '../src/features/admin/auth/supabaseAcademicConsent.js';
 import {resolveApiRoute} from '../server/api/router.js';
-const origin='https://fixture-app.example.test',issuer='https://fixture-idp.example.test/auth/v1',clientId='synthetic-client-id',callback=origin+'/api/admin/staff-oidc/callback';
+const origin='https://jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app',issuer='https://jbalmcdlclnipljkurpe.supabase.co/auth/v1',clientId='synthetic-client-id',callback=origin+'/api/admin/staff-oidc/callback';
 const config={issuer,authorizationEndpoint:issuer+'/oauth/authorize',clientId,redirectUri:callback};
 const binding='B'.repeat(43),state='S'.repeat(43),id='01234567-89ab-cdef-0123-456789abcdef',secret='synthetic-consent-binding-secret-'.repeat(2);
 const nowMs=1700000000000;

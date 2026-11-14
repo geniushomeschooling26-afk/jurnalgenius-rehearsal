@@ -19,12 +19,12 @@ function jwt(role){const now=Math.floor(Date.now()/1000),signed=enc({alg:'HS256'
  return signed+'.'+crypto.createHmac('sha256',secret).update(signed).digest('base64url');}
 const service=jwt('service_role'),browser=jwt('authenticated');
 const actor='47000000-0000-4000-8000-000000000138',A='20000000-0000-4000-8000-000000000071',B='20000000-0000-4000-8000-000000000072';
-const origin='https://m138-app.example',issuer='https://m138-idp.example',sub='m138-scoped-admin',client='m138-synthetic-client';
+const origin='https://jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app',issuer='https://jbalmcdlclnipljkurpe.supabase.co/auth/v1',sub='m138-scoped-admin',client='m138-synthetic-client';
 const subject='oidc:'+crypto.createHash('sha256').update(issuer+'\0'+sub).digest('hex');
 const {privateKey,publicKey}=crypto.generateKeyPairSync('rsa',{modulusLength:2048});
 const env={VERCEL_ENV:'preview',SUPABASE_URL:'https://jbalmcdlclnipljkurpe.supabase.co',SUPABASE_SECRET_KEY:'sb_secret_'+'Q'.repeat(40),
- JG_STAFF_OIDC_MODE:'preview',JG_STAFF_OIDC_APP_ORIGIN:origin,JG_STAFF_OIDC_ISSUER:issuer,JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT:issuer+'/authorize',
- JG_STAFF_OIDC_TOKEN_ENDPOINT:issuer+'/token',JG_STAFF_OIDC_CLIENT_ID:client,JG_STAFF_OIDC_PINNED_JWKS_JSON:JSON.stringify({keys:[{...publicKey.export({format:'jwk'}),kid:'m138-key',alg:'RS256'}]}),
+ JG_STAFF_OIDC_MODE:'preview',JG_STAFF_OIDC_APP_ORIGIN:origin,JG_STAFF_OIDC_ISSUER:issuer,JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT:issuer+'/oauth/authorize',
+ JG_STAFF_OIDC_TOKEN_ENDPOINT:issuer+'/oauth/token',JG_STAFF_OIDC_CLIENT_ID:client,JG_STAFF_OIDC_PINNED_JWKS_JSON:JSON.stringify({keys:[{...publicKey.export({format:'jwk'}),kid:'m138-key',alg:'RS256'}]}),
  JG_STAFF_MASTER_CSRF_SECRET:'M138-logout-synthetic-only-'.repeat(2),JG_STAFF_STUDENT_CSRF_SECRET:'M138-student-synthetic-only-'.repeat(2),
  JG_STAFF_STUDENT_ORIGIN:origin,JG_STAFF_STUDENT_CUTOVER:'preview',JG_STAFF_STUDENT_MUTATION_MODE:'preview',JG_STAFF_STUDENT_UI_BOOTSTRAP_MODE:'preview',
  JG_STAFF_STUDENT_LIST_MODE:'preview',JG_STAFF_STUDENT_READ_MODE:'preview'};
@@ -38,7 +38,7 @@ const rest=(path,opts)=>transport(path,opts);
 const rpc=(name,data,auth=service)=>transport('rpc/'+name,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)},auth);
 async function value(name,data,auth=service){const r=await rpc(name,data,auth);assert.equal(r.status,200,await r.clone().text());return r.json();}
 function response(){const headers=new Map();return {statusCode:200,body:null,headersSent:false,writableEnded:false,setHeader(k,v){headers.set(k.toLowerCase(),v);},getHeader(k){return headers.get(k.toLowerCase());},status(n){this.statusCode=n;return this;},json(v){this.body=v;this.headersSent=true;this.writableEnded=true;return this;},end(){this.headersSent=true;this.writableEnded=true;return this;}};}
-function req(url,{method='GET',cookie='',headers={},query={}}={}){return {method,url,query,headers:{host:'m138-app.example','sec-fetch-site':'same-origin',...(cookie?{cookie}:{}),...headers}};}
+function req(url,{method='GET',cookie='',headers={},query={}}={}){return {method,url,query,headers:{host:'jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app','sec-fetch-site':'same-origin',...(cookie?{cookie}:{}),...headers}};}
 const limiter=(req,res,opts)=>enforceRateLimit(req,res,opts,{consumeRateLimitImpl:async(_req,scope,limit,windowSeconds)=>value('consume_api_rate_limit',{p_key:'m138-'+scope,p_limit:limit,p_window_seconds:windowSeconds})});
 const deps={env,rest,limiter};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -55,7 +55,7 @@ async function login({tokenSub=sub,wrongNonce=false,beforeIssue=null}={}){
  const binding=start.getHeader('Set-Cookie').split(';')[0];
  const callback=req('/api/admin/staff-oidc/callback?state='+u.searchParams.get('state')+'&code=m138-code&iss='+encodeURIComponent(issuer),{cookie:binding,headers:{'sec-fetch-site':'cross-site'}});
  let exchanges=0;
- const fetchImpl=async(url,opts)=>{exchanges++;assert.equal(url,issuer+'/token');const form=new URLSearchParams(opts.body);
+ const fetchImpl=async(url,opts)=>{exchanges++;assert.equal(url,issuer+'/oauth/token');const form=new URLSearchParams(opts.body);
   assert.equal(form.get('code'),'m138-code');assert.equal(form.get('client_id'),client);
   assert.equal(crypto.createHash('sha256').update(form.get('code_verifier')).digest('base64url'),u.searchParams.get('code_challenge'));
   return new Response(JSON.stringify({token_type:'Bearer',access_token:'m138-synthetic-access',id_token:signedId(wrongNonce?'X'.repeat(43):u.searchParams.get('nonce'),tokenSub)}),{status:200,headers:{'content-type':'application/json'}});

@@ -12,8 +12,8 @@ import {STAFF_SESSION_COOKIE,makeStaffLogoutCsrfToken}
 
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 const now=Date.parse('2026-11-08T03:00:00.000Z');
-const origin='https://staff.jurnal.example';
-const issuer='https://identity.example.test';
+const origin='https://jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app';
+const issuer='https://jbalmcdlclnipljkurpe.supabase.co/auth/v1';
 const actor='47000000-0000-4000-8000-000000000001';
 const subject='staff-m117';
 const provider='oidc:'+crypto.createHash('sha256')
@@ -25,8 +25,8 @@ const env={
   SUPABASE_SECRET_KEY:'sb_secret_'+'z'.repeat(40),
   JG_STAFF_OIDC_MODE:'preview',JG_STAFF_OIDC_APP_ORIGIN:origin,
   JG_STAFF_OIDC_ISSUER:issuer,
-  JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT:issuer+'/authorize',
-  JG_STAFF_OIDC_TOKEN_ENDPOINT:issuer+'/token',
+  JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT:issuer+'/oauth/authorize',
+  JG_STAFF_OIDC_TOKEN_ENDPOINT:issuer+'/oauth/token',
   JG_STAFF_OIDC_CLIENT_ID:'jurnalgenius-staff-m117',
   JG_STAFF_OIDC_PINNED_JWKS_JSON:JSON.stringify({keys:[
     {kty:'RSA',kid:'m117-key',alg:'RS256',n:jwk.n,e:jwk.e}
@@ -45,7 +45,7 @@ function response(){
 }
 function request(route,extras={}){
   return {method:'GET',url:route,headers:{
-    host:'staff.jurnal.example',
+    host:'jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app',
     'sec-fetch-site':'same-origin',...extras,
   }};
 }
@@ -171,7 +171,7 @@ test('M-117 OIDC HTTP disabled in Production/misconfigured; no provider, DB, coo
     assert.equal(s.getHeader('Set-Cookie'),undefined);
     const c=response();
     await callbackPreviewStaffOidc(
-      callbackRequest('https://identity.example.test/authorize?state='+
+      callbackRequest('https://jbalmcdlclnipljkurpe.supabase.co/auth/v1/oauth/authorize?state='+
         'x'.repeat(43),'jg_staff_oidc_attempt='+ 'y'.repeat(43)),
       c,{...deps,nowMs:now,fetchImpl:async()=>{throw Error('network');}});
     assert.equal(c.statusCode,503);
@@ -185,7 +185,7 @@ test('M-117 HTTP start uses pinned IdP PKCE S256 and HttpOnly Lax binding',async
   assert.equal(s.statusCode,302,JSON.stringify(s.body));
   assert.equal(s.ended,true);
   const url=new URL(s.getHeader('Location'));
-  assert.equal(url.origin,issuer);
+  assert.equal(url.origin,new URL(issuer).origin);
   assert.equal(url.searchParams.get('response_type'),'code');
   assert.equal(url.searchParams.get('code_challenge_method'),'S256');
   assert.equal(url.searchParams.get('redirect_uri'),

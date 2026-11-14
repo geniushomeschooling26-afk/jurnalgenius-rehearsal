@@ -2,6 +2,7 @@
 // Only server-side code consumes OIDC state, code, JWKS and staff identities.
 // The M-138 private database RPCs are NOT deployed to staging/Production.
 import crypto from 'node:crypto';
+import {AUTH_ONLY_LANDING,authOnlyRequested,authOnlyRequestMatches,exactStaffOidcTarget} from './staffOidcAuthOnlyM144A4.js';
 import {
   startStaffOidcAuthorization,consumeStaffOidcCallback,
   clearStaffOidcAttemptCookie,STAFF_OIDC_ATTEMPT_COOKIE,
@@ -49,9 +50,10 @@ function origin(raw){
     return u;
   }catch{return null;}
 }
-function exactConfig(env){
+function exactConfig(env,fixture=null){
   if(env?.JG_STAFF_OIDC_MODE!=='preview'||env.VERCEL_ENV!=='preview'
     ||env.SUPABASE_URL!==PREVIEW_SUPABASE
+    ||!exactStaffOidcTarget(env,fixture)
     ||typeof env.SUPABASE_SECRET_KEY!=='string'
     ||!((env.SUPABASE_SECRET_KEY.startsWith('sb_secret_')
         &&env.SUPABASE_SECRET_KEY.length>=30)
@@ -192,10 +194,10 @@ async function lookup(subject,rest,observer=null){
 }
 export async function startPreviewStaffOidc(req,res,{
   env=process.env,rest=supabaseRest,limiter=enforceRateLimit,
-  attemptStore=null,nowMs=Date.now(),fetchImpl=globalThis.fetch,
+  attemptStore=null,nowMs=Date.now(),fetchImpl=globalThis.fetch,fixture=null,
 }={}){
   headers(res);
-  const trusted=exactConfig(env);
+  const trusted=exactConfig(env,fixture);
   if(!trusted||typeof rest!=='function'||typeof limiter!=='function')
     return no(res,503,'STAFF_OIDC_DISABLED');
   if(req?.method!=='GET'||req?.url!==START)
@@ -221,14 +223,14 @@ export async function startPreviewStaffOidc(req,res,{
 export async function callbackPreviewStaffOidc(req,res,{
   env=process.env,rest=supabaseRest,limiter=enforceRateLimit,
   attemptStore=null,sessionStore=null,fetchImpl=globalThis.fetch,
-  nowMs=Date.now(),testStageObserver=null,
+  nowMs=Date.now(),testStageObserver=null,fixture=null,
 }={}){
   headers(res);
   // Clear only temporary OIDC attempt cookie on all callback failures.
   const repeat=env?.JG_STAFF_OIDC_REPEAT_CONSENT_MODE==='preview';
   const cleared=repeat?[clearStaffOidcAttemptCookie(),clearConsentBindingCookie()]:clearStaffOidcAttemptCookie();
   res.setHeader('Set-Cookie',cleared);
-  const trusted=exactConfig(env);
+  const trusted=exactConfig(env,fixture);
   if(!trusted||typeof rest!=='function'||typeof limiter!=='function'
     ||typeof fetchImpl!=='function')
     return no(res,503,'STAFF_OIDC_DISABLED');
@@ -260,17 +262,17 @@ export async function callbackPreviewStaffOidc(req,res,{
       store:sessionStore||makeM138StaffSessionStore({rest}),
     });
     reportStage(testStageObserver,'session-issued');
-    return redirect(res,303,trusted.appOrigin+STAFF_LANDING,
+    return redirect(res,303,trusted.appOrigin+(authOnlyRequested(env)?AUTH_ONLY_LANDING:STAFF_LANDING),
       [clearStaffOidcAttemptCookie(),...(repeat?[clearConsentBindingCookie()]:[]),issued.setCookie]);
   }catch{return no(res,401,'STAFF_OIDC_CALLBACK_REJECTED');}
 }
 // S3F: read only the server-authenticated state for this exact authorization_id.
 // No attempt consumption, session creation, provider token or role returned.
 export async function readPreviewConsentBinding(req,res,{
-  env=process.env,limiter=enforceRateLimit,nowMs=Date.now(),
+  env=process.env,limiter=enforceRateLimit,nowMs=Date.now(),fixture=null,
 }={}){
   headers(res);
-  const trusted=exactConfig(env);
+  const trusted=exactConfig(env,fixture);
   if(!trusted||env.JG_STAFF_OIDC_REPEAT_CONSENT_MODE!=='preview'||typeof limiter!=='function')return no(res,503,'STAFF_OIDC_CONSENT_DISABLED');
   const id=req?.headers?.['x-jg-authorization-id'];
   if(req?.method!=='GET'||req.url!==CONSENT_BINDING_PATH||Object.keys(req.query||{}).length||
@@ -285,10 +287,10 @@ export async function readPreviewConsentBinding(req,res,{
 // M-133: logout-only proof, no master or student scope is granted.
 export async function bootstrapPreviewStaffLogout(req,res,{
   env=process.env,rest=supabaseRest,limiter=enforceRateLimit,
-  sessionStore=null,
+  sessionStore=null,fixture=null,
 }={}){
   headers(res);
-  const trusted=exactConfig(env);
+  const trusted=exactConfig(env,fixture);
   if(!trusted||typeof rest!=='function'||typeof limiter!=='function')
     return no(res,503,'STAFF_OIDC_DISABLED');
   if(req?.method!=='GET'||req?.url!==LOGOUT_BOOTSTRAP
@@ -298,6 +300,7 @@ export async function bootstrapPreviewStaffLogout(req,res,{
     ||(req.headers?.['content-length']!==undefined&&req.headers['content-length']!=='0'))
     return no(res,403,'STAFF_OIDC_LOGOUT_BOOTSTRAP_ROUTE');
   if(!sameOrigin(req,trusted.appOrigin)
+    ||!authOnlyRequestMatches(req,env)
     ||req.headers?.['sec-fetch-mode']==='navigate'
     ||req.headers?.['x-jg-staff-auth']!=='preview')
     return no(res,403,'STAFF_OIDC_LOGOUT_ORIGIN');
@@ -306,7 +309,7 @@ export async function bootstrapPreviewStaffLogout(req,res,{
       return res.headersSent||res.writableEnded?undefined:
         no(res,503,'STAFF_OIDC_LIMIT_UNAVAILABLE');
     const staff=await resolveStaffSession(req,{
-      store:sessionStore||makeM138StaffSessionStore({rest}),requiredRole:null,
+      store:sessionStore||makeM138StaffSessionStore({rest}),requiredRole:authOnlyRequested(env)?'academic_admin':null,
     });
     if(!staff)return no(res,401,'STAFF_OIDC_LOGOUT_SESSION');
     const csrfToken=makeStaffLogoutCsrfToken(req,{secret:env.JG_STAFF_MASTER_CSRF_SECRET});
@@ -316,15 +319,15 @@ export async function bootstrapPreviewStaffLogout(req,res,{
 
 export async function logoutPreviewStaffOidc(req,res,{
   env=process.env,rest=supabaseRest,limiter=enforceRateLimit,
-  sessionStore=null,
+  sessionStore=null,fixture=null,
 }={}){
   headers(res);
-  const trusted=exactConfig(env);
+  const trusted=exactConfig(env,fixture);
   if(!trusted||typeof rest!=='function'||typeof limiter!=='function')
     return no(res,503,'STAFF_OIDC_DISABLED');
   if(req?.method!=='POST'||req?.url!==LOGOUT)
     return no(res,req?.method!=='POST'?405:404,'STAFF_OIDC_LOGOUT_ROUTE');
-  if(!sameOrigin(req,trusted.appOrigin))
+  if(!sameOrigin(req,trusted.appOrigin)||!authOnlyRequestMatches(req,env))
     return no(res,403,'STAFF_OIDC_LOGOUT_ORIGIN');
   const supplied=req.headers?.['x-jg-staff-csrf'];
   let expected;
@@ -342,6 +345,7 @@ export async function logoutPreviewStaffOidc(req,res,{
       store:sessionStore||makeM138StaffSessionStore({rest}),
     });
     res.setHeader('Set-Cookie',value.clearCookie);
+    if(authOnlyRequested(env)&&value.revoked!==true)return no(res,503,'STAFF_OIDC_LOGOUT_REVOKE_FAILED');
     return res.status(200).json({success:true,authenticated:false});
   }catch{
     // Browser cookie removed, but DB revocation is NOT claimed successful.

@@ -16,8 +16,8 @@ import {
 
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 const now=Date.parse('2026-11-08T03:00:00Z');
-const appOrigin='https://staff.jurnal.example';
-const issuer='https://identity.example.test';
+const appOrigin='https://jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app';
+const issuer='https://jbalmcdlclnipljkurpe.supabase.co/auth/v1';
 const staffId='47000000-0000-4000-8000-000000000001';
 const subject='staff-m120';
 const clientId='jurnalgenius-staff-m120';
@@ -32,8 +32,8 @@ const env={
   JG_STAFF_OIDC_APP_ORIGIN:appOrigin,JG_STAFF_MASTER_ORIGIN:appOrigin,
   JG_STAFF_MASTER_CSRF_SECRET:'C'.repeat(48),
   JG_STAFF_OIDC_ISSUER:issuer,
-  JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT:issuer+'/authorize',
-  JG_STAFF_OIDC_TOKEN_ENDPOINT:issuer+'/token',
+  JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT:issuer+'/oauth/authorize',
+  JG_STAFF_OIDC_TOKEN_ENDPOINT:issuer+'/oauth/token',
   JG_STAFF_OIDC_CLIENT_ID:clientId,
   JG_STAFF_OIDC_PINNED_JWKS_JSON:JSON.stringify({keys:[
     {kty:'RSA',kid:'m120-key',alg:'RS256',n:jwk.n,e:jwk.e},
@@ -51,7 +51,7 @@ function response(){
 }
 function request(path,{method='GET',cookie='',site='same-origin',
   origin=null}={}){
-  const headers={host:'staff.jurnal.example','sec-fetch-site':site};
+  const headers={host:'jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app','sec-fetch-site':site};
   if(cookie)headers.cookie=cookie;
   if(origin)headers.origin=origin;
   return {method,url:path,headers};
@@ -139,7 +139,7 @@ function harness(){
     const result=response();
     const fetchImpl=async url=>{
       calls.token++;
-      assert.equal(url,issuer+'/token');
+      assert.equal(url,issuer+'/oauth/token');
       return new Response(JSON.stringify({
         token_type:'Bearer',access_token:'m120-synthetic-access-token',
         id_token:jwt(nonce),
