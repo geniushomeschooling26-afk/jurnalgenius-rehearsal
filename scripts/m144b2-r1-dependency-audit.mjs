@@ -55,6 +55,9 @@ function canonicalAcl(value){
 export function normalizeCatalog(input){
  const v=JSON.parse(input);
  for(const group of ['tables','functions','default_acl'])for(const x of v[group]??[])x.acl=canonicalAcl(x.acl);
+ // PG17 table acldefault('r', owner): full owner privileges including MAINTAIN.
+ // NULL means built-in defaults, not an empty ACL. Only exact owner-only default is equivalent.
+ for(const x of v.tables??[])if(x.owner==='postgres'&&x.acl==='{postgres=arwdDxtm/postgres}')x.acl=null;
  for(const x of v.constraints??[]){
   for(const [name,col,max,pattern] of checks){
    if(x.name!==name||!['staff_identities','m045_oidc_attempts'].includes(x.table))continue;

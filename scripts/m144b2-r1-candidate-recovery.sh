@@ -74,8 +74,39 @@ start restore; restored="$started"
 sed '/^CREATE ROLE m144_fixture_root;$/d' "$tmp/globals.sql" | root "$restored" --single-transaction -f -
 root "$restored" -c 'alter database postgres owner to postgres;'
 ctx "$restored"
+# pg_dump does not emit ALTER EXTENSION OWNER; restore would create pgcrypto as root.
+# Preinstall the exact trusted extension as its original non-superuser owner.
+extension_state(){ root "$1" -c "select e.extname||'|'||e.extversion||'|'||n.nspname||'|'||pg_get_userbyid(e.extowner) from pg_extension e join pg_namespace n on n.oid=e.extnamespace where e.extname='pgcrypto'"; }
+[[ "$(extension_state "$source")" == 'pgcrypto|1.3|extensions|postgres' ]]
+[[ -z "$(extension_state "$restored")" ]]
+db "$restored" --single-transaction -c "create schema extensions authorization postgres; create extension pgcrypto with schema extensions version '1.3';"
+[[ "$(extension_state "$restored")" == "$(extension_state "$source")" ]]
+# Exactly one precreated schema entry skipped; all ACLs and other archive entries retained.
+[[ "$(grep -Ec '^[0-9]+; [0-9]+ [0-9]+ SCHEMA - extensions postgres
+observe "$restored" restored;compare candidate restored
+catalog "$restored";history "$restored"
+db "$restored" -f - < tests/m144b2-r1-restored-lifecycle.sql
+observe "$restored" afterprobe;compare candidate afterprobe
+echo M144B2_R1_CANDIDATE_RESTORE_EXACT_STATE_PASS
+# Real restore failure after DDL begins: independent empty DB with conflicting table.
+start failed; failed="$started"
+sed '/^CREATE ROLE m144_fixture_root;$/d' "$tmp/globals.sql" | root "$failed" --single-transaction -f -
+root "$failed" -c 'alter database postgres owner to postgres; create table public.teachers(id integer);'
+observe "$failed" failbefore
+if docker exec -i "$failed" pg_restore -U m144_fixture_root -d postgres --no-password --exit-on-error --single-transaction < "$tmp/candidate.dump" > "$tmp/restorefail.log" 2>&1;then echo M144B2_R1_CONFLICT_RESTORE_ACCEPTED;exit 1;fi
+grep -Fq 'relation "teachers" already exists' "$tmp/restorefail.log"
+observe "$failed" failafter;compare failbefore failafter
+echo M144B2_R1_RESTORE_CONFLICT_ATOMIC_ROLLBACK_PASS
+observe "$source" sourcefinal;compare candidate sourcefinal
+catalog "$source"
+echo M144B2_R1_FINAL_CANDIDATE_RECOVERY_PASS_HOSTED_BLOCKED
+ "$tmp/toc")" == 1 ]]
+sed -E '/^[0-9]+; [0-9]+ [0-9]+ SCHEMA - extensions postgres$/s/^/;/' "$tmp/toc" > "$tmp/restore.toc"
+guard "$restored";docker exec -i "$restored" sh -c 'umask 077; cat > /tmp/jg-restore.toc' < "$tmp/restore.toc"
 (cd "$tmp" && sha256sum --check --status candidate.sha256)
-guard "$restored";docker exec -i "$restored" pg_restore -U m144_fixture_root -d postgres --no-password --exit-on-error --single-transaction < "$tmp/candidate.dump"
+guard "$restored";docker exec -i "$restored" pg_restore -U m144_fixture_root -d postgres --no-password --exit-on-error --single-transaction --use-list=/tmp/jg-restore.toc < "$tmp/candidate.dump"
+[[ "$(extension_state "$restored")" == "$(extension_state "$source")" ]]
+echo M144B2_R1_EXTENSION_OWNER_RESTORE_PASS
 observe "$restored" restored;compare candidate restored
 catalog "$restored";history "$restored"
 db "$restored" -f - < tests/m144b2-r1-restored-lifecycle.sql

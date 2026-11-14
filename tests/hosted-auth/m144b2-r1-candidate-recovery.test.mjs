@@ -38,3 +38,21 @@ test('public constraint catalog normalizes only exact equivalent CHECK expressio
  assert.equal(normalizeCatalog(JSON.stringify(a)),normalizeCatalog(JSON.stringify(b)));
  b.constraints[0].validated=false;assert.notEqual(normalizeCatalog(JSON.stringify(a)),normalizeCatalog(JSON.stringify(b)));
 });
+
+test('PG17 null table ACL equals only exact built-in postgres owner defaults',()=>{
+ const a={tables:[{table:'audit',owner:'postgres',acl:'{postgres=arwdDxtm/postgres}',rls:true,force:false}]};
+ const b=structuredClone(a);b.tables[0].acl=null;
+ assert.equal(normalizeCatalog(JSON.stringify(a)),normalizeCatalog(JSON.stringify(b)));
+ for(const acl of ['{}','{postgres=arwdDxt/postgres}','{postgres=arwdDxtm/postgres,anon=r/postgres}','{postgres=arwdDxtm*/postgres}','{postgres=arwdDxtm/anon}']){
+  b.tables[0].acl=acl;assert.notEqual(normalizeCatalog(JSON.stringify(a)),normalizeCatalog(JSON.stringify(b)));
+ }
+ b.tables[0].acl=null;b.tables[0].owner='m144_fixture_root';assert.notEqual(normalizeCatalog(JSON.stringify(a)),normalizeCatalog(JSON.stringify(b)));
+});
+test('extension owner mismatch remains substantive',()=>{
+ const a={extensions:[{name:'pgcrypto',owner:'postgres',schema:'extensions',version:'1.3'}]},b=structuredClone(a);
+ b.extensions[0].owner='m144_fixture_root';assert.notEqual(normalizeCatalog(JSON.stringify(a)),normalizeCatalog(JSON.stringify(b)));
+ const s=read('scripts/m144b2-r1-candidate-recovery.sh');
+ assert.ok(s.includes("create extension pgcrypto with schema extensions version '1.3'"));
+ assert.ok(s.includes('M144B2_R1_EXTENSION_OWNER_RESTORE_PASS'));
+ assert.ok(s.includes('--use-list=/tmp/jg-restore.toc'));
+});
