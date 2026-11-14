@@ -1,0 +1,43 @@
+name: M-144C-R1 authoritative recovery reconciliation
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths:
+      - .github/workflows/m144c-r1-reconciliation.yml
+      - docs/counselor-reports/m144c-r1-reconciliation.md
+      - scripts/m144c-r1-checkpoint.mjs
+      - scripts/m144c-r1-reconciliation.sh
+      - tests/fixtures/m144c-r1-recovery-checkpoint.json
+      - tests/hosted-auth/m144c-r1-checkpoint.test.mjs
+      - tests/m144c-r1-authoritative-change.sql
+      - tests/m144c-r1-probes.sql
+      - tests/m144c-r1-reconcile.sql
+      - tests/m144c-r1-seed.sql
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconciliation:
+    if: github.repository == 'geniushomeschooling26-afk/jurnalgenius-rehearsal' && github.ref == 'refs/heads/feat/counselor-report-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Historical R0 source exact SHA
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/r0" dbdf51dfa47a3ed146ac969bda78690af6d2fb7d
+          (cd "$RUNNER_TEMP/r0" && node --test tests/hosted-auth/m144c-r0-integrated-release.test.mjs)
+          git worktree remove "$RUNNER_TEMP/r0"
+      - name: Checkpoint and actual PostgreSQL reconciliation
+        env:
+          JG_M144C_R1: synthetic-only
+        run: |
+          node --test tests/hosted-auth/m144c-r1-checkpoint.test.mjs
+          bash scripts/m144c-r1-reconciliation.sh
+          test -z "$(git status --porcelain)"
