@@ -330,7 +330,7 @@
     },
     {
       "path": "tests/fixtures/m138-auth-test-controls.sql",
-      "gitBlob": "154c68c01d7001217139261bed014e8cd27d3a02",
+      "gitBlob": "dd3f6d57046cf1941e6347308999b0644cf8738a",
       "classification": "historical_or_test_only"
     },
     {

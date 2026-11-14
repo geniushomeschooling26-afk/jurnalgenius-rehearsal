@@ -30,7 +30,7 @@ export function denyAuthOnlyAdmin(route,res,e=process.env){
  return true;
 }
 // Explicit dependency only, not HTTP or env selection. Exact CI loopback origins.
-function fixtureContract(fixture){
+function fixtureContract(fixture,purpose){
  const e=process.env;
  if(e.GITHUB_ACTIONS!=='true'||e.GITHUB_REPOSITORY!=='geniushomeschooling26-afk/jurnalgenius-rehearsal'||
  ['VERCEL_ENV','VERCEL','VERCEL_TOKEN','SUPABASE_URL','SUPABASE_SECRET_KEY','SUPABASE_SERVICE_ROLE_KEY','SUPABASE_ACCESS_TOKEN','DATABASE_URL'].some(k=>e[k]))return null;
@@ -42,9 +42,19 @@ function fixtureContract(fixture){
   const issuer='https://127.0.0.2:4174';
   return {app:'https://127.0.0.1:4173',issuer,authorization:issuer+'/authorize',token:issuer+'/token'};
  }
+ // Historical clean-report/teacher logout fixtures do not implement an IdP.
+ // They may only exercise the session logout endpoints, on fixed loopback origins.
+ if(purpose==='logout'&&fixture==='m143h-logout'&&e.JG_M131_LOCAL_FIXTURE==='synthetic-only'){
+  const app='https://127.0.0.1:4177',issuer=app+'/auth/v1';
+  return {app,issuer,authorization:issuer+'/oauth/authorize',token:issuer+'/oauth/token',logoutOnly:true};
+ }
+ if(purpose==='logout'&&fixture==='m143i-logout'&&e.JG_M143_LOCAL_FIXTURE==='synthetic-only'&&e.JG_M143_TEST_BASE==='http://m143-rest:3001'&&/^[a-f0-9]{64}$/.test(e.JG_M143_JWT_SECRET||'')){
+  const app='https://127.0.0.1:4178',issuer=app+'/auth/v1';
+  return {app,issuer,authorization:issuer+'/oauth/authorize',token:issuer+'/oauth/token',logoutOnly:true};
+ }
  return null;
 }
-export function exactStaffOidcTarget(env,fixture=null){
- const target=fixture===null?HOSTED:fixtureContract(fixture);
- return Boolean(target&&env?.SUPABASE_URL===HOSTED_PROVIDER&&env.JG_STAFF_OIDC_APP_ORIGIN===target.app&&env.JG_STAFF_OIDC_ISSUER===target.issuer&&env.JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT===target.authorization&&env.JG_STAFF_OIDC_TOKEN_ENDPOINT===target.token&&(authOnlyRequested(env)?authOnlyReady(env):!env.VITE_JG_ACADEMIC_AUTH_ONLY_MODE));
+export function exactStaffOidcTarget(env,fixture=null,purpose='authorization'){
+ const target=fixture===null?HOSTED:fixtureContract(fixture,purpose);
+ return Boolean(target&&(!target.logoutOnly||(!authOnlyRequested(env)&&!env?.VITE_JG_ACADEMIC_AUTH_ONLY_MODE))&&env?.SUPABASE_URL===HOSTED_PROVIDER&&env.JG_STAFF_OIDC_APP_ORIGIN===target.app&&env.JG_STAFF_OIDC_ISSUER===target.issuer&&env.JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT===target.authorization&&env.JG_STAFF_OIDC_TOKEN_ENDPOINT===target.token&&(authOnlyRequested(env)?authOnlyReady(env):!env.VITE_JG_ACADEMIC_AUTH_ONLY_MODE));
 }

@@ -10,7 +10,7 @@ import {env as reportEnv,snapshot,student,actor,digest,envelope,legacyId} from '
 import {env as teacherEnv,teacher,subject,password,login} from './m143g-teacher-harness.mjs';
 if(process.env.JG_M131_LOCAL_FIXTURE!=='synthetic-only'||process.env.SUPABASE_URL||process.env.SUPABASE_SECRET_KEY||process.env.VERCEL_ENV)throw Error('M143D3_SYNTHETIC_ONLY');
 const origin='https://127.0.0.1:4177',base=resolve('dist');
-const env={...reportEnv,...teacherEnv,JG_STAFF_OIDC_APP_ORIGIN:origin,JG_STAFF_REPORT_ORIGIN:origin,JG_TEACHER_JOURNAL_ORIGIN:origin,JG_STAFF_STUDENT_ORIGIN:origin,JG_STAFF_STUDENT_CSRF_SECRET:'synthetic-student-'.repeat(4),JG_STAFF_STUDENT_UI_BOOTSTRAP_MODE:'preview',JG_STAFF_STUDENT_CUTOVER:'preview',JG_STAFF_STUDENT_LIST_MODE:'preview',JG_STAFF_STUDENT_READ_MODE:'preview',JG_STAFF_STUDENT_MUTATION_MODE:'preview',JG_STAFF_MASTER_CSRF_SECRET:'synthetic-master-'.repeat(4),JG_STAFF_OIDC_ISSUER:'https://identity.example.test',JG_STAFF_OIDC_CLIENT_ID:'synthetic-client',JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT:'https://identity.example.test/authorize',JG_STAFF_OIDC_TOKEN_ENDPOINT:'https://identity.example.test/token',JG_STAFF_OIDC_PINNED_JWKS_JSON:JSON.stringify({keys:[{kty:'RSA',kid:'synthetic'}]})};
+const env={...reportEnv,...teacherEnv,JG_STAFF_OIDC_APP_ORIGIN:origin,JG_STAFF_REPORT_ORIGIN:origin,JG_TEACHER_JOURNAL_ORIGIN:origin,JG_STAFF_STUDENT_ORIGIN:origin,JG_STAFF_STUDENT_CSRF_SECRET:'synthetic-student-'.repeat(4),JG_STAFF_STUDENT_UI_BOOTSTRAP_MODE:'preview',JG_STAFF_STUDENT_CUTOVER:'preview',JG_STAFF_STUDENT_LIST_MODE:'preview',JG_STAFF_STUDENT_READ_MODE:'preview',JG_STAFF_STUDENT_MUTATION_MODE:'preview',JG_STAFF_MASTER_CSRF_SECRET:'synthetic-master-'.repeat(4),JG_STAFF_OIDC_ISSUER:origin+'/auth/v1',JG_STAFF_OIDC_CLIENT_ID:'synthetic-client',JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT:origin+'/auth/v1/oauth/authorize',JG_STAFF_OIDC_TOKEN_ENDPOINT:origin+'/auth/v1/oauth/token',JG_STAFF_OIDC_PINNED_JWKS_JSON:JSON.stringify({keys:[{kty:'RSA',kid:'synthetic'}]})};
 const hash=createAdminPasswordHash(password),sessions=new Set(),journalId='60000000-0000-4000-8000-000000001437';
 let journal=null,profile=structuredClone(snapshot.profile),attitude=structuredClone(snapshot.attitudes),archive=null,conflict=true,staffActive=true;
 const ok=x=>({success:true,...x}),no=code=>({success:false,code});
@@ -62,8 +62,8 @@ https.createServer({key:await readFile(process.env.JG_M131_TLS_KEY),cert:await r
   if(u.pathname.startsWith('/api/admin/clean-reports'))return await executeCleanReports(req,res,{env,rest,limiter:async()=>true});
   if(u.pathname==='/api/admin/staff-student-bootstrap')return await executePreviewStaffStudentM130Bootstrap(req,res,{env,rest,limiter:async()=>true});
   if(u.pathname==='/api/admin/students')return await executePreviewStaffStudentM129List(req,res,{env,rest,limiter:async()=>true});
-  if(u.pathname==='/api/admin/staff-oidc/logout-bootstrap')return await bootstrapPreviewStaffLogout(req,res,{env,rest,limiter:async()=>true});
-  if(u.pathname==='/api/admin/staff-oidc/logout')return await logoutPreviewStaffOidc(req,res,{env,rest,limiter:async()=>true});
+  if(u.pathname==='/api/admin/staff-oidc/logout-bootstrap')return await bootstrapPreviewStaffLogout(req,res,{env,rest,limiter:async()=>true,fixture:'m143h-logout'});
+  if(u.pathname==='/api/admin/staff-oidc/logout')return await logoutPreviewStaffOidc(req,res,{env,rest,limiter:async()=>true,fixture:'m143h-logout'});
   res.statusCode=403;return res.json(no('FIXTURE_DENIED'));
  }
  const file=u.pathname.startsWith('/assets/')||u.pathname==='/genius-homeschooling-logo.png'?resolve(base,'.'+u.pathname):resolve(base,'index.html');if(!file.startsWith(base+sep))throw Error('path');const bytes=await readFile(file);res.setHeader('Content-Type',({'.js':'text/javascript','.css':'text/css','.html':'text/html','.png':'image/png'})[extname(file)]||'application/octet-stream');res.end(bytes);

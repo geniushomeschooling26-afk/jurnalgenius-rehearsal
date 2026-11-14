@@ -50,10 +50,10 @@ function origin(raw){
     return u;
   }catch{return null;}
 }
-function exactConfig(env,fixture=null){
+function exactConfig(env,fixture=null,purpose='authorization'){
   if(env?.JG_STAFF_OIDC_MODE!=='preview'||env.VERCEL_ENV!=='preview'
     ||env.SUPABASE_URL!==PREVIEW_SUPABASE
-    ||!exactStaffOidcTarget(env,fixture)
+    ||!exactStaffOidcTarget(env,fixture,purpose)
     ||typeof env.SUPABASE_SECRET_KEY!=='string'
     ||!((env.SUPABASE_SECRET_KEY.startsWith('sb_secret_')
         &&env.SUPABASE_SECRET_KEY.length>=30)
@@ -290,7 +290,7 @@ export async function bootstrapPreviewStaffLogout(req,res,{
   sessionStore=null,fixture=null,
 }={}){
   headers(res);
-  const trusted=exactConfig(env,fixture);
+  const trusted=exactConfig(env,fixture,'logout');
   if(!trusted||typeof rest!=='function'||typeof limiter!=='function')
     return no(res,503,'STAFF_OIDC_DISABLED');
   if(req?.method!=='GET'||req?.url!==LOGOUT_BOOTSTRAP
@@ -322,7 +322,7 @@ export async function logoutPreviewStaffOidc(req,res,{
   sessionStore=null,fixture=null,
 }={}){
   headers(res);
-  const trusted=exactConfig(env,fixture);
+  const trusted=exactConfig(env,fixture,'logout');
   if(!trusted||typeof rest!=='function'||typeof limiter!=='function')
     return no(res,503,'STAFF_OIDC_DISABLED');
   if(req?.method!=='POST'||req?.url!==LOGOUT)

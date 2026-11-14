@@ -82,7 +82,7 @@ test('M-132 successor requires both fixed landings and the mode-bound auth-only 
   const oidc=read('../server/api/_lib/staffOidcPreviewRoutes.js');
   const ui=read('../src/main.jsx');
   assert.ok(oidc.includes('trusted.appOrigin+(authOnlyRequested(env)?AUTH_ONLY_LANDING:STAFF_LANDING)'));
-  assert.ok(oidc.includes('!exactStaffOidcTarget(env,fixture)'));
+  assert.ok(oidc.includes('!exactStaffOidcTarget(env,fixture,purpose)'));
   assert.ok(oidc.includes('!authOnlyRequestMatches(req,env)'));
   assert.ok(ui.includes('<AcademicSessionPage />')&&ui.includes('<StaffStudentPreviewPage />'));
   assert.equal(r.decision,'BLOCKED');

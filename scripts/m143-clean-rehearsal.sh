@@ -164,7 +164,7 @@ if [[ "${JG_M143_FULLSTACK_BROWSER:-}" == 1 ]]; then
  [[ -d "$PWD/dist" && -d "$PWD/node_modules/@playwright/test" ]]
  evidence="$(mktemp -d)"
  if [[ -n "${RUNNER_TEMP:-}" ]]; then evidence="$RUNNER_TEMP/m143d4-browser-evidence"; mkdir -p "$evidence"; fi
- docker run --rm --network "$network" --shm-size=1g -v "$PWD:/repo:ro" -v "$evidence:/evidence" -w /repo -e JG_M143_LOCAL_FIXTURE=synthetic-only -e JG_M143_TEST_BASE=http://m143-rest:3001 -e "JG_M143_JWT_SECRET=$jwtsecret" -e JG_M131_TLS_KEY=/tmp/m143d4.key -e JG_M131_TLS_CERT=/tmp/m143d4.crt mcr.microsoft.com/playwright:v1.56.1-noble sh -c 'openssl req -x509 -newkey rsa:2048 -nodes -days 1 -keyout "$JG_M131_TLS_KEY" -out "$JG_M131_TLS_CERT" -subj /CN=localhost -addext subjectAltName=IP:127.0.0.1 >/dev/null 2>&1 && node node_modules/@playwright/test/cli.js test -c playwright.m143i.config.mjs'
+ docker run --rm --network "$network" --shm-size=1g -v "$PWD:/repo:ro" -v "$evidence:/evidence" -w /repo -e GITHUB_ACTIONS -e GITHUB_REPOSITORY -e JG_M143_LOCAL_FIXTURE=synthetic-only -e JG_M143_TEST_BASE=http://m143-rest:3001 -e "JG_M143_JWT_SECRET=$jwtsecret" -e JG_M131_TLS_KEY=/tmp/m143d4.key -e JG_M131_TLS_CERT=/tmp/m143d4.crt mcr.microsoft.com/playwright:v1.56.1-noble sh -c 'openssl req -x509 -newkey rsa:2048 -nodes -days 1 -keyout "$JG_M131_TLS_KEY" -out "$JG_M131_TLS_CERT" -subj /CN=localhost -addext subjectAltName=IP:127.0.0.1 >/dev/null 2>&1 && node node_modules/@playwright/test/cli.js test -c playwright.m143i.config.mjs'
  psql_in -f - < tests/m143i-fullstack-postcheck.sql
  psql_in -f - < tests/m143l-teacher-admin-postcheck.sql
  psql_in -c "update m143_teacher_admin_private.control set enabled=false where singleton;"

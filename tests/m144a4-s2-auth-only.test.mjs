@@ -100,3 +100,24 @@ test('actual UI status/logout use only purpose-bound fresh logout proof; off or 
  await assert.rejects(()=>logoutAuthOnlySession({env:ui,location,fetchImpl:async()=>({ok:false,status:503})}));
  await assert.rejects(()=>checkAuthOnlySession({env:ui,location,fetchImpl:async()=>({ok:true,json:async()=>({success:true,csrfToken:'A'.repeat(43),role:'academic_admin'})})}));
 });
+
+
+test('M143 historical loopback fixtures are CI logout-only and cannot authorize, consent or issue sessions',async()=>{
+ const keys=['GITHUB_ACTIONS','GITHUB_REPOSITORY','JG_M131_LOCAL_FIXTURE','JG_M143_LOCAL_FIXTURE','JG_M143_TEST_BASE','JG_M143_JWT_SECRET','VERCEL_ENV','VERCEL','VERCEL_TOKEN','SUPABASE_URL','SUPABASE_SECRET_KEY','SUPABASE_SERVICE_ROLE_KEY','SUPABASE_ACCESS_TOKEN','DATABASE_URL'];
+ const saved=Object.fromEntries(keys.map(k=>[k,process.env[k]]));
+ try{
+  for(const k of keys)delete process.env[k];
+  process.env.GITHUB_ACTIONS='true';process.env.GITHUB_REPOSITORY='geniushomeschooling26-afk/jurnalgenius-rehearsal';process.env.JG_M131_LOCAL_FIXTURE='synthetic-only';process.env.JG_M143_LOCAL_FIXTURE='synthetic-only';process.env.JG_M143_TEST_BASE='http://m143-rest:3001';process.env.JG_M143_JWT_SECRET='a'.repeat(64);
+  for(const [fixture,app] of [['m143h-logout','https://127.0.0.1:4177'],['m143i-logout','https://127.0.0.1:4178']]){
+   const i=app+'/auth/v1',e={...legacy,JG_STAFF_OIDC_APP_ORIGIN:app,JG_STAFF_OIDC_ISSUER:i,JG_STAFF_OIDC_AUTHORIZATION_ENDPOINT:i+'/oauth/authorize',JG_STAFF_OIDC_TOKEN_ENDPOINT:i+'/oauth/token'};
+   assert.equal(exactStaffOidcTarget(e),false);assert.equal(exactStaffOidcTarget(e,fixture),false);assert.equal(exactStaffOidcTarget(e,fixture,'logout'),true);
+   assert.equal(exactStaffOidcTarget({...e,JG_STAFF_OIDC_AUTH_ONLY_MODE:'preview'},fixture,'logout'),false);
+   assert.equal(exactStaffOidcTarget({...e,JG_STAFF_OIDC_TOKEN_ENDPOINT:'https://foreign.example.invalid/token'},fixture,'logout'),false);
+   const q=req('/api/admin/staff-oidc/start',{host:new URL(app).host,'x-jg-staff-auth-only':undefined});
+   const denied=response();await startPreviewStaffOidc(q,denied,{env:e,fixture,rest:forbidden,limiter:forbidden,fetchImpl:forbidden});assert.equal(denied.statusCode,503);
+   const callback=response();await callbackPreviewStaffOidc({...q,url:'/api/admin/staff-oidc/callback'},callback,{env:e,fixture,rest:forbidden,limiter:forbidden,fetchImpl:forbidden});assert.equal(callback.statusCode,503);
+   const boot=response();await bootstrapPreviewStaffLogout({...q,url:'/api/admin/staff-oidc/logout-bootstrap',headers:{...q.headers,cookie}},boot,{env:e,fixture,rest:forbidden,limiter:async()=>true,sessionStore:{resolve:async()=>({staffId:'47000000-0000-4000-8000-000000000001',role:'academic_admin'})}});assert.equal(boot.statusCode,200);
+   process.env.VERCEL_ENV='preview';assert.equal(exactStaffOidcTarget(e,fixture,'logout'),false);delete process.env.VERCEL_ENV;
+  }
+ }finally{for(const k of keys){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k];}}
+});
