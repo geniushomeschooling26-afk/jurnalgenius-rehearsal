@@ -1,0 +1,53 @@
+name: M-144A4-S4A-R1 source-only single-owner governance
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths:
+      - .github/workflows/m144a4-s4a-r1-governance.yml
+      - docs/counselor-reports/m144a4-s4a-r1-single-owner-governance.md
+      - scripts/m144a4-s4a-r1-governance-gate.mjs
+      - tests/fixtures/m144a4-s4a-r1-authorization-request.json
+      - tests/fixtures/m144a4-s4a-r1-governance-policy.json
+      - tests/hosted-auth/m144a4-s4a-r1-governance.test.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  governance:
+    if: github.repository == 'geniushomeschooling26-afk/jurnalgenius-rehearsal' && github.ref == 'refs/heads/feat/counselor-report-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact rehearsal scope and no hosted credentials
+        run: |
+          test "$GITHUB_REPOSITORY" = "geniushomeschooling26-afk/jurnalgenius-rehearsal"
+          test "$GITHUB_REF" = "refs/heads/feat/counselor-report-foundation"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          for v in SUPABASE_URL SUPABASE_SECRET_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD DATABASE_URL VERCEL_TOKEN VERCEL_ENV; do
+            test -z "${!v:-}" || exit 1
+          done
+      - name: Historical S4A audit and all original tests at exact SHA
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/a4-s4a" 58d63245d30b8e13f747420a1f8c7437f80c18bf
+          (cd "$RUNNER_TEMP/a4-s4a" && node scripts/m144a4-s4a-authorization-gate.mjs && node --test tests/hosted-auth/m144a4-s4a-authorization.test.mjs)
+          git worktree remove "$RUNNER_TEMP/a4-s4a"
+      - name: Single-owner governance and compensating control contracts
+        run: |
+          node --check scripts/m144a4-s4a-r1-governance-gate.mjs
+          node --test tests/hosted-auth/m144a4-s4a-r1-governance.test.mjs
+          node scripts/m144a4-s4a-r1-governance-gate.mjs
+          set +e
+          node scripts/m144a4-s4a-r1-governance-gate.mjs --require-authorized
+          code=$?
+          set -e
+          test "$code" = 2
+          test -z "$(git status --porcelain)"
+          echo M144A4_S4A_R1_SOURCE_ONLY_GOVERNANCE_PASS_HOSTED_BLOCKED

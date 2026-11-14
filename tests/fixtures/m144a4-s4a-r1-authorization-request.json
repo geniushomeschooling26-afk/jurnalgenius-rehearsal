@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "requestId": null,
+  "decision": "PENDING",
+  "scope": "single_owner_metadata_only_gates_1_to_6",
+  "runtimeCandidate": "f47ec589dcbd85106fc1ee706098890271e1cc00",
+  "evidenceClosure": "7377acd9d666d401aad1fdec96f7fe2b6ee7433a",
+  "target": {
+    "stagingRef": "jbalmcdlclnipljkurpe",
+    "productionExcludedRef": "qsrkbfxhlhmwsekwcxkx",
+    "providerOrigin": "https://jbalmcdlclnipljkurpe.supabase.co",
+    "previewOrigin": "https://jurnalgenius-git-fea-f30501-geniushomeschooling26-afks-projects.vercel.app"
+  },
+  "binding": {
+    "supabaseOrganizationId": null,
+    "vercelTeamId": null,
+    "vercelProjectId": null
+  },
+  "createdAtUtc": null,
+  "window": {
+    "startUtc": null,
+    "endUtc": null
+  },
+  "operations": [
+    "approval_record",
+    "project_identity",
+    "project_isolation",
+    "preview_identity",
+    "preview_isolation",
+    "oauth_settings",
+    "oidc_discovery",
+    "oauth_discovery",
+    "public_jwks",
+    "signing_rotation",
+    "environment_alignment"
+  ],
+  "principals": {
+    "ownerOperator": null,
+    "externalReviewer": null
+  },
+  "approvals": {
+    "ownerOperator": null,
+    "externalReviewer": null
+  },
+  "revocationCheck": null,
+  "readOnlyCapabilityEvidenceRef": null,
+  "externalAuthorizationRecordRef": null,
+  "governanceBaseline": "58d63245d30b8e13f747420a1f8c7437f80c18bf",
+  "attestations": {
+    "explicitProductionExclusion": null,
+    "syntheticOnly": null,
+    "readOnlyCapability": null,
+    "noProductionCoupling": null,
+    "noWriterActivation": null
+  },
+  "environmentBindingEvidenceRef": null,
+  "syntheticIsolationEvidenceRef": null,
+  "externalReviewerIndependenceEvidenceRef": null
+}
