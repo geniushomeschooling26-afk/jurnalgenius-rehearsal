@@ -1,0 +1,62 @@
+# M-144A4-S1: source-only readiness. No hosted access, secrets, installs or deployment.
+name: M-144A4 hosted authentication source readiness
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths:
+      - .github/workflows/m144a4-hosted-auth-readiness.yml
+      - scripts/m144a4-hosted-auth-readiness.mjs
+      - tests/hosted-auth/m144a4-readiness.test.mjs
+      - tests/fixtures/m144a4-hosted-auth-readiness.json
+      - docs/counselor-reports/m144a4-hosted-auth-readiness.md
+      - server/**
+      - src/**
+      - db/**
+      - supabase/**
+      - package.json
+      - package-lock.json
+      - vercel.json
+      - vite.config.js
+      - scripts/m144a-staging-preflight.mjs
+      - scripts/m144a3s3*
+      - tests/fixtures/m144a3s3f-playwright/**
+      - tests/fixtures/m144a3s3f-image-lock.json
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-readiness:
+    if: github.repository == 'geniushomeschooling26-afk/jurnalgenius-rehearsal' && github.ref == 'refs/heads/feat/counselor-report-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Confirm exact rehearsal scope and clean checkout
+        run: |
+          test "$GITHUB_REPOSITORY" = "geniushomeschooling26-afk/jurnalgenius-rehearsal"
+          test "$GITHUB_REF" = "refs/heads/feat/counselor-report-foundation"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          for v in SUPABASE_URL SUPABASE_SECRET_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_ACCESS_TOKEN DATABASE_URL VERCEL_TOKEN VERCEL_ENV; do
+            test -z "${!v:-}" || { echo "HOSTED_ENV_FORBIDDEN $v"; exit 1; }
+          done
+      - name: Source-only contract and negative gate tests
+        run: |
+          node --check scripts/m144a4-hosted-auth-readiness.mjs
+          node --test tests/hosted-auth/m144a4-readiness.test.mjs
+      - name: Source readiness report and mandatory hosted HOLD
+        run: |
+          node scripts/m144a4-hosted-auth-readiness.mjs
+          set +e
+          node scripts/m144a4-hosted-auth-readiness.mjs --require-ready
+          code=$?
+          set -e
+          test "$code" = 2
+          test -z "$(git status --porcelain)"
+          echo M144A4_SOURCE_ONLY_PASS_HOSTED_BLOCKED
