@@ -1,0 +1,50 @@
+name: M-144A4-S4F atomic disposable metadata transport
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths:
+      - .github/workflows/m144a4-s4f-atomic-transport.yml
+      - docs/counselor-reports/m144a4-s4f-atomic-transport.md
+      - scripts/m144a4-s4f-atomic-transport.mjs
+      - tests/fixtures/m144a4-s4f-atomic-contract.json
+      - tests/hosted-auth/m144a4-s4f-atomic-transport.test.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  atomic:
+    if: github.repository == 'geniushomeschooling26-afk/jurnalgenius-rehearsal' && github.ref == 'refs/heads/feat/counselor-report-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact rehearsal and absent hosted credentials
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          for v in SUPABASE_URL SUPABASE_SECRET_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD DATABASE_URL VERCEL_TOKEN VERCEL_ENV VERCEL NODE_TLS_REJECT_UNAUTHORIZED NODE_EXTRA_CA_CERTS NODE_USE_ENV_PROXY; do
+            test -z "${!v:-}" || exit 1
+          done
+      - name: Historical S4E exact SHA
+        env:
+          JG_S4E_LOCAL_FIXTURE: synthetic-only
+        run: |
+          unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy
+          git worktree add --detach "$RUNNER_TEMP/s4e" 2051600977c98cdbf46d33817fd771a32d3cf839
+          (cd "$RUNNER_TEMP/s4e" && node --test tests/hosted-auth/m144a4-s4e-disposable-transport.test.mjs)
+          git worktree remove "$RUNNER_TEMP/s4e"
+      - name: Atomic snapshot faults rotation and cleanup
+        env:
+          JG_S4F_LOCAL_FIXTURE: synthetic-atomic-only
+        run: |
+          unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy
+          node --check scripts/m144a4-s4f-atomic-transport.mjs
+          node --test tests/hosted-auth/m144a4-s4f-atomic-transport.test.mjs
+          test -z "$(git status --porcelain)"
+          echo M144A4_S4F_ATOMIC_TRANSPORT_PASS_HOSTED_BLOCKED
