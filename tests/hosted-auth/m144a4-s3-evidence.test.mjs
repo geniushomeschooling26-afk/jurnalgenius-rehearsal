@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {validateEvidence,validatePlan,verifySource} from '../../scripts/m144a4-s3-evidence-closure.mjs';
+const load=p=>JSON.parse(readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
+const e=()=>load('tests/fixtures/m144a4-s3-final-evidence.json'),p=()=>load('tests/fixtures/m144a4-s3-hosted-acceptance.json');
+test('exact evidence, immutable objects, additions-only and blocked hosted plan',()=>{assert.equal(validateEvidence(e()),true);assert.equal(validatePlan(p()),true);const r=verifySource();assert.equal(r.hostedChecksVerified,0);assert.equal(r.jobs,9);assert.equal(r.productionReady,false);assert.equal(r.activateWriters,false);});
+for(const [name,mutate] of [
+ ['wrong SHA',x=>x.testedCommit='0'.repeat(40)],['wrong run SHA',x=>x.runs[0].sha='0'.repeat(40)],['failed job',x=>x.runs[0].jobs[0].conclusion='failure'],['wrong attempt',x=>x.runs[0].attempt=2],['missing job',x=>x.runs[3].jobs.pop()],['duplicate job',x=>x.runs[1].jobs[0].id=x.runs[0].jobs[0].id],['missing marker',x=>x.markers.realAuth.pop()],['changed protected blob',x=>x.s2SuccessorBlob='0'.repeat(40)],['release approval',x=>x.flags.productionReady=true]
+])test('reject evidence: '+name,()=>{const x=e();mutate(x);assert.throws(()=>validateEvidence(x),/M144A4_S3_/);});
+for(const [name,mutate] of [
+ ['staging approval',x=>x.flags.stagingReady=true],['writer activation',x=>x.flags.activateWriters=true],['fake hosted evidence',x=>{x.hostedChecks[0].verified=true;x.hostedChecks[0].evidence='fake';}],['fake negative evidence',x=>x.negativeChecks[0].hostedVerified=true],['historic approval reuse',x=>x.authorization.owner='old'],['applied config',x=>x.configuration.applied=true],['foreign issuer',x=>x.configuration.serverExact.JG_STAFF_OIDC_ISSUER='https://foreign.invalid/auth/v1'],['client flag mismatch',x=>delete x.configuration.browserExact.VITE_JG_ACADEMIC_AUTH_ONLY_MODE],['writer flag omission',x=>x.configuration.mustRemainUnset.pop()],['student UI mode',x=>x.configuration.browserExact.VITE_JG_STAFF_STUDENT_UI_MODE='preview'],['production target',x=>x.target.stagingRef=x.target.productionExcludedRef],['wildcard callback',x=>x.oauth.redirectUris=['https://*.example.invalid/*']],['algorithm downgrade',x=>x.oauth.idTokenSigningAlgorithm='HS256'],['rollback without denial',x=>x.rollback.steps.shift()],['bulk revoke claim',x=>x.rollback.session.bulkRevocationAvailable=true],['fake revoke success',x=>x.rollback.session.requiredResult=false],['rollback authorization',x=>x.rollback.authorized=true]
+])test('reject plan: '+name,()=>{const x=p();mutate(x);assert.throws(()=>validatePlan(x),/M144A4_S3_/);});

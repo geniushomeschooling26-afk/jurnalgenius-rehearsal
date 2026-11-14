@@ -1,0 +1,53 @@
+name: M-144A4-S3 source-only evidence closure
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths:
+      - .github/workflows/m144a4-s3-evidence-closure.yml
+      - docs/counselor-reports/m144a4-s3-hosted-acceptance.md
+      - scripts/m144a4-s3-evidence-closure.mjs
+      - tests/fixtures/m144a4-s3-final-evidence.json
+      - tests/fixtures/m144a4-s3-hosted-acceptance.json
+      - tests/hosted-auth/m144a4-s3-evidence.test.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence-closure:
+    if: github.repository == 'geniushomeschooling26-afk/jurnalgenius-rehearsal' && github.ref == 'refs/heads/feat/counselor-report-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact rehearsal scope and no hosted environment
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          for v in SUPABASE_URL SUPABASE_SECRET_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_ACCESS_TOKEN DATABASE_URL VERCEL_TOKEN VERCEL_ENV; do
+            test -z "${!v:-}" || exit 1
+          done
+      - name: Recheck historical S1 and S2 auditors on their exact commits
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/a4-s1" f236e0f0e9dd4ba0dfcbf05aefae58c27a99cba7
+          git worktree add --detach "$RUNNER_TEMP/a4-s2" f47ec589dcbd85106fc1ee706098890271e1cc00
+          (cd "$RUNNER_TEMP/a4-s1" && node scripts/m144a4-hosted-auth-readiness.mjs && node --test tests/hosted-auth/m144a4-readiness.test.mjs)
+          (cd "$RUNNER_TEMP/a4-s2" && node scripts/m144a4-s2-successor.mjs)
+          git worktree remove "$RUNNER_TEMP/a4-s1"
+          git worktree remove "$RUNNER_TEMP/a4-s2"
+      - name: Evidence and acceptance negative contracts
+        run: |
+          node --test tests/hosted-auth/m144a4-s3-evidence.test.mjs
+          node scripts/m144a4-s3-evidence-closure.mjs
+          set +e
+          node scripts/m144a4-s3-evidence-closure.mjs --require-ready
+          code=$?
+          set -e
+          test "$code" = 2
+          test -z "$(git status --porcelain)"
+          echo M144A4_S3_SOURCE_ONLY_EVIDENCE_PASS_HOSTED_BLOCKED
