@@ -1,0 +1,41 @@
+name: M-144B2-R1 committed candidate disposable recovery
+on:
+  push:
+    branches: [feat/counselor-report-foundation]
+    paths:
+      - .github/workflows/m144b2-r1-candidate-recovery.yml
+      - docs/counselor-reports/m144b2-r1-candidate-recovery.md
+      - scripts/m144b2-r1-candidate-recovery.sh
+      - scripts/m144b2-r1-dependency-audit.mjs
+      - tests/fixtures/m144b2-r1-candidate-recovery.json
+      - tests/hosted-auth/m144b2-r1-candidate-recovery.test.mjs
+      - tests/m144b2-r1-candidate-state.sql
+      - tests/m144b2-r1-restored-lifecycle.sql
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate-recovery:
+    if: github.repository == 'geniushomeschooling26-afk/jurnalgenius-rehearsal' && github.ref == 'refs/heads/feat/counselor-report-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Historical S4F closure exact SHA
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/s4f-closure" f0222ce9df668818ca93b56d93f6f74eb5886f60
+          (cd "$RUNNER_TEMP/s4f-closure" && node scripts/m144a4-s4f-evidence-closure.mjs && node --test tests/hosted-auth/m144a4-s4f-evidence-closure.test.mjs)
+          git worktree remove "$RUNNER_TEMP/s4f-closure"
+      - name: Dependency contracts and actual committed candidate recovery
+        env:
+          JG_M144B2_R1: synthetic-only
+        run: |
+          node --test tests/hosted-auth/m144b2-r1-candidate-recovery.test.mjs
+          bash scripts/m144b2-r1-candidate-recovery.sh
+          test -z "$(git status --porcelain)"

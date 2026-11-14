@@ -1,0 +1,289 @@
+{
+  "milestone": "M-144B2-R1",
+  "scope": "disposable_candidate_recovery_only",
+  "baseline": "f0222ce9df668818ca93b56d93f6f74eb5886f60",
+  "baselineTree": "80801b194e6fb5af34bff4c01a4ca8108643a040",
+  "closureRun": 43561896421,
+  "closureJob": 132347218692,
+  "atomicCandidate": "dc209c08d424feb3a81981f0ac8b6acd46922fd6",
+  "atomicRun": 43561698611,
+  "runtimeCandidate": "f47ec589dcbd85106fc1ee706098890271e1cc00",
+  "historical": {
+    "runtimeRun": 43552320143,
+    "pg17Job": 132317333030,
+    "pg16Job": 132317333036,
+    "baselineRecoveryJob": 132317332952,
+    "m077Job": 132317332923,
+    "conclusion": "success",
+    "existingB1": "FINAL_PASS_DISPOSABLE",
+    "existingB2": "FINAL_PASS_DISPOSABLE"
+  },
+  "image": {
+    "reference": "postgres@sha256:00bc86618629af00d2937fdc5a5d63db3ff8450acf52f0636ec813c7f4902929",
+    "id": "sha256:50903ccdcab597707a1f61c7ae016a06b0b548da53a6f7ad716d56b072bedba0",
+    "major": 17
+  },
+  "baselineMigrations": [
+    {
+      "path": "supabase/migrations/20260810000100_core_schema.sql",
+      "version": "20261023020842",
+      "sha256": "8140feb8b9a653ae05cd0be5118f20483fb08ce0c42421963f2d9873d7db24cc",
+      "name": "core_schema"
+    },
+    {
+      "path": "supabase/migrations/20260810000200_create_journal_rpc.sql",
+      "version": "20261023020911",
+      "sha256": "21660c608276fa0c4622b86efbf54a9478a0851c2c993722841ccb2f270f4578",
+      "name": "create_journal_rpc"
+    },
+    {
+      "path": "supabase/migrations/20260810000300_update_journal_rpc.sql",
+      "version": "20261023020916",
+      "sha256": "a9d538b880c5bd1efe58a84319a9bedb9fc98ac232e7a41e333d7aba8998ce8d",
+      "name": "update_journal_rpc"
+    },
+    {
+      "path": "supabase/migrations/20260810000400_local_hardening.sql",
+      "version": "20261023020922",
+      "sha256": "c543d14d46013b3f119ccb70cc6f45fb50c3be0d63f02190def52f9f7b482bdb",
+      "name": "local_hardening"
+    },
+    {
+      "path": "supabase/migrations/20260811000100_admin_teacher_integrity.sql",
+      "version": "20261023020928",
+      "sha256": "f38051610e9283dc4d675899cbfaa9f1388e296d0ebe13292280d086eb3dcc09",
+      "name": "admin_teacher_integrity"
+    },
+    {
+      "path": "supabase/migrations/20260811000200_admin_student_integrity.sql",
+      "version": "20261023020934",
+      "sha256": "56bc150762c8b48d043e2cfa49659b0ab697d551d93aa2ae7c908c9be7117797",
+      "name": "admin_student_integrity"
+    },
+    {
+      "path": "supabase/migrations/20260811000300_admin_subject_integrity.sql",
+      "version": "20261023020940",
+      "sha256": "08cb35af561eb10bc1584481dd9c9180201613bf20b9546229e7fdfab28e9803",
+      "name": "admin_subject_integrity"
+    },
+    {
+      "path": "supabase/migrations/20261022000100_counselor_report_foundation.sql",
+      "version": "20261023020947",
+      "sha256": "404ade35934430f0a6aa524959fa4dc5594821a5386a3c0ca59efb7cae9835a6",
+      "name": "counselor_report_foundation"
+    },
+    {
+      "path": "supabase/migrations/20261022000200_counselor_write_rpc.sql",
+      "version": "20261023020953",
+      "sha256": "f07856930f80c43caa097fecead57310a62d8cc5d38a60e4ca1d7d3c61dcb456",
+      "name": "counselor_write_rpc"
+    },
+    {
+      "path": "supabase/migrations/20261022000300_admin_counselor_review.sql",
+      "version": "20261023020959",
+      "sha256": "d5ff99663ca8618984fdd1009906cdfa328766d2f1bc71467b8b1ec66c8c9eb5",
+      "name": "admin_counselor_review"
+    },
+    {
+      "path": "supabase/migrations/20261022000400_academic_data_and_attitudes.sql",
+      "version": "20261023021005",
+      "sha256": "f8c3b6f3437b799c42e847e6aec491bd22b9f361bd00bb5a605756243a93c754",
+      "name": "academic_data_and_attitudes"
+    },
+    {
+      "path": "supabase/migrations/20261022000500_student_draft_report_archives.sql",
+      "version": "20261023021023",
+      "sha256": "1240ef88b44e1aca369acd3bbcfd5fdbc4720517ae8a31e2c90c0464252e6a17",
+      "name": "student_draft_report_archives"
+    },
+    {
+      "path": "supabase/migrations/20261022000600_draft_archive_integrity.sql",
+      "version": "20261023021029",
+      "sha256": "941bc43b5fd3744bab775be12d0fcf6cbad738b9680e05a4780e1f26808e8b72",
+      "name": "draft_archive_integrity"
+    },
+    {
+      "path": "supabase/migrations/20261023000100_trigger_function_execute_hardening.sql",
+      "version": "20261023021841",
+      "sha256": "49646bd47c55eff6e496a97fd162a25361d5a03cfdbeb2d2d447c5e7e7b7a5db",
+      "name": "trigger_function_execute_hardening"
+    }
+  ],
+  "preamble": {
+    "path": "db/rehearsal/m144/pg17-migration-preamble.sql",
+    "gitBlob": "35bed538432ad9ec30e7dc3ad71f0e03f2237ac4",
+    "transactionLocal": true
+  },
+  "packs": [
+    {
+      "path": "db/rehearsal/m143/001-auth-counselor.sql",
+      "gitBlob": "ab4284908d7769aaecd2c093e63c3cc2342091f3",
+      "id": 1,
+      "requires": [
+        "baseline",
+        "pg17_preamble"
+      ]
+    },
+    {
+      "path": "db/rehearsal/m143/002-guarded-master-student.sql",
+      "gitBlob": "3628bb5a3d912062a42ad9de1329e26e59df366e",
+      "id": 2,
+      "requires": [
+        1
+      ]
+    },
+    {
+      "path": "db/rehearsal/m143/003-guarded-journal-academic.sql",
+      "gitBlob": "c664a377116194b814ca9e2b41a7f352d0efa0fb",
+      "id": 3,
+      "requires": [
+        2
+      ]
+    },
+    {
+      "path": "db/rehearsal/m143/004-atomic-draft-archive.sql",
+      "gitBlob": "98c3fbf58dd22cf571914ac649bd470be01b7052",
+      "id": 4,
+      "requires": [
+        3
+      ]
+    },
+    {
+      "path": "db/rehearsal/m143/005-teacher-journal.sql",
+      "gitBlob": "dbbf1ac437f642e3cb9a269187c5201878dc0a59",
+      "id": 5,
+      "requires": [
+        4
+      ]
+    },
+    {
+      "path": "db/rehearsal/m143/006-teacher-administration.sql",
+      "gitBlob": "1d66a5b918aa7cffcba89c37168d5c3bf1bbee01",
+      "id": 6,
+      "requires": [
+        5
+      ]
+    },
+    {
+      "path": "db/rehearsal/m143/007-legacy-read-closure.sql",
+      "gitBlob": "74806027e41288690f3d9a64c5face2bd7212c4b",
+      "id": 7,
+      "requires": [
+        6
+      ]
+    },
+    {
+      "path": "db/rehearsal/m143/008-sheet-outbox.sql",
+      "gitBlob": "e4e60cfaf5e52b250da5a050c8783bc5def8fad2",
+      "id": 8,
+      "requires": [
+        7
+      ]
+    },
+    {
+      "path": "db/rehearsal/m143/009-sheet-destination.sql",
+      "gitBlob": "8ecb17e7ed0be901e80a9838c1180baff4ff6fda",
+      "id": 9,
+      "requires": [
+        8
+      ]
+    },
+    {
+      "path": "db/rehearsal/m143/010-sheet-operator-health.sql",
+      "gitBlob": "057f5c9a1a1e3f69c856a134ab72ca893fb47e73",
+      "id": 10,
+      "requires": [
+        9
+      ]
+    },
+    {
+      "path": "db/rehearsal/m143/011-teacher-delivery-status.sql",
+      "gitBlob": "48ac86738f7db8c3c53c81351404d0860c8d1e02",
+      "id": 11,
+      "requires": [
+        10
+      ]
+    },
+    {
+      "path": "db/rehearsal/m143/012-operator-health-facade.sql",
+      "gitBlob": "b418695ea0eb854c6ee6ad252395e2190b5c4468",
+      "id": 12,
+      "requires": [
+        11
+      ]
+    },
+    {
+      "path": "db/rehearsal/m143/013-audit-read-closure.sql",
+      "gitBlob": "c8d9b11b785de233c8fa10ee983754d88b86b573",
+      "id": 13,
+      "requires": [
+        12
+      ]
+    }
+  ],
+  "dependencyModel": "conservative_reviewed_prefix_order_not_exhaustive_pg_depend_graph",
+  "protectedObjects": {
+    "server": "93bd7baf00ef9edb105b4d5509598303d53e7f51",
+    "src": "8c29f6525cc3d32873de56159fe55628b818a5dc",
+    "db": "c00fc2cd05538c70b012fefa94d61cfa999a6453",
+    "supabase": "c3681e4a1ed8b477c2538f0bd7d6cb7e0b2ca0d9",
+    "package.json": "24f70d64ea608ad4863e625e2e6d18fdcac583ef",
+    "package-lock.json": "20d599cb8de9b8be55e4a9d395e8a3c66e656d37",
+    "vercel.json": "275405097757ae220f3a3bbed8d2d110cda30883",
+    "scripts/m144a4-s4c-offline-metadata.mjs": "87c3868b32fe1d9e2c64b4340fd3af15128ab02c",
+    "tests/hosted-auth/m144a4-s4c-offline-metadata.test.mjs": "53578afdd546405a40d1d4eb476dee2e7bccf91a",
+    ".github/workflows/m144a4-s4c-offline-metadata.yml": "62bd31282fceaf8d56ac7ecd7fc799c0f127b7c7",
+    "docs/counselor-reports/m144a4-s4c-offline-metadata.md": "654833e60d00e2079a9b849b228f72a07881184f",
+    "scripts/m144a4-s4a-r1-governance-gate.mjs": "abf28ddfc1540f0a337f3788be53c80341be5925",
+    "tests/fixtures/m144a4-s4a-r1-governance-policy.json": "83132cdb31487da0be51de60c7e3b95bc960372e",
+    "tests/fixtures/m144a4-s4a-r1-authorization-request.json": "44a7dc59c5cfd31c09e0a64a3ef50002a297a8c9",
+    "tests/fixtures/m144a4-s3-hosted-acceptance.json": "1d94ca8a86764915e9a1a4a251baedaa98123ee5",
+    "tests/fixtures/m144a4-s3-final-evidence.json": "fabc44b5f2b5df605604406c856d52e8b29d2b04",
+    "tests/fixtures/m144a4-s4b-r1-pending-request.json": "44a7dc59c5cfd31c09e0a64a3ef50002a297a8c9",
+    "tests/fixtures/m144a4-s4b-r1-evidence-collection.json": "00c71a2a3622197fb78c4df60b23913c163c0046",
+    "tests/fixtures/m095-source-writer-cutover-gates.json": "15de7610e26a6cff4f845f16bb4a5c0b9f48abc0",
+    "tests/fixtures/m090-archive-security-release-gates.json": "952c5943f4e4860dc530d15d7a9758bb79d8038f",
+    "tests/fixtures/m144a3s3f-image-lock.json": "f490f6b51538ade5bbe53f878939a469e9d9b8ab",
+    "scripts/m144a4-s4d-adversarial-metadata.mjs": "8b04026702e29af5fd6ae7386e4674c9367a632c",
+    "tests/hosted-auth/m144a4-s4d-adversarial-metadata.test.mjs": "7234cb77af2541badf9201f986022eb7af211934",
+    "docs/counselor-reports/m144a4-s4d-adversarial-metadata.md": "2c27b41ad1df479576c868d1a6699fa4e34577cf",
+    ".github/workflows/m144a4-s4d-adversarial-metadata.yml": "b69523fc2679423775cd6ff2d076b1e8cf2e6fba",
+    "tests/fixtures/m144a4-s4d-offline-contract.json": "18122404dd92a5a92bed8d8de3de15ae8100314c",
+    "scripts/m144a4-s4e-disposable-transport.mjs": "6954ceb7558e50c7e6e1c3c9f3d6531b2b67842c",
+    "tests/hosted-auth/m144a4-s4e-disposable-transport.test.mjs": "19b620b859bccdb38853c9f1cf38650978c10da5",
+    "docs/counselor-reports/m144a4-s4e-disposable-transport.md": "8cccb694fb61383132c6ecd1745ed4e60080c218",
+    ".github/workflows/m144a4-s4e-disposable-transport.yml": "26e486a99feea57e96253e296dd2463f41128bc6",
+    "tests/fixtures/m144a4-s4e-transport-contract.json": "9f8e78424ddfea6e8b1a5b911c11da406e35efcc",
+    "scripts/m144a4-s4f-atomic-transport.mjs": "aba2c83c02fbe3f42130a424a165f0103b9cae5a",
+    "tests/hosted-auth/m144a4-s4f-atomic-transport.test.mjs": "7da2caa5ceeaf73a1ff8312019590c01d2aebd2c",
+    "tests/fixtures/m144a4-s4f-atomic-contract.json": "dde38235f1f1c7c11e55bf4291ad5cba58f2ad20",
+    "docs/counselor-reports/m144a4-s4f-atomic-transport.md": "e3c08c24ff7c27e6c2397cfdfb532d02df59254f",
+    ".github/workflows/m144a4-s4f-atomic-transport.yml": "381ab49ef68285d35a9a3a31c3f1d1df5ecb703b",
+    "db/rehearsal/m144": "78cb75b48f6344c2420db56d15f26251de6dd790",
+    "db/rehearsal/m143": "1655047c109d4ae70af816c7220d4e6c731e241e",
+    "supabase/migrations": "802c965bb3fe159e5a04b644a261389d1cd5b212",
+    "scripts/m144b2-backup-restore.sh": "db4c0f36965eebeefc73689ec8279713e124a2b4",
+    "scripts/m144b2-backup-restore.mjs": "5c064e7b81bfca884977a82b538a4a614449a4ca",
+    "tests/m144b2-backup-catalog.sql": "af6e5970b976f41a0eacc425e4ed5072348412b7",
+    "tests/m144b2-recovery-seed.sql": "c5938c86a8354f9970f1446c1f2449e5fc3b0219",
+    "tests/m144b1-pg17-platform.sql": "3fc1641be60f4e53b2f2b1288d9d326522f49c01",
+    "tests/m144b1-pg17-catalog.sql": "35d502cbdcf5e977b415b842bf5344bd3a714558",
+    "tests/m143s-residual-privilege-catalog.sql": "5b89c45cf989e29b148c742276da98352bb39b48",
+    "tests/m144b2-backup-restore.test.mjs": "7a7001b40360d6be080740d5ba38aba32df051b5",
+    "tests/m144b1-pg17-portability.test.mjs": "9832a54592e379ed467e6639c379b4fe956b2239",
+    "scripts/m143-clean-rehearsal.sh": "fd3278f789eb72eb003d4960bfe4f966e696338b",
+    ".github/workflows/m126-disposable-verification.yml": "95c845e715af6ecaca0e50b0028f81135793a2cb",
+    "tests/fixtures/m144a4-s4f-final-evidence.json": "3425368f01c830aefdc7c8202c42e1d6d6798d6f",
+    "scripts/m144a4-s4f-evidence-closure.mjs": "b3515b60fa25c2ee7efe067d83b71905a83a7144"
+  },
+  "hostedChecksVerified": 0,
+  "hostedChecksTotal": 13,
+  "hostedAccessAuthorized": false,
+  "flags": {
+    "stagingReady": false,
+    "productionReady": false,
+    "activateWriters": false,
+    "approvedHostedDeployment": false,
+    "hostedConfigurationChanged": false
+  }
+}
