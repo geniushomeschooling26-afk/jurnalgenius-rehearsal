@@ -31,7 +31,7 @@ from pg_class c join pg_namespace n on n.oid=c.relnamespace where c.relkind in (
 SQL
 }
 observe(){ local c="$1" prefix="$2";schema "$c" > "$tmp/$prefix.schema";globals "$c" > "$tmp/$prefix.roles";data "$c" > "$tmp/$prefix.data";db "$c" -f - < tests/m144b2-backup-catalog.sql > "$tmp/$prefix.catalog"; }
-compare(){ local a="$1" b="$2";for k in schema roles data catalog;do cmp "$tmp/$a.$k" "$tmp/$b.$k";done; }
+compare(){ local a="$1" b="$2";for k in schema roles data catalog;do if ! cmp "$tmp/$a.$k" "$tmp/$b.$k"; then echo "M144B2_R1_COMPARE_MISMATCH $k"; if [[ "$k" == schema || "$k" == roles ]]; then diff -u "$tmp/$a.$k" "$tmp/$b.$k" | head -n 80 || true; fi; return 1; fi; done; }
 history(){ db "$1" -c "select jsonb_agg(jsonb_build_object('version',version,'name',name,'sha256',encode(sha256(convert_to(array_to_string(statements,E'\\n'),'UTF8')),'hex'),'statement_count',cardinality(statements)) order by version) from supabase_migrations.schema_migrations" | node scripts/m144b2-backup-restore.mjs --verify-history; }
 catalog(){ ctx "$1";db "$1" -f - < tests/m144b1-pg17-catalog.sql;db "$1" -f - < tests/m143s-residual-privilege-catalog.sql; }
 mapfile -t baseline < <(node scripts/m144b2-r1-dependency-audit.mjs --baseline-paths)
